@@ -49,29 +49,39 @@ def default_toy_model(betas=(1.0, 0.1)) -> MultiScaleHawkes:
 
 def simulate_toy_market(T=6.5 * 3600, model: MultiScaleHawkes | None = None, tick=0.01,
                         start_px=20.00, start_spread_ticks=5, p_move=0.35, seed=None,
-                        day="2025-01-02") -> pd.DataFrame:
+                        day="2025-01-02", surprise_impact: bool = False) -> pd.DataFrame:
     """Return ``(events, timeline)`` shaped like the real pipeline's, with ``t`` in
-    seconds since the open (see :func:`minihawks.toxicity.prepare_day`)."""
+    seconds since the open (see :func:`minihawks.toxicity.prepare_day`).
+
+    ``surprise_impact=True``: a market order's chance of moving the price is
+    ``min(0.95, p_move * 2 * mu / lambda)`` for its own type, so an order that
+    arrives out of a quiet book (low ``exc_same``) moves the price more."""
     rng = np.random.default_rng(seed)
     model = model or default_toy_model()
     # Unmarked dynamics; sizes are drawn independently (the toy does not test marks).
     t, c, _ = model.simulate(T, random_state=rng.integers(1 << 31))
+    p_mo = np.full(len(t), p_move)
+    if surprise_impact and len(t):
+        from .hawkes import core
+        R = core.excitation_sums(t, c, np.ones(len(t)), model._b, model.n_types)
+        lam = model.mu_[c] + np.einsum("njk,njk->n", model.alpha_[c], R * model._b)
+        p_mo = np.minimum(0.95, p_move * 2 * model.mu_[c] / lam)
     w = rng.choice([100, 100, 100, 200, 300, 500, 1000], size=len(t))
     bid = round(start_px / tick)
     ask = bid + start_spread_ticks
     rows = []
     E = EventType
-    for ti, ci, wi in zip(t, c, w):
+    for ti, ci, wi, pm in zip(t, c, w, p_mo):
         b0, a0 = bid, ask
         px = np.nan
         if ci == E.MO_SELL:
             px = bid
-            if rng.random() < p_move:     # permanent impact: whole quote shifts down
+            if rng.random() < pm:         # permanent impact: whole quote shifts down
                 bid -= 1
                 ask -= 1
         elif ci == E.MO_BUY:
             px = ask
-            if rng.random() < p_move:
+            if rng.random() < pm:
                 bid += 1
                 ask += 1
         elif ci == E.LO_BID:

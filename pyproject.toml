@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minihawks"
+version = "0.3.0"
+description = "Hawkes-process tools for limit order book research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Isaac McAllister" }]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "zstandard>=0.21",   # pandas uses it to read Databento .csv.zst files
+    "tzdata",            # time zone database for "US/Eastern" on systems without one
+]
+
+[project.optional-dependencies]
+# The original BBO-1s modelling (XGBoost / sklearn). xgboost ships win_arm64 wheels.
+ml = ["scikit-learn>=1.3", "xgboost>=2.0", "joblib>=1.3"]
+viz = ["matplotlib>=3.7", "seaborn>=0.13"]
+notebooks = ["minihawks[ml,viz]", "jupyterlab>=4"]
+# Databento's client needs databento-dbn, which has no Windows ARM wheel (Dec 2026).
+# Not required: the loaders read the .csv.zst files Databento's portal delivers.
+databento = ["databento>=0.60"]
+dev = ["minihawks[ml]", "pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"minihawks._vendor.hawkeslib" = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+filterwarnings = ["ignore::SyntaxWarning", "ignore:no explicit representation of timezones"]

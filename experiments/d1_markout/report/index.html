@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passive quoting with a Hawkes toxicity filter: first real-data test</title>
+<meta name="claude:search" content="A research report on simulated passive quoting in eight Nasdaq stocks, testing whether a Hawkes-process order-flow forecast filters out adversely selected fills. Long-form write-up with a green summary band, key figures, equations and twelve charts: markout curves, waterfalls, lag sweep, parameter stability and a national-best-quote check.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101614);--ink:light-dark(#14201d,#e8efe9);--ink2:light-dark(#4d5b57,#a9b8b2);--rule:light-dark(#dfe6e3,#2a3532);--hero:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f5f8f6,#18211e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff;padding:40px 20px 32px}
+header .in,main,nav .in{max-width:1000px;margin:0 auto}
+h1{font:700 clamp(30px,5vw,48px)/1.06 "Inter Tight",Inter,sans-serif;margin:0 0 18px;color:var(--lime)}
+header p{max-width:72ch;font-size:17px}
+header strong{color:#fff}
+header img{width:100%;background:#fff;border-radius:6px;margin:18px 0;display:block}
+header table{border-collapse:collapse;width:100%;font-size:15px}
+header td{border-top:1px solid #ffffff33;padding:9px 10px 9px 0;vertical-align:top}
+header td:first-child{color:var(--lime);width:38%}
+header thead{display:none}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:2}
+nav .in{display:flex;gap:18px;overflow-x:auto;padding:10px 20px;font-size:14px;white-space:nowrap}
+nav a{color:var(--ink2);text-decoration:none;flex:none}nav a:hover{color:var(--ink)}
+main{padding:8px 20px 60px}
+h2{font:700 26px/1.15 "Inter Tight",Inter,sans-serif;margin:44px 0 12px;padding-top:16px;border-top:3px solid var(--hero)}
+h3{font:600 18px/1.3 Inter,sans-serif;margin:28px 0 8px}
+p,li{max-width:72ch}
+main img{width:100%;border:1px solid var(--rule);border-radius:6px;background:#fff;margin:10px 0 6px}
+strong{font-weight:600}
+code{font-size:14px;background:var(--card);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--card);padding:12px;border-radius:6px;overflow-x:auto}pre code{background:none;padding:0}
+.arithmatex{overflow-x:auto;overflow-y:hidden}
+main table{border-collapse:collapse;font-size:15px}main td,main th{border-bottom:1px solid var(--rule);padding:6px 10px 6px 0;text-align:left}
+html{scroll-padding-top:56px}
+</style></head><body>
+<header><div class="in"><h1>Passive quoting with a Hawkes toxicity filter: first real-data test</h1><p><strong>Bottom line.</strong> A quote one tick inside Nasdaq's spread in eight wide-spread mid-cap stocks loses about <strong>1.1 cents per share</strong> after a 30-second hold (t ≈ −20 across 80 stock-days). The Hawkes toxicity filter does not separate good fills from bad ones at any decision lag. <strong>Stop condition 1 is triggered: stop this version of direction 1.</strong> Two things are worth keeping. First, the losses happen mostly in the first tenth of a second after the fill, which is a speed problem. Second, the simple trade-imbalance baseline does carry information, but with the <em>opposite</em> sign to the one assumed.</p>
+<p><img alt="When the money disappears" src="figs/04b_when_lost.png" /></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>Nasdaq order-by-order feed (XNAS.ITCH MBO), 3–21 March 2025, 8 stocks, 15 trading days each</td>
+</tr>
+<tr>
+<td>Test set</td>
+<td>32,991 simulated fills on 80 out-of-sample stock-days (10 test days × 8 stocks)</td>
+</tr>
+<tr>
+<td>Net P&amp;L, 30 s hold</td>
+<td><strong>−1.07 ¢/share</strong> (95% CI ±0.11), calm half −1.13 ¢</td>
+</tr>
+<tr>
+<td>Filter effect (calm − toxic), 30 s, decided 0.2 s early</td>
+<td>Hawkes −0.09 ¢ (t = −1.2), trade imbalance −0.15 ¢ (t = −2.2)</td>
+</tr>
+<tr>
+<td>Databento spend</td>
+<td>about $1.45 of the $5 budget</td>
+</tr>
+</tbody>
+</table></div></header>
+<nav><div class="in"><a href="#s0">The finance you need, in math terms</a><a href="#s1">The question and the stop conditions</a><a href="#s2">Data and universe</a><a href="#s3">What is simulated</a><a href="#s4">Result 1</a><a href="#s5">Result 2</a><a href="#s6">Lag sweep</a><a href="#s7">Parameter stability across days</a><a href="#s8">Robustness</a><a href="#s9">What this means, and what to try next</a><a href="#s10">Reproduce</a></div></nav>
+<main><h2 id="s0">1. The finance you need, in math terms</h2>
+<p>A <strong>limit order book</strong> is two sorted multisets of resting orders: <strong>bids</strong> (offers to buy at price ≤ <span class="arithmatex">\(p\)</span>) and <strong>asks</strong> (offers to sell at price ≥ <span class="arithmatex">\(p\)</span>). Prices live on a grid of <strong>ticks</strong> ($0.01 for these stocks). Write <span class="arithmatex">\(b_t\)</span> for the best (highest) bid and <span class="arithmatex">\(a_t\)</span> for the best (lowest) ask.</p>
+<ul>
+<li><strong>Spread</strong> <span class="arithmatex">\(s_t = a_t - b_t\)</span>, and <strong>mid</strong> <span class="arithmatex">\(m_t = (a_t + b_t)/2\)</span>. The mid stands in for "the price" at time <span class="arithmatex">\(t\)</span>.</li>
+<li>A <strong>market order</strong> (an <em>aggressor</em>) trades immediately against the best resting orders. The side that rests is the <strong>maker</strong> and the side that crosses is the <strong>taker</strong>. Exchanges pay makers a small <strong>rebate</strong> per share and charge takers a fee, and a retail broker also charges a commission.</li>
+<li><strong>Market making</strong> means resting on both sides and earning roughly the spread. The risk is <strong>adverse selection</strong>: you tend to be filled exactly when someone knows the price is about to move through you. A buyer who lifts your ask just before the price jumps up has "picked you off". Order flow that does this is called <strong>toxic</strong>.</li>
+<li>The <strong>markout</strong> of a fill measures this. For a fill at price <span class="arithmatex">\(p\)</span> with sign <span class="arithmatex">\(\sigma = +1\)</span> if we bought and <span class="arithmatex">\(-1\)</span> if we sold:</li>
+</ul>
+<div class="arithmatex">\[
+\underbrace{\sigma\,(m_{t+h} - p)}_{\text{gross}_h} \;=\; \underbrace{\sigma\,(m_{t^-} - p)}_{\text{spread capture}\;&gt;\;0} \;+\; \underbrace{\sigma\,(m_{t+h} - m_{t^-})}_{\text{adverse move}_h}
+\]</div>
+<p>and <span class="arithmatex">\(\text{net}_h = \text{gross}_h + \text{rebate} - \text{fees}\)</span>. Spread capture is what quoting inside the spread earns. The adverse move is what the market takes back. The strategy needs <span class="arithmatex">\(\mathbb{E}[\text{net}_h] &gt; 0\)</span>.</p>
+<ul>
+<li><strong>NBBO</strong> (national best bid and offer) is the best price across all US exchanges. Our book is Nasdaq's alone, so Section 9 checks how much that matters.</li>
+</ul>
+<h2 id="s1">2. The question and the stop conditions</h2>
+<p>If we had posted one tick inside the spread, would the fills have made money after costs? And does a Hawkes forecast of one-sided order flow pick out the good fills <em>out of sample</em>? Both stop conditions were fixed in the README before any results:</p>
+<ol>
+<li>Unfiltered net markout is deeply negative <strong>and</strong> the calm half does not get above zero in walk-forward testing: <strong>stop</strong>.</li>
+<li>The filter works at 0 s decision lag but not at 0.2 s: the idea needs speed that a retail setup lacks: <strong>stop</strong>.</li>
+</ol>
+<h2 id="s2">3. Data and universe</h2>
+<p>Stocks were screened on Nasdaq's own book. I kept names priced $30–300 with $3–15M a day of Nasdaq dollar volume. From 4 March minute bars, I kept those whose median spread was 3–15 ticks and at least 3 ticks in 90% or more of minutes. Then I took the 8 with the most shares traded. They are ordinary mid-caps around $30–36, not especially volatile. Their spread is wide because few people quote them on Nasdaq.</p>
+<p><img alt="Universe" src="figs/01_universe.png" /></p>
+<p>About 15,000 book events a day per stock: 10% market orders, 57% limit-order adds at the best price, 33% cancels at the best price.</p>
+<h2 id="s3">4. What is simulated</h2>
+<ol>
+<li><strong>Book.</strong> Replay every MBO message (add, cancel, modify, trade, fill) to rebuild Nasdaq's best bid and ask. I checked on real data that a trade arrives as T, then F, then C for the resting order, which is the order the event encoder assumes.</li>
+<li><strong>Quote.</strong> Using the book as it was 0.2 s ago, if the spread was at least 3 ticks, quote bid <span class="arithmatex">\(= b + 1\)</span> tick and ask <span class="arithmatex">\(= a - 1\)</span> tick, for 100 shares.</li>
+<li><strong>Fill.</strong> A real market sell that hits Nasdaq's bid would have hit ours first, because we were alone at a better price. After a fill, that side stays dark for 0.2 s. Inventory is ignored.</li>
+<li><strong>Markouts</strong> at 5, 30 and 120 s, plus a fine grid from 0.1 s to 300 s.</li>
+</ol>
+<p><img alt="Four minutes of ATAT" src="figs/02_anatomy.png" /></p>
+<h3>The toxicity model</h3>
+<p>Six event types <span class="arithmatex">\(c \in \{\text{MO}^\pm, \text{LO}^{\text{bid/ask}}, \text{CX}^{\text{bid/ask}}\}\)</span> follow a marked multivariate Hawkes process with three fixed decay rates <span class="arithmatex">\(\beta_k \in \{1, 0.1, 0.01\}\,\mathrm{s}^{-1}\)</span>:</p>
+<div class="arithmatex">\[
+\lambda_i(t) = \mu_i + \sum_{j}\sum_{k=1}^{3} \alpha_{ijk}\,\beta_k \sum_{t_m &lt; t,\; c_m = j} w_m\, e^{-\beta_k (t - t_m)}, \qquad w_m = \text{log-size mark}.
+\]</div>
+<p>EM fits <span class="arithmatex">\(\mu \in \mathbb{R}^6\)</span> and <span class="arithmatex">\(\alpha \in \mathbb{R}^{6\times6\times3}\)</span> on the previous 5 days. At time <span class="arithmatex">\(t_{\text{fill}} - \ell\)</span> (decision lag <span class="arithmatex">\(\ell\)</span>) the model forecasts, cascade included, the expected counts <span class="arithmatex">\(E_c\)</span> of each event type over the next 5 s, through a matrix exponential. For a bid fill the score is</p>
+<div class="arithmatex">\[
+\text{tox} = \frac{(E_{\text{MO}^-} + E_{\text{CX}^{\text{bid}}}) - (E_{\text{MO}^+} + E_{\text{CX}^{\text{ask}}})}{\text{sum}} \in [-1, 1],
+\]</div>
+<p>which is predicted selling pressure against us. Ask fills mirror it. The <strong>baseline</strong> is the same ratio built from realised signed market-order volume over the last 10 s, with nothing fitted. A fill is "toxic" if its score exceeds the median score of the <em>training</em> days' fills at the same lag.</p>
+<h2 id="s4">5. Result 1: the fills lose money, and fast</h2>
+<p><img alt="Waterfall" src="figs/03_waterfall.png" /></p>
+<p>On average we capture 2.16 ¢ of spread, and the market takes back 2.56 ¢ within 5 s, 3.12 ¢ within 30 s and 3.51 ¢ within 120 s. Rebate minus stand-in fees costs another 0.17 ¢. Net is <strong>−0.56 / −1.07 / −1.44 ¢</strong> at 5 / 30 / 120 s, with t-statistics of −11, −20 and −23. Here t is the day-clustered mean divided by its standard error over the 80 stock-days.</p>
+<p><img alt="Markout curves" src="figs/04_markout_curves.png" /></p>
+<p>The markout curve shows <em>when</em> the loss happens. At 0.1 s after the fill the mid has already moved 2.19 ¢ against us. That is the whole spread capture, so gross P&amp;L is about zero after a tenth of a second. The top figure splits it up:</p>
+<ul>
+<li><strong>−0.62 ¢: the trade's own impact.</strong> The market order that filled us also emptied Nasdaq's best level.</li>
+<li><strong>−1.59 ¢: reaction within 0.1 s.</strong> Other quoters reprice almost immediately. That is faster than a retail round trip, and this is where adverse selection really lives.</li>
+<li><strong>−0.85 ¢: slow drift from 0.1 s to 30 s.</strong></li>
+</ul>
+<p><strong>Is the loss an artefact?</strong> The simulation is pessimistic in one respect. For a trade of 100 shares or fewer (76% of fills), our quote would have absorbed the whole trade, and the impact on Nasdaq's book would not have happened. Crediting all of that impact back still leaves <strong>−0.60 ¢/share (t = −10)</strong>. The right-hand panel of the top figure shows this. In other respects the simulation is optimistic: a real quote changes others' behaviour, real queue position is worse than "alone at the top", and Section 9 shows the Nasdaq-only view adds about 0.3 ¢ of flattery. The sign of the result is robust.</p>
+<h2 id="s5">6. Result 2: neither filter rescues it</h2>
+<p><img alt="Calm vs toxic per stock" src="figs/05_per_symbol.png" /></p>
+<p>For every stock the calm half loses money too: Hawkes calm half −1.13 ¢ (t = −18.5). <strong>Stop condition 1 is met.</strong></p>
+<p><img alt="Each out-of-sample day" src="figs/08_daily_scatter.png" /></p>
+<p>Day by day, the calm half beats the toxic half on only 44% of stock-days for both scorers, which is a coin flip.</p>
+<p><img alt="Deciles" src="figs/07_deciles.png" /></p>
+<p>Ranking fills by score within each day shows why. The Hawkes score is essentially flat across deciles: rank correlation with the 30 s move is +0.025. The trade-imbalance score is informative but <strong>backwards</strong>: its "calmest" decile is the worst (−4.9 ¢) and its "most toxic" decile is the best (−2.1 ¢), rank correlation +0.041 (t = 5.1). A positive correlation means a higher "toxicity" score went with a <em>better</em> outcome for us.</p>
+<p>The reading: a fill that arrives <em>against</em> the recent flow sees the price bounce back. One example is a sell hitting our bid after a burst of buying. A fill that arrives <em>with</em> the recent flow, the continuation of a one-sided burst, is the one that gets run over. This is short-term momentum in flow. The filter's sign convention assumed the opposite. The Hawkes score leans the same backwards way, only more weakly (its rank correlation is also positive).</p>
+<h2 id="s6">7. Lag sweep</h2>
+<p><img alt="Lag sweep" src="figs/06_lag_sweep.png" /></p>
+<p>The calm-minus-toxic gap is tested at decision lags of 0, 0.2, 0.5, 1 and 2 s. Hawkes stays within noise of zero at every lag and horizon, even at 0 s, so stop condition 2 is moot: there is no effect at zero lag to lose. The baseline's gap is negative at every lag and barely decays out to 2 s: −0.15 ¢ at 0.2 s and −0.21 ¢ at 2 s for 30 s holds. That slow decay is the one encouraging fact here, because a signal that survives 2 s of staleness is usable without colocation.</p>
+<h2 id="s7">8. Parameter stability across days</h2>
+<p><img alt="Stability" src="figs/09_stability.png" /></p>
+<p>I fitted the Hawkes model on each of the 120 stock-days separately.</p>
+<ul>
+<li>The <strong>branching ratio</strong>, the spectral radius of <span class="arithmatex">\(n_{ij} = \bar w \sum_k \alpha_{ijk}\)</span>, is the share of events "caused" by earlier events. It averages <strong>0.90</strong> with a typical day-to-day standard deviation of 0.09. On 12 of 120 days it exceeds 1, which means the fitted process is non-stationary. Most likely these are days whose activity trend (busy open, quiet lunch) a constant <span class="arithmatex">\(\mu\)</span> cannot absorb, so the excitation term soaks it up.</li>
+<li>The structure is stable and sensible. Market buys trigger market buys (0.55) and bid adds (1.22, the book refilling behind a rising price), mirrored for sells. Large entries vary by about <strong>30%</strong> day to day, small ones much more, and baselines <span class="arithmatex">\(\mu\)</span> by about 38%.</li>
+</ul>
+<p>The model is therefore well identified in its large entries. Its failure as a filter is not instability. The forecast it produces, near-term flow imbalance, simply does not predict markouts in the assumed direction.</p>
+<h2 id="s8">9. Robustness</h2>
+<p><strong>Nasdaq-only book versus the national best quote.</strong> I also pulled top-of-book from Cboe BZX, NYSE Arca and NYSE for the 10 test days ($0.11) and rebuilt a 4-venue best bid and offer.</p>
+<p><img alt="NBBO check" src="figs/11_nbbo.png" /></p>
+<ul>
+<li>At 99.7% of fills our quote was at or better than every other venue's best price, and strictly better at 98.7%. The fills are therefore not "behind the NBBO". Any order that reached Nasdaq's book at our price would plausibly have reached us.</li>
+<li>Measured against the 4-venue mid, spread capture drops from 2.15 ¢ to <strong>1.84 ¢</strong>. The Nasdaq-only view <em>flatters</em> the strategy by about 0.3 ¢/share, so the true result is worse.</li>
+<li>Still missing: EDGX, IEX, MEMX and the dark pools. About a third of traded volume on a sample day hit hidden Nasdaq orders, which the event model cannot see.</li>
+</ul>
+<p><strong>Costs.</strong> The fee numbers are stand-ins: 0.35 ¢ commission plus 0.02 ¢ clearing, against a 0.20 ¢ rebate.</p>
+<p><img alt="Costs" src="figs/10_costs.png" /></p>
+<p>Even with a top-tier net rebate of 0.3 ¢/share, about what large market makers get, the calm half loses about 0.65 ¢. Costs are not the problem. Gross P&amp;L at 30 s is already −0.90 ¢.</p>
+<h2 id="s9">10. What this means, and what to try next</h2>
+<ol>
+<li><strong>Stop this version.</strong> Quoting one tick inside a wide Nasdaq spread, with or without a flow filter, is adversely selected within 100 ms. Faster participants reprice before any retail-latency strategy can react.</li>
+<li><strong>The backwards signal is the lead.</strong> Treat "fill arrives against recent flow" as the <em>good</em> state. A walk-forward test with that sign fixed in advance, and with only the training-day threshold, is cheap to run on the data already downloaded. The decile figure uses within-day ranks, so its −4.9 vs −2.1 ¢ spread is in-sample. It needs that proper test before anyone gets excited. Even its best decile only roughly breaks even before costs at 30 s, so on its own it would make losses smaller, not turn a profit.</li>
+<li><strong>Model changes, if the Hawkes route continues.</strong> Use a time-varying baseline <span class="arithmatex">\(\mu(t)\)</span>, since 12 of 120 days fitted as explosive. Fit the score's direction rather than assume it. Forecast the mid move directly, for example as a regression on the Hawkes state, instead of a flow ratio.</li>
+<li><strong>Simulation upgrades before any re-test.</strong> Model queue position, quote only at 4+ tick spreads (the money is in the 0.1 s reaction, so wider spreads give more cushion), and add the other venues to the book.</li>
+</ol>
+<h2 id="s10">Reproduce</h2>
+<pre><code class="language-powershell">.venv-arm\Scripts\python experiments\d1_markout\run_full_study.py --data-dir data\mbo\XNAS.ITCH --symbols ATAT VITL ZLAB DRS WSBC SRRK CRNX FORM
+.venv-arm\Scripts\python experiments\d1_markout\make_report_figures.py
+</code></pre>
+<p>The run takes about 20 minutes on 8 cores. Numbers are in <code>summary.json</code> and fill-level results in <code>../results/</code> (not in git; regenerate them). Download scripts are in <code>experiments/d1_markout/data_scripts/</code>. Downloads run from the x64 venv because <code>databento</code> has no Windows ARM wheel.</p></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{try{renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]})}catch(e){}}</script>
+</body></html>

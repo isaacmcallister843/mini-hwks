@@ -17,116 +17,133 @@ and what the designer is looking for. Every surviving strategy has to be
 runnable through a retail API (IBKR Canada, US products), with no leverage, no
 options and a few thousand USD.
 
-Budget: $35 of Databento for rounds 2 to 6. Spent before round 2: about $9.67.
-Round 2: $3.68. Total so far: about $13.35. The coordinator's guide for rounds
-3 to 6 is about $6 a round. Round 3 cap: $5.50.
+Budget: $35 of Databento for rounds 2 to 6. Ledger total after round 3:
+**$13.20** (`data/spend_ledger.csv`; the "$13.35 before round 3" in the round 3
+files was wrong). Left: $21.80, about $7 a round for rounds 4, 5 and 6. Round
+4 cap: $4.00.
 
-## The tree after round 2
+Working rules from Isaac (2026-12-14): everything runs on the laptop in **one**
+implementation thread (no parallel threads fighting for cores; be patient);
+the first task of a round is a speed-up when the last round was slow; R3-C
+stays parked until he sets `SEC_USER_AGENT`.
+
+## The tree after round 3
 
 ```
-continuous market (the fastest quote wins)
-├─ D1  inside quote + Hawkes toxicity filter, 8 Nasdaq mid-caps ........ DEAD (−1.1 c/share)
-├─ E1  any depth, model-gated, same names ............................... DEAD (0 of 60 rules)
-├─ E2  thin wide-spread names ("pond"), mid markout +7.2 c .............. DEAD
-│      └─ R2-A  long-only inventory, auction/overnight exits ............ DEAD (best of 96 runs −$2.3
-│               a name-day; spread +$44.6, inventory moves −$54.8;
-│               the markout is gone by the next close)
-└─ R2-B  thin class of twin share classes, hedged with the liquid one ... DEAD (0 of 35 pairs)
-index timing
-└─ E3  SPY last-half-hour momentum + Hawkes branching gate .............. DEAD (net −0.67 bp, gate t −1.6)
+continuous market (the fastest quote wins) ............................ CLOSED
+   D1, E1 quoting in liquid mid-caps; E2, R2-A thin "pond" names;
+   R2-B twin share classes: all dead
+index timing: E3 SPY last-half-hour momentum + Hawkes gate ............ DEAD
 auctions (one price, no speed race)
-├─ R2-C closing-auction liquidity on ordinary nights, exit at the open .. DEAD in this form
-│       (reversal real, b ≈ −1 to −1.5, but 5 bp against 4 bp of costs;
-│       failed the pre-registered test: hedged −1.8 bp a day)
-├─ R3-A close → open on predictable nights: forced selling into the
-│       close (incl. leveraged single-stock ETFs), overnight "tug of war" . ROUND 3 (improvement)
-└─ R3-B open → close or +1/3/5 days after an overnight gap down ......... ROUND 3 (my choice)
-slow public signals (days to weeks, a handful of trades)
-└─ R3-C clusters of insider purchases (SEC Form 4), hold 1 to 12 weeks .. ROUND 3 (dark horse)
+├─ R2-C close → open on ordinary nights ............................... DEAD (5 bp against 4 bp of costs)
+├─ R3-B open → close or +1/3/5 days after a gap down .................. DEAD (the paper's 168 bp a day is
+│                                                                       7.5 bp with true auction prices; best t 1.24)
+└─ R3-A close → open on chosen nights ................................. NEAR MISS (no pass)
+   ├─ leveraged-ETF night: fall ≥ 3%, fund volume above the median .... t 1.98; mechanism t ≈ 3 ┐ R4-A: one frozen
+   └─ tug of war: 60-night overnight habit, top 2% .................... t 1.90                  ┘ replication each
+paid for bearing a risk, with a slow public off switch
+└─ R4-B short-volatility ETF held only while the VIX curve slopes up .. ROUND 4 (my choice)
+Hawkes at a slow clock (hours to days, auctions for execution)
+└─ R4-C price shocks spreading between related stocks ................. ROUND 4 (dark horse; Isaac's request)
+slow public filings (days to weeks, a handful of trades)
+├─ R3-C clusters of insider purchases (SEC Form 4) .................... PARKED by Isaac (needs SEC_USER_AGENT)
+└─ odd-lot tender offers (small holders are not prorated) ............. PARKED with it (needs the same SEC access)
 ```
 
 ## Dead, and why (do not revisit without new evidence)
 
 | Line | Why it is dead |
 |---|---|
-| Passive quoting in liquid mid-caps at any depth (D1, E1) | The touch is competitive; we lose about a tick standing in front of it and are last in queue at it. No feature set finds good fills. |
-| Passive quoting in thin wide-spread names, any inventory or exit rule (E2, R2-A) | The +7 c markout is a two-minute effect. Held to the close it is noise; real participants who did the same lost 9.5 c by the close; half of fills are not offset by the close; the spread earned is less than the price moves on the shares held. |
-| Quoting the thin class of dual-class companies (R2-B) | The "liquid" class is rarely liquid, and where one class is truly thin it barely trades. No candidates. |
-| Hawkes state as a predictor of direction, fill toxicity or flow (D1, E1, E3, R2-A) | Four nulls. It never beat time-since-last-trade, counts or volatility. The engine is fast and frozen (`engine-freeze-r2`); use it only where a point process is the natural object, and always against a simple baseline. Nothing in round 3 uses it. |
+| Passive quoting anywhere in the continuous market (D1, E1, E2, R2-A, R2-B) | In liquid names the touch is competitive and we are last in the queue. In thin names the +7 c markout is a two-minute effect that costs 28 c to leave and is gone by the close. Twin classes: no candidates. |
+| Hawkes state as a predictor of direction, fill toxicity or flow **at sub-minute clocks** (D1, E1, E3, R2-A) | Four nulls; it never beat time-since-last-trade, counts or volatility. The engine is fast and frozen (`engine-freeze-r2`). R4-C is the first test at a clock where speed does not matter; it must still beat a simple baseline. |
 | SPY end-of-day momentum, any gate (E3) | Base effect faded after 2023; gate has the wrong sign. |
-| Closing-auction liquidity on ordinary nights, LOC placed minutes early (R2-C) | The deviation is 5 bp and an early order catches a third of it. Imbalance-only orders, which would catch more, are not offered by IBKR. |
-| Mid-price markouts as a score; long-only overnight numbers without a hedge | E2: +7 c at the mid was −28 c at a real exit. R2-C: +15 bp a trade was overnight market drift. Score with explicit exits and as excess over the market. |
+| Closing-auction liquidity on ordinary nights (R2-C) | The deviation is 5 bp and an early order catches a third of it. |
+| Buying overnight gap-downs at the open (R3-B) | With true auction prices the published reversal is 4% of its size and not significant; the 09:27 quote is too poor to pick names (median miss 36 bp). |
+| Mid-price markouts as a score; long-only overnight numbers without a benchmark | E2: +7 c at the mid was −28 c at a real exit. R2-C: +15 bp a trade was overnight market drift. Score with explicit exits and as excess over the market. |
 
-## Considered for round 3 and not chosen
+## Considered for round 4 and not chosen
 
 | Idea | Why not now |
 |---|---|
-| Treasury auction cycle in bond ETFs (Lou, Yan and Zhang 2013: prices dip before auctions and recover, 9 to 24 bp over five days either side) | Fleming, Liu and Nguyen (NY Fed staff report 1188, 2026) extend it to 2024 with intraday data: the dip-and-recovery is about 17 bp for the 30-year bond over six hours, strongest 2007 to 2014 and weaker since, and the multi-day effect "does not persist at the same magnitude". The long-only half in TLT would be 5 to 8 bp against 3.4 bp of costs and 50 bp of noise. Fails the cost test before any data is bought. |
-| Pre-FOMC drift on SPY (Lucca and Moench 2015) | Kurov, Wolfe and Gilbert (2021) find it gone after 2015, with or without a press conference. Free to test on the SPY bars on disk, but about 60 events cannot settle it either way. |
-| End-of-day reversal in single stocks (Baltussen, Da and Soebhag 2025: the day's losers bounce in the last half hour) | Entry at 15:30 has to cross a spread and it is a day trade. If R3-A finds forced selling into the close, look at this next; it needs one more quote (15:30) in the panel. |
-| Midpoint orders in IBKR's own dark pool against retail flow | The only place we might meet uninformed flow without speed, but there is no historical data for it and paper trading does not simulate it. Only a live test could tell; park until something else justifies opening the account. |
-| Closing auction on index-rebalance days only | A handful of days a year; no test with power. R3-A's "forced seller" family covers the same mechanism with daily observations. |
-| IEX D-Limit orders | IBKR does not appear to offer the order type. |
-| Closed-end fund discounts | Needs daily NAV data from outside Databento. Now that R3-C uses free SEC data, a free NAV source would reopen this. |
-| Crypto market making; options strategies | Fees above spreads; no options under Isaac's preference. |
+| New variants of the leveraged-ETF rule (real fund assets in place of the volume proxy; adding index and sector funds such as TQQQ or SOXL to each stock's pressure; a dose-response rule on $y \times F$) | Every one of these is a new choice made after seeing the development data. With a t of 1.98 the only honest next step is the same rule on nights nobody has looked at (R4-A). If it passes, these become round 5 hypotheses to be tested on data after November 2026. |
+| The same close → open trade on SPY or QQQ after a sell-off (Boyarchenko, Larsen and Whelan 2023, "The overnight drift") | Free with the SPY bars on disk, but underpowered: a 5 to 10 bp effect against about 90 bp of overnight noise on about 40 nights a year gives t ≈ 1.4 over eight years. Same reason calendar effects (turn of the month, macro announcement days, option-expiry week) are out: eight years cannot confirm or kill them. |
+| FINRA daily short-sale volume as a cross-sectional signal | Free and daily, but the published long-short effect is about 1.2% a month; the long-only half over a five-day hold is 5 to 10 bp against 4 bp of costs. Fails the cost test before any data. Also what the file measures is disputed (much of it is market makers filling retail buys). |
+| Odd-lot tender offers: when a company buys back shares by tender, holders of fewer than 100 shares are often exempt from proration, so a 99-share position is bought in full at the tender price (Lakonishok and Vermaelen 1990, from memory, not re-read) | The most promising idea found this round for an account of this size: an edge that exists *because* the position is small. But the list of offers and their terms is in SEC filings, and SEC access is parked. First in line with R3-C when Isaac sets `SEC_USER_AGENT`. |
+| Paper-trading mechanics test (IB Gateway on the ARM laptop, LOC and MOO orders, data lines) | Still the largest untested risk, but it needs Isaac to open the account and log in; an implementation thread cannot do that. Raised with him in the round 4 summary. |
+| Treasury auction cycle, pre-FOMC drift, end-of-day reversal, IBKR dark-pool midpoint orders, IEX D-Limit, closed-end fund discounts, crypto market making, options | Unchanged from the round 3 list (too small since 2014; gone since 2015; day trade across a spread; no data; not offered; needs NAV data; fees; excluded). |
 
-## Round 3 in one paragraph each
+## Round 4 in one paragraph each
 
-* **Task 0.** One panel: official opening and closing auction prices, the
-  quote at 09:27 and at 15:50, and pre-market volume, for the 400 most traded
-  Nasdaq-listed stocks (universe fixed with March 2025 data), March 2025 to
-  November 2026, split into a development half and a test half. First find the
-  cheapest source that reproduces R2-C's cross prints.
-* **R3-A (improvement on R2-C).** Same trade as R2-C (in at the close, out at
-  the open), chosen nights: after a hard fall into the close, especially in
-  stocks with leveraged single-stock ETFs that must sell at the close
-  (Barbon, Beckmeyer, Buraschi and Moerke), and in stocks whose gains keep
-  arriving overnight (Lou, Polk and Skouras). 14 rules.
-* **R3-B (my choice).** The other auction. Buy at the open what gapped down
-  overnight relative to the market, split by pre-market volume into quiet and
-  loud gaps; sell at that close or 1, 3, 5 days later (Della Corte, Kosowski
-  and Wang; Bahcivan, Dam and Gonenc). 24 rules.
-* **R3-C (dark horse).** Clusters of insider purchases from SEC Form 4,
-  entered a day after the filing at the real ask, held 5, 20 or 60 days, exit
-  at the real bid; 2019 to 2023 development, 2024 to 2026 test (Cohen, Malloy
-  and Pomorski; Alldredge and Blank). 24 rules. The first design that fits a
-  cash account without caveats.
+* **Task 0.** First the speed-up Isaac asked for: measure where round 3's hour
+  went (the 713 small downloads on 4 threads, each quoted twice, were at
+  least 20 minutes of it), fix the downloader, and check that nothing changes. Then
+  extend the panel to two blocks nobody has looked at: forward (March to
+  November 2026) and backward (July 2024 to mid March 2025).
+* **R4-A (improvement).** No new rule. The two round 3 near misses, frozen
+  exactly, run once on the two fresh blocks with a pre-registration committed
+  before any fresh row is read. Pass needs t ≥ 2.5 on fresh nights alone (the
+  development t does not count). Fail closes close → open trading in single
+  stocks for good.
+* **R4-B (my choice).** A different kind of edge: being paid to carry a risk.
+  Hold the short-volatility ETF (SVXY, −0.5x VIX futures) only on days after
+  the VIX term structure closed upward sloping (VIX below VIX3M), else cash;
+  one daily decision from free public numbers, a few dozen trades a year,
+  May 2018 to November 2026. Judged on alpha over a beta-matched SPY position,
+  drawdown, and a replay of 5 February 2018 (Cheng 2019; Johnson 2017; Simon
+  and Campasano 2014).
+* **R4-C (dark horse, Isaac's request).** The seismologists' aftershock model
+  (ETAS, a Hawkes process) on price shocks in hourly data: does a shock in one
+  stock raise the rate of same-direction shocks in related stocks over the
+  next hours and days, and does that beat counting shocks or yesterday's peer
+  return? Model-free event study first, then the pooled Hawkes fit on the
+  frozen engine, then a close-auction trading rule (Aït-Sahalia, Cacho-Diaz
+  and Laeven 2015; Lillo and Mantegna 2003; Petersen et al. 2010; Scherbina
+  and Schlusche 2020).
 
-## Open questions I want round 3 to answer
+## Open questions I want round 4 to answer
 
-1. Is there a one-row-a-day source of true auction prices? (Task 0 P0; it
-   decides how long a panel later rounds can afford.)
-2. Does a stock that fell hard by 15:50 come back overnight, and more so
-   where leveraged ETFs must sell? (R3-A A1)
-3. Is the overnight "tug of war" still about 10 bp a night, and does its long
-   side clear 12 bp gross? (R3-A A1, A2)
-4. With real auction prices, do overnight gaps revert or continue, and does
-   pre-market volume tell the two apart? (R3-B B1)
-5. Does the reversal, if any, keep building over five days? (R3-B)
-6. Is the insider-cluster effect still there after the filing date and after
-   real spreads? (R3-C C1, C2)
+1. Do the leveraged-ETF night and the tug of war hold on fresh nights, or was
+   1.98 the top of a noisy heap of 14 rules? (R4-A)
+2. Does the regression coefficient that carries the mechanism ($c$, more
+   reversal where funds are large) replicate out of sample? (R4-A)
+3. After 2018, is there still alpha in short volatility once equity beta is
+   taken out, and does the term-structure switch keep the drawdown under a
+   third? (R4-B)
+4. At an hours-to-days clock, how much of a stock's shock rate comes from
+   related stocks, with what half-life, and is it signed? (R4-C C0, C1)
+5. Does a fitted Hawkes kernel predict next-night or next-day returns better
+   than a shock count or the peers' return? (R4-C C2)
+6. Where did the wall-clock time go, and how fast can a 400-name block be
+   bought now? (Task 0)
 
 ## Notes for the next design round
 
-* If R3-A and R3-B both fail on size (effects of a few bp), the auction path
-  is closed for stocks at this account size; do not design a fourth variant.
-* If R3-B shows quiet gaps reverting over several days, the natural extension
-  is the multi-day "liquidity provision" version with a proper news filter
-  (earnings dates from a free calendar) and a longer panel.
-* If R3-C passes its gate, the family to explore is other free public
-  filings with a slow clock (large-holder 13D filings, buyback announcements)
-  and closed-end fund discounts.
-* If nothing survives round 3, round 4 should put one slot on a live,
-  small-size paper test of mechanics (IB Gateway on the ARM laptop, order
-  types, data lines), because several "unconfirmed" items in the context file
-  now decide feasibility more than any backtest.
-* Facts worth keeping: Nasdaq takes LOC orders until 15:58 and MOO orders
-  until 09:28 (IBKR's pages agree; one says LOO until 09:29:30); Databento's
-  daily bars on the Nasdaq feed are not official opens or closes; `imbalance`
-  costs about $0.00065 a symbol-day whatever the window; ten seconds of
-  `trades` after the open is too expensive for a wide panel; the FINRA
-  pattern-day-trader rule was replaced on 4 June 2026 (see the context file
-  for the IBKR caveat); IBKR streaming data is limited to 100 lines.
+* If R4-A passes for either rule: round 5 is a paper-trading design for it
+  (needs Isaac's IBKR login) plus the parked refinements as new hypotheses on
+  data after November 2026. If both fail: the auction path is closed for
+  stocks at this account size. Do not design another variant.
+* If R4-B passes: next are a premium estimate from VIX futures (Cheng's own
+  measure) in place of the index ratio, position sizing, and the tax form
+  question (commodity-pool ETFs issue a Schedule K-1). If it fails on alpha
+  but not on drawdown, say so plainly in the final report: it is then a way to
+  hold equity-like risk, not an edge.
+* If R4-C finds signed spread between peers: extend the history with the
+  backward block's hourly bars and test on the forward block. If it finds
+  clustering without sign (the likely outcome): Hawkes at slow clocks predicts
+  *when*, not *which way*, and without options that cannot be traded; close
+  the Hawkes line in the final report with that sentence.
+* If SEC access arrives: R3-C as specified, and odd-lot tenders as the dark
+  horse.
+* Facts worth keeping: official open = `XNAS.ITCH` `statistics` stat_type 1,
+  official close = `EQUS.SUMMARY` `ohlcv-1d` (about $0.03 per month of 400
+  names); `EQUS.SUMMARY` history appears to start 2024-07-01 (catalog pages;
+  confirm with `metadata.get_dataset_range`); `bbo-1m` snapshots are the
+  expensive part of a panel; the 09:27 Nasdaq quote is poor outside the top 50
+  names; Databento allows 100 concurrent connections, 100 time-series and 20
+  metadata requests a second (rate-limits page); Nasdaq takes LOC until 15:58
+  and MOO until 09:28; the development, backward and forward blocks are
+  contiguous (2024-07-01 to 2026-11-25); R2-C's files sit inside the forward
+  block.
 
 ## Log
 
@@ -136,3 +153,8 @@ slow public signals (days to weeks, a handful of trades)
   `e5aa1ae`): all three closed; engine frozen. `experiments/ROUND2_REPORT.md`.
 * 2026-12-13: round 3 designed. Specs in `experiments/round3/specs/`, branch
   `claude/project-thread-f2dn4j`.
+* 2026-12-13: round 3 run on branch `claude/project-thread-iczhos` (commit
+  `1968dff`): nothing passed; R3-A near miss; R3-B dead; R3-C parked; cheap
+  auction-price source found. `experiments/ROUND3_REPORT.md`. Spend $1.29.
+* 2026-12-13: round 4 designed. Specs in `experiments/round4/specs/`, branch
+  `claude/project-thread-pnysk9`.

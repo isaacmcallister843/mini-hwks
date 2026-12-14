@@ -60,8 +60,8 @@ clever or fast.
   beta counts, and it may be nothing.
 * The loss comes in one day. On 5 February 2018 the index SVXY tracks rose
   about 96% in a day (verify and cite); a −0.5x fund loses about 48% on such
-  a day, and the curve was still in contango the evening before. A switch
-  that reads closing values is always one day late.
+  a day. A switch that reads closing values is always one day late, and
+  was probably still on that morning (pass-rule item 7 computes it).
 * Since 2018 selling volatility has become crowded (option-income ETFs,
   same-day options), which may have thinned the premium.
 * Eight and a half years contain about five independent spikes (December

@@ -29,7 +29,8 @@ LOG = RES / "get_data.log"
 EXP = "R3-T0"
 CAP = 3.00
 HALF_CAP = {"dev": 1.70, "test": 1.30}
-HALVES = {"dev": ("2025-03-17", "2026-02-27"), "test": ("2026-03-02", "2026-11-27")}
+HALVES = {"dev": ("2025-03-17", "2026-02-27"), "test": ("2026-03-02", "2026-11-27"),
+          "back": ("2024-07-02", "2025-03-14")}   # round 4: EQUS.SUMMARY starts 2024-07-02
 R2C = HERE.parent / "r2c_close_auction" / "results"
 
 
@@ -54,7 +55,7 @@ def calendar():
     last = rth.groupby("d").m.max()
     # NYSE/Nasdaq 13:00 early closes in the panel window (exchange holiday calendars); SPY's 1-minute bars
     # include after-hours trading, so the bar test alone misses most of them.
-    known = {"2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24"}
+    known = {"2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03", "2025-11-28", "2025-12-24", "2026-11-27", "2026-12-24"}
     short = sorted(set(last[last < 959].index) | (known & set(last.index)))
     return sorted(last.index), short
 

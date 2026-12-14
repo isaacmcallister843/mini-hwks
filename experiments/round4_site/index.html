@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 4: fresh nights, a volatility fund, and aftershocks</title>
+<meta name="claude:search" content="Research reports on simulated passive quoting experiments with US stock order-book data. Long-form article pages with charts, tables and formulas, each opening with its bottom line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e8e8ee);--mut:light-dark(#5c6070,#a3a7b8);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e5ea,#262838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:28px 16px}
+header h1{font:600 clamp(30px,5vw,46px)/1.08 Spectral,Georgia,serif;margin:0 auto;max-width:980px}
+header p{max-width:980px;margin:10px auto 0;opacity:.9}
+nav{display:flex;gap:18px;flex-wrap:wrap;max-width:980px;margin:0 auto;padding:12px 16px;border-bottom:1px solid var(--rule)}
+nav a{color:var(--acc);font-weight:600;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+article{max-width:980px;margin:0 auto;padding:24px 16px 48px;border-bottom:6px solid var(--acc)}
+article h1{font:600 clamp(28px,4vw,40px)/1.1 Spectral,Georgia,serif;margin:.6em 0 .4em}
+h2{font:600 26px/1.2 Spectral,Georgia,serif;margin:1.8em 0 .5em}
+h3{font-size:18px}
+p,li{max-width:72ch}
+img{max-width:100%;height:auto;display:block;margin:18px 0;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+strong{color:var(--acc)}
+code{font-size:.9em;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+html{scroll-padding-top:60px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body>
+<header><h1>Round 4: fresh nights, a volatility fund, and aftershocks</h1><p>Backtests on real Nasdaq auction prices and hourly bars, July 2024 to November 2026 (SVXY from 2018). Costs are included throughout.</p></header>
+<nav><a href="#r0">Round 4</a><a href="#r1">Task 0 (round 4)</a><a href="#r2">R4-A</a><a href="#r3">R4-B</a><a href="#r4">R4-C</a></nav>
+<article><h1 id="r0">Round 4: the near misses read on fresh nights, a volatility fund, and aftershocks</h1>
+<p><strong>Bottom line. Nothing passed. The two round 3 near misses failed on fresh data, and the two new ideas
+stopped at their development gates.</strong> R4-A ran round 3's two best overnight rules, unchanged and
+pre-registered, on 361 nights nobody had looked at (July 2024 to March 2025, March to November 2026).
+The leveraged-ETF rule made <strong>−14.7 bp a day (t −0.92)</strong> and the tug-of-war rule <strong>−3.4 bp (t −0.41)</strong>.
+The mechanism behind the first rule did not replicate either. Per the pre-registration, close-to-open
+trading in single stocks is closed for this project. R4-B (hold the short-volatility fund SVXY only when
+the VIX curve slopes up) earned no alpha over the same stock-market exposure: the best variant made +3.0%
+a year with <strong>t 0.25</strong>, a drawdown of −38%, and a loss of about 48% on 5 February 2018. R4-C (do big price
+moves come in aftershocks, across related stocks?) found that they do. About half of all 3-sigma moves are
+aftershocks, and a Hawkes model predicts <em>when</em> they come out of sample. But it predicts <strong>no direction</strong>:
+the best trading rule had t 1.27 and the Hawkes signal never beat a plain shock count. R3-C (insider buying)
+stays <strong>parked</strong> on Isaac's instruction. Task 0 made the data pipeline about four times faster and bought
+both fresh panel blocks for <strong><span class="arithmatex">\(1.41**. Round spend: **\)</span>2.46</strong> (cap $4.00).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Task 0: speed and fresh blocks</th>
+<th>R4-A: night shift, replicated</th>
+<th>R4-B: volatility carry</th>
+<th>R4-C: aftershocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Can a round's data come in minutes, and are fresh blocks clean?</td>
+<td>Do round 3's two near misses hold on unseen nights?</td>
+<td>Does SVXY with a curve switch earn more than its stock-market risk?</td>
+<td>Do big moves cluster across related stocks, and does it predict returns?</td>
+</tr>
+<tr>
+<td>Headline</td>
+<td>365 requests in 3.5 min (was about 20); blocks back (173 d) and forward (188 d) pass every check</td>
+<td>LETF rule −14.7 bp/day (t −0.92); tug of war −3.4 (t −0.41); mechanism c −8.1 (t −1.24)</td>
+<td>V1 alpha +3.0%/yr (t 0.25), Sharpe 0.36 vs SPY 0.47, max drawdown −38%</td>
+<td>Half of shocks are aftershocks; peers add a little, mostly opposite-sign; best rule t 1.27, Hawkes &lt; count</td>
+</tr>
+<tr>
+<td>Stop rule</td>
+<td>delivered; 3-min target missed (4.9 min)</td>
+<td>pre-registered pass rule: FAIL both</td>
+<td>B1 gate</td>
+<td>C2 gate (forward bars not bought)</td>
+</tr>
+<tr>
+<td>Spend / cap</td>
+<td>$1.41 / $1.80</td>
+<td>$0.06 / $0.20</td>
+<td>$0.10 / $0.25</td>
+<td>$0.89 / $1.70</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>done</strong></td>
+<td><strong>closed</strong> (pre-registered)</td>
+<td><strong>closed</strong></td>
+<td><strong>closed; Hawkes line ends</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reports: <a href="#r1">Task 0</a> · <a href="#r2">R4-A</a> ·
+<a href="#r3">R4-B</a> · <a href="#r4">R4-C</a>.
+Numbers: <a href="#"><code>round4_results.json</code></a>.</p>
+<hr />
+<h2>Ranked by what survived</h2>
+<ol>
+<li><strong>R4-C: a true description, no trade.</strong> At a clock of hours to days, shocks (a slot return 3 standard
+   deviations from the market's) come in clusters. Of every 100, about 50 are background, 25 follow the
+   stock's own earlier shocks (a half-life of a quarter of a trading day), 6 to 12 follow market-wide
+   shocks, and 13 to 15 follow shocks in the stock's 10 most correlated peers (1-day half-life). Adding
+   peers improves the out-of-sample fit in 4 of 6 months, and weighting by shock size in all 6. But an
+   up-shock is as likely to be followed by a down-shock as an up-shock, and peers lean toward the
+   <em>opposite</em> sign. So the model forecasts volatility, not direction. Every Hawkes trading rule lost, and
+   none beat counting recent shocks.
+   <img alt="R4-C sources" src="r4c_aftershocks/figs/C1_sources.png" /></li>
+<li><strong>R4-A: a clean negative.</strong> The pre-registration (<code>e76e993</code>) was committed before any fresh row was
+   read. The LETF rule made +21 bp per trade in the forward block but −13 bp per day. Nights with fewer than
+   ten qualifying names all lost; 65 broad sell-off nights gained. The tug-of-war rule split by block
+   (+8.1 backward, −10.4 forward). Round 3's t of 1.98 was the top of a noisy heap.
+   <img alt="R4-A equity" src="r4a_night_shift_replication/figs/A_equity.png" /></li>
+<li><strong>R4-B: stock-market risk in another wrapper.</strong> SVXY's return is mostly equity beta (about 0.8). The VIX
+   curve switch barely changes the average day (+0.17%, t 0.38 for V1), and it acts a day late: all
+   variants were long through 5 February 2018. Shown afterwards for information only, 2023 to 2026 was
+   worse (alpha −16%/yr, −21% on 5 August 2024). Plainly, for Isaac: it is a commodity pool, it issues a
+   K-1, it needs IBKR's complex-products permission, and one day can take half of it.
+   <img alt="R4-B equity" src="r4b_volatility_carry/figs/B_equity.png" /></li>
+<li><strong>Task 0: infrastructure.</strong> Parallel downloads with one paced quote pass cut a 365-request panel block
+   from about 20 minutes to 3.5; a round like round 3 would now take 25 to 30 minutes instead of 51. The compute steps already took 3.2 minutes, so they were not touched. The panel
+   now covers 598 trading days (2024-07-02 to 2026-11-25) in three blocks.
+   <img alt="coverage" src="r4_task0/figs/P_coverage_all.png" /></li>
+</ol>
+<h2>Gates and the numbers that decided them</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Gate</th>
+<th>Required</th>
+<th>Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R4-A LETF rule</td>
+<td>pre-registered pass rule on fresh nights</td>
+<td>net &gt; 0, t ≥ 2 (all seven items)</td>
+<td>−14.7 bp/day, t −0.92; mechanism c −8.06 (t −1.24)</td>
+</tr>
+<tr>
+<td>R4-A tug of war</td>
+<td>same</td>
+<td>same</td>
+<td>−3.4 bp/day, t −0.41</td>
+</tr>
+<tr>
+<td>R4-B</td>
+<td>B1: alpha t ≥ 2, Sharpe &gt; SPY, drawdown &lt; 35%</td>
+<td>all three</td>
+<td>best alpha t 0.25; Sharpe 0.36 vs 0.47; drawdown −38%</td>
+</tr>
+<tr>
+<td>R4-C into C2</td>
+<td>(a) peer continuation t ≥ 2 or (b) peers help OOS and asymmetry stable</td>
+<td>either</td>
+<td>(a) t −0.73; (b) 4/6 months and 5/6 refits, exactly at threshold</td>
+</tr>
+<tr>
+<td>R4-C C2</td>
+<td>net &gt; 0, t ≥ 2, gross ≥ 2x cost, retail &gt; 0</td>
+<td>all</td>
+<td>best t 1.27 (peer-return rule, not Hawkes); G − count t −0.23 to −1.22</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Most surprising, per experiment</h2>
+<ul>
+<li><strong>Task 0:</strong> the slow part is Databento's <em>price quote</em> call (1.2 to 2 s each, server side), not the
+  download. More threads do not help it.</li>
+<li><strong>R4-A:</strong> in the forward block the per-trade and per-day means have opposite signs. A few broad
+  sell-off nights with many trades carry the per-trade mean; most nights lose.</li>
+<li><strong>R4-B:</strong> the curve switch is worth almost nothing, and the tighter versions are worse. Switching on the
+  close sits out the rebound and is still in on the first day of the next spike.</li>
+<li><strong>R4-C:</strong> how symmetric the clustering is. "Volatility spreads", not "news spreads".</li>
+</ul>
+<h2>What this round closes</h2>
+<ul>
+<li>Close-to-open trading in single stocks (pre-registered; no variants).</li>
+<li>Short-volatility funds with a curve switch, at daily frequency.</li>
+<li>The Hawkes line at the hours-to-days clock. This is the fifth time a fitted Hawkes model has failed to
+  beat a simple baseline, and the first at a clock where speed does not matter. Without options, a
+  volatility forecast with no direction cannot be traded.</li>
+<li>Still open: R3-C (insider clusters), parked until Isaac has time for the SEC data.</li>
+</ul>
+<p><strong>Spend.</strong> Task 0 $1.4109, R4-A $0.0619, R4-B $0.0974, R4-C <span class="arithmatex">\(0.8867: **\)</span>2.4569** of a <span class="arithmatex">\(4.00 cap.
+The ledger over all rounds is now **\)</span>15.65**. Not bought: R4-C forward hourly bars (cap $0.70).</p></article><article><h1 id="r1">Task 0 (round 4): a faster pipeline, and two fresh blocks of the auction panel</h1>
+<p><strong>Bottom line.</strong> The data part of a round is now about four times faster. A 365-request panel block takes
+3.5 minutes to quote and download, where round 3 took about 20. A round like round 3 would now take
+25 to 30 minutes instead of 51. The 3-minute target for a ~190-request block was <strong>missed</strong> (4.9 min):
+Databento's price-quote call alone now takes 1.2 to 2 s, whatever the thread count. Both fresh blocks were
+bought and built: <strong>backward</strong> 2024-07-02 to 2025-03-14 (173 days) and <strong>forward</strong> 2026-03-02 to
+2026-11-25 (188 days). They cost <strong>$1.41</strong> against an estimate of $1.42 and a cap of $1.80. They pass every
+check the spec allows: on average 387 to 399 of 400 names a day have both official prices, the returns add
+up exactly, and the official-close sources agree on 99.95% or more of name-days. No mean return or signal
+was computed in Task 0.</p>
+<p>Details of the speed work: <a href="../timing.md"><code>timing.md</code></a>.</p>
+<h2>Part S in brief</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Round 3</th>
+<th>Round 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Downloader</td>
+<td>quote pass, then a second quote inside every download, 4 threads</td>
+<td><code>dbget.get_many</code>: one paced quote pass, cap on the total, 8 threads, no re-quote, atomic files, locked ledger</td>
+</tr>
+<tr>
+<td>Download rate</td>
+<td>0.59 requests a second</td>
+<td>1.21 a second at 16 threads (four <code>504</code> errors, "gateway timed out"); 1.37 a second at 8 threads with no failures</td>
+</tr>
+<tr>
+<td>365-request block, quote and download</td>
+<td>about 20 to 25 min</td>
+<td>3.5 min</td>
+</tr>
+<tr>
+<td>Compute steps (panel, R3-A, R3-B, site)</td>
+<td>not timed</td>
+<td>3.2 min in total; under the 5-minute bar, so not changed</td>
+</tr>
+<tr>
+<td>Reproduction</td>
+<td></td>
+<td><code>panel_dev.parquet</code> rebuilt byte-identical (same SHA-256); R3-A gives 23.1 bp, t 1.98 and 14.7 bp, t 1.90</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Largest remaining cost.</strong> Databento's own latency, which is not ours to fix. Each price quote takes 1.2 to
+2 s and each file 5 to 6 s, at every thread count we tried.</p>
+<h2>Part D: what was bought</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Days</th>
+<th>Prices (<code>EQUS.SUMMARY</code> daily bars + <code>XNAS.ITCH</code> statistics)</th>
+<th>15:50 quotes (<code>bbo-1m</code>)</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>forward</td>
+<td>188</td>
+<td>$0.30</td>
+<td>$0.45</td>
+<td>$0.75</td>
+</tr>
+<tr>
+<td>backward</td>
+<td>173</td>
+<td>$0.24</td>
+<td>$0.42</td>
+<td>$0.66</td>
+</tr>
+<tr>
+<td><strong>both</strong></td>
+<td>361</td>
+<td>$0.54</td>
+<td>$0.87</td>
+<td><strong>$1.41</strong> (estimate $1.42; cap $1.80)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 09:24 to 09:28 quotes and the pre-market hour were <strong>not bought</strong> (no round 4 experiment uses them).
+Those columns are NaN in <code>panel_back.parquet</code> and <code>panel_test.parquet</code>.</p>
+<p><strong>Dataset ranges</strong> (free <code>metadata.get_dataset_range</code>, 2026-12-14). <code>EQUS.SUMMARY</code> starts on <strong>2024-07-02</strong>,
+not 2024-07-01, so the backward block starts there. It has more than 120 days, so it was built with volume
+and nothing was dropped from R4-A's test. <code>XNAS.ITCH</code> starts on 2018-05-01. Half days skipped: 2024-07-03,
+2024-11-29, 2024-12-24 and 2026-11-27.</p>
+<p><strong><code>panel_all.parquet</code></strong> stacks the three blocks with a <code>block</code> column (<code>back</code>, <code>dev</code>, <code>fwd</code>). Every rolling
+column is recomputed across block boundaries from the raw daily rows, half days included (as
+<code>build_panel.build</code> does), so the first day of <code>dev</code> and of <code>fwd</code> has a previous close and 20-day statistics.
+Check: on the development rows after day 25 (where history no longer matters), every column equals
+<code>panel_dev.parquet</code> to within 1e-15.</p>
+<h2>Checks on the fresh blocks (the only ones run)</h2>
+<p><img alt="coverage" src="r4_task0/figs/P_coverage_all.png" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>backward</th>
+<th>development</th>
+<th>forward</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Names a day with both official prices (monthly range)</td>
+<td>387 to 395</td>
+<td>395 to 397</td>
+<td>397 to 399</td>
+</tr>
+<tr>
+<td>Adding-up: overnight + intraday = close-to-close, worst error over stock-months without gaps</td>
+<td>1.2e-15 (2,347 stock-months)</td>
+<td>1.1e-15 (3,564)</td>
+<td>1.3e-15 (3,177)</td>
+</tr>
+<tr>
+<td>Break flags (missing price or overnight move above 25%), excluding each block's first day</td>
+<td>1,256 of 68,926</td>
+<td>716 of 94,661</td>
+<td>409 of 75,090</td>
+</tr>
+<tr>
+<td>Name-days with a 15:50 quote</td>
+<td>99.94%</td>
+<td>99.99%</td>
+<td>99.98%</td>
+</tr>
+<tr>
+<td>Median 15:50 spread</td>
+<td>6.3 bp</td>
+<td>6.2 bp</td>
+<td>7.0 bp</td>
+</tr>
+<tr>
+<td>Close (<code>EQUS.SUMMARY</code>) agrees with Nasdaq's closing cross within half a cent</td>
+<td>99.95%</td>
+<td>99.99%</td>
+<td>99.999%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The adding-up check skips months that contain a half day: that day is not a row, so the month's chain of
+returns has a gap there.</p>
+<p><strong>When the rolling columns start in the backward block:</strong> previous close 2024-07-05, 20-day median dollar
+volume 2024-07-17, 20-day standard deviations 2024-07-25 (for all names from those dates). Before
+those dates the rows are breaks or have NaN statistics.</p>
+<h2>What R4-A and R4-C need to know</h2>
+<ul>
+<li>The backward block has about twice as many break flags as the development block. Most are names that did
+  not trade yet, or were not in their current form, in mid-2024. Three names first appear after July 2024:
+  <strong>EXE, NBIS, SNDK</strong> (listings or ticker changes). None of the 400 is missing entirely.</li>
+<li>The universe was ranked on March 2025 data, so for backward nights membership looks ahead. The list of
+  leveraged ETFs holds funds alive in December 2026, so funds that closed earlier are missing. R4-A states
+  both limits.</li>
+<li>Split flags: no extra handling. A split shows up as an overnight move above 25% and is flagged as a break,
+  as in round 3.</li>
+<li>The funds' daily bars for both fresh blocks (R4-A, $0.06) are in <code>data/r3/letf/letf_{back,test}.*</code>. The
+  universe's hourly bars for the development block (R4-C, $0.89) are in <code>data/r4/hourly/dev/</code>.</li>
+</ul>
+<h2>Files</h2>
+<p><code>get_round4.py</code> (every round 4 download), <code>build_all.py</code> (blocks, stacking, checks), <code>time_steps.py</code>
+(timers), <code>results/</code> (logs, <code>checks.json</code>, <code>dl_*.json</code>), <code>summary.json</code> (in <code>report/</code>).</p></article><article><h1 id="r2">R4-A: the night shift, read once more. Both near misses FAIL on fresh nights</h1>
+<p><strong>Bottom line: FAIL for both rules.</strong> The pre-registration was committed (<code>e76e993</code>) before any fresh row
+was read. The two round 3 rules then ran, unchanged, on 361 nights nobody had looked at: July 2024 to
+March 2025 and March to November 2026. The <strong>leveraged-ETF rule</strong> earned <strong>−14.7 bp a day, t −0.92</strong>, and
+lost in both blocks. The <strong>tug-of-war rule</strong> earned <strong>−3.4 bp a day, t −0.41</strong>: it was positive on the
+backward block and negative on the forward one. The mechanism behind the first rule (more overnight
+reversal where leveraged funds are large) <strong>did not replicate</strong>: its coefficient is −8.1 with t −1.24 on
+fresh nights, and has the wrong sign on the backward block. Round 3's t of 1.98 was the top of a noisy heap.
+Per the pre-registration, <strong>close-to-open trading in single stocks is closed for this project</strong>. No further
+backtest of either rule or of any variant will be run.</p>
+<p><strong>Terms</strong> (as in round 3). <em>Closing / opening auction</em>: Nasdaq's single-price auctions at 16:00 and 09:30.
+<em>LOC</em>: limit-on-close order; <em>MOO</em>: market-on-open order. <em>LETF</em>: a leveraged or inverse single-stock ETF;
+it must trade the stock in the direction of the day's move at the close. <em>F</em>: the funds' rebalancing
+volume divided by the stock's volume. <em>y</em>: the stock's return from yesterday's close to 15:50 today.
+<em>Excess return</em>: the stock minus the equal-weight average of the 400 names that night. <em>bp</em>: 0.01%.
+<em>Net per day</em>: the mean over trade days of each day's average net excess, which is the pre-registered
+measure. <em>t</em>: that mean over its standard error, with the day as the unit. <em>Research book</em>: every selected
+name. <em>Retail book</em>: the two strongest names, $2,500 each.</p>
+<h2>The table (rule × block)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Block</th>
+<th>Nights</th>
+<th>Trades a day</th>
+<th>Fill</th>
+<th>Gross excess</th>
+<th>Plain gross</th>
+<th>Market drift</th>
+<th>Commission</th>
+<th>Auction fees</th>
+<th>Other costs</th>
+<th>Net / trade</th>
+<th><strong>Net / day</strong></th>
+<th><strong>t</strong></th>
+<th>Days &gt; 0</th>
+<th>Worst day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LETF</td>
+<td>backward</td>
+<td>173</td>
+<td>1.3</td>
+<td>99%</td>
+<td>−3.8</td>
+<td>−5.0</td>
+<td>−1.2</td>
+<td>2.9</td>
+<td>0.3</td>
+<td>0.25</td>
+<td>−7.3</td>
+<td><strong>−17.7</strong></td>
+<td><strong>−0.62</strong></td>
+<td>54%</td>
+<td>−1,237</td>
+</tr>
+<tr>
+<td>LETF</td>
+<td>forward</td>
+<td>188</td>
+<td>7.7</td>
+<td>99%</td>
+<td>25.8</td>
+<td>34.5</td>
+<td>8.7</td>
+<td>3.6</td>
+<td>0.7</td>
+<td>0.30</td>
+<td>21.1</td>
+<td><strong>−13.0</strong></td>
+<td><strong>−0.68</strong></td>
+<td>54%</td>
+<td>−836</td>
+</tr>
+<tr>
+<td>LETF</td>
+<td><strong>fresh</strong></td>
+<td>361</td>
+<td>4.6</td>
+<td>99%</td>
+<td>21.8</td>
+<td>29.2</td>
+<td>7.4</td>
+<td>3.5</td>
+<td>0.7</td>
+<td>0.30</td>
+<td>17.3</td>
+<td><strong>−14.7</strong></td>
+<td><strong>−0.92</strong></td>
+<td>54%</td>
+<td>−1,237</td>
+</tr>
+<tr>
+<td>LETF</td>
+<td>development (stand-alone, reference)</td>
+<td>237</td>
+<td>3.1</td>
+<td></td>
+<td>17.5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>23.1</td>
+<td>1.98</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>LETF</td>
+<td>development (stacked run)</td>
+<td>237</td>
+<td>3.2</td>
+<td>99%</td>
+<td>15.1</td>
+<td>9.7</td>
+<td>−5.4</td>
+<td>3.2</td>
+<td>0.6</td>
+<td>0.29</td>
+<td>11.0</td>
+<td>22.1</td>
+<td>1.89</td>
+<td>60%</td>
+<td>−436</td>
+</tr>
+<tr>
+<td>LETF</td>
+<td>all three</td>
+<td>598</td>
+<td>4.0</td>
+<td>99%</td>
+<td>19.7</td>
+<td>23.2</td>
+<td>3.5</td>
+<td>3.4</td>
+<td>0.7</td>
+<td>0.30</td>
+<td>15.4</td>
+<td>−0.7</td>
+<td>−0.06</td>
+<td>56%</td>
+<td>−1,237</td>
+</tr>
+<tr>
+<td>Tug of war</td>
+<td>backward</td>
+<td>173</td>
+<td>5.2</td>
+<td>99%</td>
+<td>12.5</td>
+<td>19.5</td>
+<td>7.0</td>
+<td>3.7</td>
+<td>1.1</td>
+<td>0.35</td>
+<td>7.4</td>
+<td><strong>8.1</strong></td>
+<td><strong>0.52</strong></td>
+<td>57%</td>
+<td>−706</td>
+</tr>
+<tr>
+<td>Tug of war</td>
+<td>forward</td>
+<td>188</td>
+<td>7.9</td>
+<td>100%</td>
+<td>−7.0</td>
+<td>−3.3</td>
+<td>3.7</td>
+<td>3.1</td>
+<td>0.4</td>
+<td>0.26</td>
+<td>−10.8</td>
+<td><strong>−10.4</strong></td>
+<td><strong>−1.14</strong></td>
+<td>51%</td>
+<td>−612</td>
+</tr>
+<tr>
+<td>Tug of war</td>
+<td><strong>fresh</strong></td>
+<td>361</td>
+<td>6.6</td>
+<td>99%</td>
+<td>0.3</td>
+<td>5.3</td>
+<td>5.0</td>
+<td>3.3</td>
+<td>0.7</td>
+<td>0.30</td>
+<td>−4.0</td>
+<td><strong>−3.4</strong></td>
+<td><strong>−0.41</strong></td>
+<td>53%</td>
+<td>−706</td>
+</tr>
+<tr>
+<td>Tug of war</td>
+<td>development (stand-alone, reference)</td>
+<td>237</td>
+<td>6.0</td>
+<td></td>
+<td>18.3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>14.7</td>
+<td>1.90</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tug of war</td>
+<td>development (stacked run)</td>
+<td>237</td>
+<td>8.0</td>
+<td>100%</td>
+<td>14.8</td>
+<td>14.8</td>
+<td>0.0</td>
+<td>3.0</td>
+<td>0.5</td>
+<td>0.27</td>
+<td>11.1</td>
+<td>11.1</td>
+<td>1.79</td>
+<td>58%</td>
+<td>−287</td>
+</tr>
+<tr>
+<td>Tug of war</td>
+<td>all three</td>
+<td>598</td>
+<td>7.2</td>
+<td>100%</td>
+<td>6.7</td>
+<td>9.5</td>
+<td>2.8</td>
+<td>3.2</td>
+<td>0.6</td>
+<td>0.28</td>
+<td>2.7</td>
+<td>3.0</td>
+<td>0.56</td>
+<td>55%</td>
+<td>−706</td>
+</tr>
+</tbody>
+</table></div>
+<p>All figures are in bp. "Other costs" are clearing plus regulatory fees. The development block's own numbers
+move a little in the stacked run because its first weeks now have history, as the spec expected. The
+stand-alone run reproduces round 3 exactly (Task 0, S4).</p>
+<p><img alt="equity" src="r4a_night_shift_replication/figs/A_equity.png" /></p>
+<h2>Pass rule (fresh nights only)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Required</th>
+<th>LETF rule</th>
+<th>Tug of war</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>net per day &gt; 0, t ≥ 2.5</td>
+<td>−14.7 bp, t −0.92 ✗</td>
+<td>−3.4 bp, t −0.41 ✗</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mean &gt; 0 in each block; forward t ≥ 1.5</td>
+<td>−17.7 / −13.0, t −0.68 ✗</td>
+<td>+8.1 / −10.4, t −1.14 ✗</td>
+</tr>
+<tr>
+<td>3</td>
+<td>gross ≥ 3x cost</td>
+<td>21.8 vs 4.5 ✓</td>
+<td>0.3 vs 4.3 ✗</td>
+</tr>
+<tr>
+<td>4</td>
+<td>net &gt; 0 with auction fees doubled, and without the top 1% of overnight moves</td>
+<td>−15.3 / −9.0 ✗</td>
+<td>−4.1 / +3.6 ✗</td>
+</tr>
+<tr>
+<td>5</td>
+<td>retail book: net excess &gt; 0 and plain net &gt; 0</td>
+<td>+<span class="arithmatex">\(1,796 / +\)</span>2,905 ✓</td>
+<td>−<span class="arithmatex">\(19 / +\)</span>1,348 ✗</td>
+</tr>
+<tr>
+<td>6</td>
+<td>real t above the 97.5th percentile of 200 placebo t's</td>
+<td>−0.92 vs 1.13 ✗</td>
+<td>−0.41 vs 0.53 ✗</td>
+</tr>
+<tr>
+<td>7</td>
+<td>coefficient on y×F &lt; 0 with t ≤ −2</td>
+<td>−8.1, t −1.24 ✗</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Verdict</strong></td>
+<td><strong>FAIL</strong></td>
+<td><strong>FAIL</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="placebo" src="r4a_night_shift_replication/figs/A_placebo.png" /></p>
+<h2>Mechanism (reported whatever the verdict)</h2>
+<p>Coefficient on <span class="arithmatex">\(y \times F\)</span> (y in %, F a ratio; left side in bp; standard errors clustered by day):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>next-night excess: c (t)</th>
+<th>push into the close: c (t)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>development (stacked)</td>
+<td>−15.6 (−3.08)</td>
+<td>+4.2 (+2.85)</td>
+</tr>
+<tr>
+<td>backward</td>
+<td>+4.7 (+0.59)</td>
+<td>−3.3 (−1.05)</td>
+</tr>
+<tr>
+<td>forward</td>
+<td>−11.1 (−1.44)</td>
+<td>+2.1 (+1.55)</td>
+</tr>
+<tr>
+<td>fresh (both)</td>
+<td>−8.1 (−1.24)</td>
+<td>+0.1 (+0.05)</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="mechanism" src="r4a_night_shift_replication/figs/A_mechanism.png" /></p>
+<p>On the forward block both coefficients have the predicted sign at about half their development size, but
+not significantly. On the backward block both have the wrong sign. The quintile plot (exploratory) has no
+pattern. The funds grew a lot: from 25 funds on 8 universe stocks in July 2024 to 192 funds on 77 stocks in
+October 2026. F did not grow with them (median 0.5% to 2%, 90th percentile 11% to 24%, no trend), so the
+pressure per stock did not rise. The effect does not grow with the number of funds.</p>
+<p><img alt="growth" src="r4a_night_shift_replication/figs/A_letf_growth.png" />
+<img alt="by month" src="r4a_night_shift_replication/figs/A_by_month.png" /></p>
+<h2>Research book against retail book</h2>
+<p>The two books disagree, and the disagreement is the most instructive part. On forward nights the LETF rule
+made <strong>+21 bp per trade</strong> over 1,446 trades, but <strong>−13 bp per day</strong>. Split by how many names qualified that
+night (forward block): nights with 1, 2, 3 to 4 and 5 to 9 names lost −24, −49, −40 and −32 bp per trade
+(104 nights). The 65 nights with 10 or more names gained +39 bp per trade over 1,095 trades. Those are broad
+sell-off nights that bounced. The pre-registered measure weights nights equally, so the rule fails. Buying
+every name would have done better, but that gain is one kind of night (market-wide sell-offs in 2026), not
+the fund mechanism, and plain market drift helps: plain gross is 29 bp against 22 bp of excess. The retail
+book made +<span class="arithmatex">\(2,905 on fresh nights (\)</span>1,796 over the market). That clears item 5, but it is the same
+sell-off bounce.</p>
+<h2>The six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>LETF rule</th>
+<th>Tug of war</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency (decision at 15:50, auction fills)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Cost (gross ≥ 3x cost)</td>
+<td>pass per trade; irrelevant, the per-day mean is negative</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>Exit (explicit auction exit)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Robustness (both blocks, both directions of time)</td>
+<td><strong>fail</strong></td>
+<td><strong>fail</strong></td>
+</tr>
+<tr>
+<td>Executable (LOC/MOO on Nasdaq names)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Account (cash account, one position a night)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How this would run through IBKR (for the record; nothing goes to paper)</h2>
+<p>As round 3: LOC at the close, MOO with <code>tif="OPG"</code>, decision at 15:50. The LETF rule needs 15:50 quotes for
+at most 77 names, which fits in 100 data lines. IBKR's own LOC cutoff for Nasdaq names and whether it accepts
+a LOC priced 2% through the market are still not settled by any page found tonight. IBKR's MOC page gives a
+general 15-minute rule (<a href="https://www.interactivebrokers.com/en/trading/orders/moc.php">IBKR MOC</a>). Answer:
+<strong>test on paper</strong>, which is now moot.</p>
+<h2>Spend and record</h2>
+<p>Fund bars for both fresh blocks: <strong>$0.06</strong> (cap $0.20). Pre-registration commit: <strong><code>e76e993</code></strong>. The round
+3 code, LETF list and universe were checked byte-identical to <code>1968dff</code> at run time
+(<code>summary.json → frozen_files</code>).</p>
+<p><strong>Appendix (record only; these rules have now been seen on all the data and can never be promoted).</strong>
+Fresh nights, net bp a day (t): <code>P:x&lt;=-3</code> −1.3 (−0.25); <code>P:x&lt;=-5</code> −0.6 (−0.07); <code>P:z&lt;=-2</code> +9.7 (+1.59);
+<code>P:letf y&lt;=-3</code> −6.8 (−0.52); <code>P:letf y&lt;=-5</code> +15.7 (+0.98); <code>T:S20 top10 raw</code> −4.5 (−0.87);
+<code>T:S20 top10 tstat</code> −4.5 (−1.14); <code>T:S20 top2 raw</code> −0.5 (−0.06); <code>T:S20 top2 tstat</code> +2.2 (+0.37);
+<code>T:S60 top10 raw</code> −2.4 (−0.33); <code>T:S60 top10 tstat</code> −4.6 (−0.86); <code>T:S60 top2 raw</code> +6.8 (+0.52).
+None is above t 1.6.</p>
+<h2>Closing items</h2>
+<ul>
+<li><strong>Gate that decided it:</strong> item 1, fresh t ≥ 2.5. The results were −0.92 (LETF) and −0.41 (tug of war),
+  and item 2 failed in the forward block alone.</li>
+<li><strong>Most surprising:</strong> the per-trade mean and the per-day mean have opposite signs in the forward block
+  (+21 bp per trade, −13 bp per day): every group of nights with fewer than ten qualifying names lost, and
+  only broad sell-off nights gained. Whatever is there is a market-wide bounce, not the fund mechanism.</li>
+<li><strong>If it were my money:</strong> nothing more on close-to-open in single stocks. What I would keep from this line:
+  the official-price panel (cheap, exact) and the discipline that a t near 2 on the best of 14 rules means
+  nothing. The one idea worth a fresh look is the "sell-off day" effect (many names falling together bounce
+  overnight). But it is a market-wide bet, closer to buying the index after a bad day, which the design log
+  already judged underpowered over eight years.</li>
+</ul></article><article><h1 id="r3">R4-B: volatility carry with an off switch. STOP at the development gate: no alpha after market beta</h1>
+<p><strong>Bottom line: STOP at B1. It is stock-market risk in another wrapper.</strong> From May 2018 to December 2022,
+none of the three switch variants earned alpha over a matched SPY position. Alpha means return left after
+subtracting what the same stock-market exposure would have earned. The best variant (V1: hold SVXY when
+VIX &lt; VIX3M) made <strong>+3.0% a year of alpha, t 0.25</strong>. All three had a Sharpe ratio below SPY's and a
+maximum drawdown above the 35% limit (V1 <strong>−38%</strong>). The switch itself barely works. SVXY's average day
+while the switch is on minus its average day while off is +0.17% for V1 (t 0.38), and <em>negative</em> for V2
+and V3. No variant was frozen, no <code>PREREG.md</code> was written, and the test period decided nothing. Shown
+afterwards for information only, the 2023 to 2026 period is worse: V1 alpha −16% a year (t −1.3), and a
+<strong>−21% day on 5 August 2024</strong> with the switch on.</p>
+<p><strong>For Isaac, plainly.</strong> SVXY is not a stock. It is a commodity pool that holds short VIX futures at −0.5x a
+day. You cannot lose more than you put in, but a single bad day can take about half of it: on 5 February
+2018 the index it tracks rose 96%. It sends a <strong>Schedule K-1</strong>, not a 1099, which matters for a US citizen's
+taxes. At IBKR it needs the separate <strong>"Complex or Leveraged Exchange-Traded Products"</strong> permission. Whether
+it fits "no leverage, no options" is your call. The data now say it is not worth asking.</p>
+<p><strong>Terms.</strong> <em>VIX</em>: the market's expected S&amp;P 500 volatility over the next 30 days, from option prices, in %
+a year. <em>VIX3M</em>: the same over 3 months. <em>ρ = VIX/VIX3M</em>; below 1 means the curve slopes upward (calm,
+"contango"), above 1 means it is inverted (stress). <em>SVXY</em>: ProShares Short VIX Short-Term Futures ETF,
+−0.5x the daily move of short-dated VIX futures since 27 Feb 2018. <em>Alpha</em>: intercept × 252 of a
+regression of daily excess return on SPY's daily excess return. Its t uses Newey-West standard errors
+with 10 lags, which allow for autocorrelation. <em>Beta</em>: the slope of that regression. <em>Sharpe ratio</em>: mean
+return above the T-bill rate over its standard deviation, annualised. <em>Drawdown</em>: fall from the highest
+value so far. <em>L1</em>: the scored timing (read the closes in the evening of day t, trade at the close of
+t+1). <em>L0</em>: trade at the close of day t itself, an impossible upper bound.</p>
+<h2>B0: is the series right? Yes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Splits (ProShares): 1-for-4 reverse, effective 2018-09-18</td>
+<td>raw close ratio 4.003, VIX −6.5% that day ✓</td>
+</tr>
+<tr>
+<td>2-for-1 forward, effective 2024-04-11</td>
+<td>raw close ratio 0.505, VIX −5.6% ✓</td>
+</tr>
+<tr>
+<td>Calendar years, ours vs published NAV return (AAII table of ProShares data)</td>
+<td>2019 54.4 vs 54.9; 2020 −36.5 vs −36.9; 2021 48.3 vs 48.7; 2022 −4.6 vs −4.6; 2023 76.2 vs 76.1 (all within 0.5 points) ✓</td>
+</tr>
+<tr>
+<td>Hourly-bar close vs official close, July 2024 onward (605 days)</td>
+<td>SVXY median gap 4.3 bp (90th pct 13.8); SPY 0.7 bp ✓</td>
+</tr>
+</tbody>
+</table></div>
+<p>Daily close = last Nasdaq trade before 16:00 (13:00 on the 19 early-close days, listed in <code>analysis.py</code>).
+SPY dividends are a flat 1.4% a year (the spec's fallback; the ex-date history was not entered by hand).
+SVXY pays no distributions. VIX, VIX3M and the 3-month T-bill rate are from FRED (<code>VIXCLS</code>, <code>VXVCLS</code>,
+<code>DTB3</code>), fetched 2026-12-14 with a generic client name.</p>
+<h2>B1: development, 2018-05-02 to 2022-12-30 (1,176 days), L1, research costs ($10,000 sleeve)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>V1 (ρ&lt;1.00)</th>
+<th>V2 (ρ&lt;0.95)</th>
+<th>V3 (on &lt;0.95, off ≥1.00)</th>
+<th>VIX below 1-yr median</th>
+<th>Buy-and-hold SVXY</th>
+<th>SPY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual growth (CAGR)</td>
+<td>7.8%</td>
+<td>−4.0%</td>
+<td>3.4%</td>
+<td>0.3%</td>
+<td>3.6%</td>
+<td>9.7%</td>
+</tr>
+<tr>
+<td>Annualised sd</td>
+<td>32.5%</td>
+<td>28.9%</td>
+<td>31.2%</td>
+<td>18.9%</td>
+<td>38.1%</td>
+<td>22.0%</td>
+</tr>
+<tr>
+<td><strong>Sharpe</strong></td>
+<td>0.36</td>
+<td>−0.04</td>
+<td>0.23</td>
+<td>0.04</td>
+<td>0.26</td>
+<td><strong>0.47</strong></td>
+</tr>
+<tr>
+<td><strong>Alpha a year (t)</strong></td>
+<td><strong>+3.0% (0.25)</strong></td>
+<td>−7.4% (−0.68)</td>
+<td>−0.7% (−0.06)</td>
+<td>−1.6% (−0.21)</td>
+<td>−4.0% (−0.37)</td>
+<td>0 by construction</td>
+</tr>
+<tr>
+<td>Beta to SPY</td>
+<td>0.83</td>
+<td>0.61</td>
+<td>0.74</td>
+<td>0.24</td>
+<td>1.32</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Max drawdown</strong></td>
+<td><strong>−38.3%</strong></td>
+<td>−44.6%</td>
+<td>−42.5%</td>
+<td>−20.4%</td>
+<td>−61.8%</td>
+<td>−34.2%</td>
+</tr>
+<tr>
+<td>Worst day</td>
+<td>−16.8% (2020-06-11)</td>
+<td>−16.8%</td>
+<td>−16.8%</td>
+<td>−10.4%</td>
+<td>−19.3% (2020-03-16)</td>
+<td>−11.6%</td>
+</tr>
+<tr>
+<td>Worst 5 days / worst month</td>
+<td>−18.2% / −22.8% (Oct 2018)</td>
+<td>−18.2% / −15.4%</td>
+<td>−18.2% / −16.4%</td>
+<td>−12.7% / −12.8%</td>
+<td>−29.9% / −38.9% (Mar 2020)</td>
+<td>−18.0% / −12.9%</td>
+</tr>
+<tr>
+<td>Days invested / switches a year / median spell</td>
+<td>90% / 13.9 / 9 days</td>
+<td>75% / 26.4 / 3.5</td>
+<td>84% / 9.6 / 29</td>
+<td>40% / 17.4 / 4</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>On minus off, SVXY daily mean (t)</strong></td>
+<td>+0.17% (0.38)</td>
+<td>−0.14% (−0.61)</td>
+<td>−0.01% (−0.04)</td>
+<td>−0.02% (−0.16)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>L0 upper bound: alpha t / Sharpe / max DD</td>
+<td>0.24 / 0.35 / −35.6%</td>
+<td>−0.53 / 0.02 / −38.4%</td>
+<td>−0.16 / 0.19 / −44.1%</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Placebo (switch shifted in time): real Sharpe vs 95th pct</td>
+<td>0.36 vs 0.49</td>
+<td>−0.04 vs 0.61</td>
+<td>0.23 vs 0.53</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Retail sleeve $1,250, net $</td>
+<td>+$497</td>
+<td>−$239</td>
+<td>+$197</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gate</strong> (any variant: alpha t ≥ 2, Sharpe ≥ both benchmarks, drawdown ≤ 35%, on-minus-off &gt; 0): <strong>none
+passes.</strong> V1 fails three of the four conditions; V2 and V3 fail all four.</p>
+<p><img alt="equity" src="r4b_volatility_carry/figs/B_equity.png" />
+<img alt="ratio" src="r4b_volatility_carry/figs/B_ratio.png" />
+<img alt="drawdown" src="r4b_volatility_carry/figs/B_drawdown.png" /></p>
+<p><strong>P&amp;L in three parts</strong> (sums of daily returns, % of the sleeve). V1: premium earned while in +64.0%,
+losses avoided while out +12.4%, costs −3.8%. V2: +8.6%, <strong>−43.0%</strong>, −7.4%. V3: +41.5%, −10.0%, −2.7%. A
+negative "losses avoided" means SVXY <em>rose</em> on the days V2 and V3 sat out. The tighter switches step out
+after a spike, exactly when SVXY recovers.</p>
+<p><img alt="components" src="r4b_volatility_carry/figs/B_components.png" />
+<img alt="spikes" src="r4b_volatility_carry/figs/B_spikes.png" />
+<img alt="placebo" src="r4b_volatility_carry/figs/B_placebo.png" /></p>
+<h2>The 2018 replay (pass-rule item 7, reported anyway)</h2>
+<p>FRED closes: 1 Feb 2018, VIX 13.47 and VIX3M 14.72 (ρ 0.915); 2 Feb 2018, 17.31 and 17.03 (ρ <strong>1.016</strong>).
+After 1 February all three variants were on. The 2 February close turned V1 and V3 off, but under L1 the
+sell order goes to the close of 5 February, so <strong>the position was held through 5 February</strong>. The index SVXY
+tracks rose 96.1% that day (a <a href="https://www.prweb.com/releases/vix_spike_and_xiv_termination_invest_in_vol_the_volatility_advisor_explains/prweb15187114.htm">volatility adviser's release</a>;
+the then −1x SVXY's NAV fell about 96%). A −0.5x fund loses about <strong>48%</strong>. On a <span class="arithmatex">\(1,250 sleeve that is
+**−\)</span>600, 12% of a $5,000 account**. That is inside the spec's 15% limit only because of the sleeve size.
+Only L0 (trading at the same close the signal is read, which is impossible) would have been out.</p>
+<h2>After the stop, for information only (2023-01-03 to 2026-11-27; decides nothing)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>V1</th>
+<th>V2</th>
+<th>V3</th>
+<th>Buy-and-hold SVXY</th>
+<th>SPY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alpha a year (t)</td>
+<td>−16.2% (−1.29)</td>
+<td>−7.8% (−0.79)</td>
+<td>−17.5% (−1.24)</td>
+<td>−10.6% (−1.11)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Sharpe</td>
+<td>0.12</td>
+<td>0.22</td>
+<td>0.01</td>
+<td>0.47</td>
+<td>0.97</td>
+</tr>
+<tr>
+<td>Max drawdown</td>
+<td>−57.8%</td>
+<td>−40.2%</td>
+<td>−61.0%</td>
+<td>−46.5%</td>
+<td>−18.8%</td>
+</tr>
+<tr>
+<td>Worst day</td>
+<td>−20.9% (2024-08-05, switch on)</td>
+<td>−10.1%</td>
+<td>−20.9%</td>
+<td>−20.9%</td>
+<td>−6.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Over the whole period (2018 to 2026) V1's alpha t is −0.45, and with costs doubled −0.53.
+<strong>August 2024 in dollars</strong> (retail V1, a $1,250 sleeve started in January 2023): $2,522 on 31 July, low
+$1,682, $1,855 at month end. That is a third of the sleeve gone in a week, with the switch on at the worst
+day. A person could hold through it only if they had already decided not to look.</p>
+<p><img alt="equity all" src="r4b_volatility_carry/figs/B_equity_all.png" /></p>
+<h2>How this would run through IBKR (recorded so nobody re-researches it)</h2>
+<ul>
+<li>One look a day in the evening, from free Cboe/FRED closes; about 14 orders a year (V1). No data lines.</li>
+<li><strong>Order type:</strong> a MOC or LOC on a Cboe BZX-listed ETF. BZX took on-close orders until 15:55 ET in 2021
+  (<a href="https://www.federalregister.gov/documents/2021/04/09/2021-07274/self-regulatory-organizations-cboe-bzx-exchange-inc-notice-of-filing-of-a-proposed-rule-change-to">Federal Register notice</a>).
+  IBKR's own cutoff is unconfirmed: test on paper.</li>
+<li><strong>Permission:</strong> IBKR classes volatility ETPs as "Complex or Leveraged Exchange Traded Products" with a
+  separate permission and disclosures
+  (<a href="https://www.interactivebrokers.com/support/faq/content/complex-leveraged-exchange-traded-products-691852804">IBKR FAQ</a>).
+  No Canada-specific exclusion was found; <strong>unconfirmed</strong> for IB Canada.</li>
+<li><strong>Tax:</strong> SVXY is in ProShares Trust II, a commodity pool; it issues a <strong>Schedule K-1</strong>, not a 1099
+  (<a href="https://www.proshares.com/faqs/volatility-commodity-currency-proshares-taxation-faqs">ProShares tax FAQ</a>).</li>
+<li><strong>Account:</strong> a cash account is enough (one order a day at most, no reuse of unsettled cash).</li>
+</ul>
+<h2>The six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>pass (one decision a day)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>pass (costs 0.8% a year for V1, against a 32% annual sd; irrelevant)</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>pass (close-to-close at auction or last-trade prices plus 5 bp)</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td><strong>fail</strong>: no alpha in development, negative alpha after</td>
+</tr>
+<tr>
+<td>Executable</td>
+<td>pass, with the complex-products permission</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>pass for size (cash account), but it is a futures fund. Its tail risk is about 50% of the sleeve in a day, so the sleeve must stay small</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spend:</strong> $0.097 (cap $0.25): SVXY and SPY hourly bars 2018 to 2026, and official closes from 2024-07.</p>
+<h2>Closing items</h2>
+<ul>
+<li><strong>Gate that decided it:</strong> B1 alpha. Best +3.0% a year, t 0.25, against t ≥ 2. Drawdown (−38%) and Sharpe
+  (0.36 vs SPY 0.47) failed too.</li>
+<li><strong>Most surprising:</strong> the curve switch is worth almost nothing, and the tighter versions are worse than
+  holding. Inversions are short and SVXY rebounds fast once they end, so a switch that reads yesterday's
+  close sits out the rebound and is still in on the first day of the next spike (5 Feb 2018, 11 Jun 2020,
+  5 Aug 2024).</li>
+<li><strong>If it were my money:</strong> I would not hold SVXY at all. What it pays is equity beta of about 0.8 with a
+  fat left tail; SPY gives the beta without the tail. If a design round wants to keep this line, the only
+  version worth testing is Cheng's own premium measure from VIX futures prices (not the index ratio). The
+  replay shows that any close-based switch is one day late by construction.</li>
+</ul></article><article><h1 id="r4">R4-C: aftershocks. Price shocks cluster over hours and days, but not in a direction we can trade</h1>
+<p><strong>Bottom line.</strong> <em>Hawkes verdict:</em> at an hours-to-days clock the model describes <em>when</em> shocks come well. It
+beats a constant-rate model out of sample in all six test months. About half of all shocks are
+"aftershocks" of earlier ones, from the stock itself (a half-life of a quarter of a trading day, about two trading hours, or most of one overnight gap), from the market, and a
+little from related stocks (about 14 in 100, with a 1-day half-life). But the peer channel is <strong>mostly
+opposite-sign</strong>: a peer's up-shock raises the chance of a down-shock as much as an up-shock, or more.
+<em>Trading verdict:</em> <strong>STOP at the C2 gate.</strong> None of the 12 closing-auction rules reached t 2. The best was
++10.5 bp a day with t 1.27, and it was the peer-return rule, not the Hawkes rule. The fitted Hawkes signal
+was worse than simply counting shocks on every holding period. The forward block's hourly bars were not
+bought (no <code>PREREG.md</code>).</p>
+<p><strong>Terms.</strong> <em>Hawkes process</em>: a model of event times in which each event raises the rate of later events
+for a while, like aftershocks. <em>Excitation</em>: how many extra events one event causes. <em>Half-life</em>: how long
+that extra rate takes to halve. <em>Slot</em>: one of 8 pieces of a trading day: overnight (previous close to
+open), 09:30 to 10:00, five whole hours, and 15:00 to the close. <em>Shock</em>: a slot return more than 3
+standard deviations from the market's, for that stock and that slot (z ≥ 3 in absolute value), with its
+sign. <em>Peers</em>: each month, the 10 stocks whose daily returns moved most with this one over the previous 120
+days. <em>Excess return</em>: stock minus the equal-weight average of the 400 names. <em>bp</em>: 0.01%. <em>t</em>: mean over
+its standard error, clustered by day.</p>
+<h2>Data</h2>
+<p>400 Nasdaq names × 237 development days (2025-03-17 to 2026-02-27), from hourly Nasdaq bars ($0.89) and the
+official open and close from the panel. Missing hourly bars: 0.15%. The clock is one unit a trading day:
+overnight 0.30, 09:30 to 10:00 0.054, each later slot 0.108, scaled by 1/1.002 to sum to 1. Shocks
+are scored from 2025-04-07, once 15 prior days exist. <strong>15,641 shocks</strong> (7,703 up, 7,938 down) in 703,575
+scored slots, <strong>2.2%</strong>. That is above the expected 1 to 1.5%, so returns are fat-tailed even after
+dividing by their own volatility. Overnight is highest at 3.1%, 15:00 to close lowest at 1.7%. The monthly
+rate ranges from 1.1% (December) to 3.1% (January to February 2026). The peer lists make sense: NVDA's
+peers in September 2025 were AVGO, CRDO, LRCX, AMD, SMCI, MU, NVMI, MRVL, AMAT and RMBS.</p>
+<h2>C0: the picture without a model</h2>
+<p><img alt="peer path" src="r4c_aftershocks/figs/C0_peer_path.png" /></p>
+<p>Peers' cumulative excess return after a shock, × the shock's sign, in bp (t):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Shocks</th>
+<th>n</th>
+<th>same slot (not tradable)</th>
+<th>+1 slot</th>
+<th>+8 (one day)</th>
+<th>+40 (five days)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all</td>
+<td>15,566</td>
+<td><strong>+49.7</strong></td>
+<td>+0.4 (0.43)</td>
+<td><strong>−2.8 (−0.73)</strong></td>
+<td>−6.1 (−0.83)</td>
+</tr>
+<tr>
+<td>overnight</td>
+<td></td>
+<td>+55.5</td>
+<td>+4.2 (0.85)</td>
+<td>+1.0 (0.10)</td>
+<td>−1.6 (−0.10)</td>
+</tr>
+<tr>
+<td>intraday</td>
+<td></td>
+<td>+48.5</td>
+<td>−0.5 (−0.49)</td>
+<td>−3.6 (−0.76)</td>
+<td>−7.1 (−0.80)</td>
+</tr>
+<tr>
+<td>|z| ≥ 5</td>
+<td></td>
+<td>+52.4</td>
+<td>+3.0 (1.73)</td>
+<td>−3.7 (−0.38)</td>
+<td>−19.0 (−1.12)</td>
+</tr>
+<tr>
+<td>the shocked stock itself (all)</td>
+<td></td>
+<td></td>
+<td>−1.1</td>
+<td>−4.9 (−0.72)</td>
+<td>−7.2 (−0.67)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Peers move with the shock <strong>in the same hour</strong> (+50 bp), then nothing. No later step differs from zero at
+|t| ≥ 2, so C0's gate condition (a) fails.</p>
+<p><img alt="omori" src="r4c_aftershocks/figs/C0_omori.png" /></p>
+<p><strong>Omori curve.</strong> Right after a shock, peers' shock rate is about twice normal (×1.9 same sign, ×2.0
+opposite sign). It decays to normal in about two trading days. The excess fits an exponential with a
+<strong>half-life of 1.1 days</strong> slightly better than a power law (exponent 1.0). <strong>Same-sign and opposite-sign
+curves lie on top of each other</strong>: shocks attract shocks in related stocks, not shocks in the same
+direction.</p>
+<h2>C1: the pooled Hawkes model (frozen engine, <code>engine-freeze-r2</code>)</h2>
+<p>One sequence per stock, six event types (own up/down; peers' up/down with mark 1/10; market up/down with
+mark = the share of other names shocked). Fixed half-lives of 0.25, 1 and 5 days, a time-of-day baseline,
+parameters shared by all stocks. Same-slot events are ordered own, then peers, then market, so a stock's
+shock is never "explained" by a peer's shock in the same hour. The recipe (stacked <code>R</code>, summed <code>tail</code>,
+<code>mle_fit</code>) was checked first (<code>results/validate_recipe.json</code>). A three-event toy confirms the ordering. The
+pooled likelihood of two simulated stocks equals the sum of the engine's own per-stock likelihoods
+(−634.858 both). The fit ignores the stacked times. Each pooled fit takes under 1 second.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>sources</th>
+<th>log-lik (in sample)</th>
+<th>AIC</th>
+<th>out-of-sample gain per shock over M0, 6 months</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0</td>
+<td>time of day only</td>
+<td>−52,343</td>
+<td>104,690</td>
+<td>0</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>+ own shocks</td>
+<td>−49,578</td>
+<td>99,184</td>
+<td>+0.05 to +0.29</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>+ market</td>
+<td>−49,413</td>
+<td>98,878</td>
+<td>+0.03 to +0.36</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>+ peers</td>
+<td>−49,335</td>
+<td>98,746</td>
+<td>+0.03 to +0.35; <strong>beats M2 in 4 of 6 months</strong></td>
+</tr>
+<tr>
+<td>M3m</td>
+<td>M3, marks × min(|z|/3, 3)</td>
+<td><strong>−48,887</strong></td>
+<td><strong>97,850</strong></td>
+<td>best in all 6 months (+0.05 to +0.39)</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="ladder" src="r4c_aftershocks/figs/C1_ladder.png" /></p>
+<p><strong>Where shocks come from (M3, whole development block): the main result.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Of every 100 …</th>
+<th>background</th>
+<th>own, same sign</th>
+<th>own, opposite</th>
+<th>peers, same</th>
+<th>peers, opposite</th>
+<th>market, same</th>
+<th>market, opposite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up-shocks</td>
+<td>49</td>
+<td>13</td>
+<td>13</td>
+<td><strong>5</strong></td>
+<td><strong>8</strong></td>
+<td>12</td>
+<td>0</td>
+</tr>
+<tr>
+<td>down-shocks</td>
+<td>53</td>
+<td>14</td>
+<td>12</td>
+<td><strong>6</strong></td>
+<td><strong>9</strong></td>
+<td>0</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="sources" src="r4c_aftershocks/figs/C1_sources.png" /></p>
+<ul>
+<li><strong>Own:</strong> about 26 in 100, almost all at the shortest half-life (0.25 day), <em>equally</em> from same- and opposite-sign
+  shocks (asymmetry −0.02 up, +0.09 down). A stock's own big move makes another big move likely, in either
+  direction.</li>
+<li><strong>Peers:</strong> about 13 to 15 in 100, all at the <strong>1-day half-life</strong>, with <strong>negative sign asymmetry</strong>
+  (−0.18 up, −0.22 down). More shocks come from opposite-sign peer shocks than same-sign ones.</li>
+<li><strong>Market:</strong> 12 in 100 up-shocks come from market up-shocks; 6 in 100 down-shocks from market down-shocks.
+  The market channel is purely same-sign, as expected.</li>
+<li><strong>Stability (6 refits).</strong> Peer asymmetry, up and down summed: names quarters −0.88, +0.42, −0.61, −0.62;
+  date halves −0.92, −0.20. Five of six have the full fit's (negative) sign; one quarter of names is
+  positive. Peer share of up-shocks across refits: 8 to 19 in 100. Background: 45 to 57.</li>
+</ul>
+<p><img alt="kernels" src="r4c_aftershocks/figs/C1_kernels.png" /></p>
+<p><strong>One episode.</strong> INTC jumped on 18 September 2025 (z 26, overnight). Its correlation peers that month were
+a loose group (SWKS, GFS, ODFL, CMCSA, NXPI, …). Two peers shocked in the same slot, and over the next five
+days the peers had two more shocks, one in each direction. In the lower panel, SWKS's intensity barely moves
+at INTC's shock. It jumps on SWKS's <em>own</em> shock a day and a half later, which is the model's main channel.</p>
+<p><img alt="example" src="r4c_aftershocks/figs/C1_example.png" /></p>
+<p><strong>Gate into C2:</strong> (a) failed (C0 at one day: t −0.73 all, −0.38 for |z| ≥ 5). (b) passed <em>exactly at its
+thresholds</em>: M3 beat M2 in 4 of 6 months, and the peer asymmetry kept its sign in 5 of 6 refits. Note that
+the sign it kept is <strong>negative</strong> (opposite-sign spread). So C2 ran.</p>
+<h2>C2: does it predict returns? No</h2>
+<p>Walk-forward: parameters refitted monthly on earlier days. 184 scored days from 2025-06-02. Signals at 15:00
+for a 15:50 decision: <strong>G</strong> (Hawkes: expected up minus down shocks in the holding window), <strong>B1</strong> (peers'
+return today), <strong>B2</strong> (own return, a control), <strong>B3</strong> (up minus down shocks in the last 8 slots, own + peers
+/10). Because C0's one-day path was negative (reversal), <strong>B1 and B3 were sign-flipped once, before any rule
+was scored</strong>, as the spec instructs.</p>
+<p>Daily cross-sectional slope, bp per 1 standard deviation of the signal (t), all four signals jointly:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>G</th>
+<th>B1 (flipped)</th>
+<th>B2 own (control)</th>
+<th>B3 (flipped)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>next night</td>
+<td>−0.1 (−0.07)</td>
+<td>+0.6 (0.28)</td>
+<td><strong>−3.0 (−2.52)</strong></td>
+<td>+0.5 (0.53)</td>
+</tr>
+<tr>
+<td>next close-to-close</td>
+<td>−1.5 (−0.72)</td>
+<td>+6.1 (1.72)</td>
+<td>−1.3 (−0.55)</td>
+<td>−1.4 (−0.71)</td>
+</tr>
+<tr>
+<td>next close-to-close, top 100 names only</td>
+<td>−1.2 (−0.39)</td>
+<td><strong>+9.8 (2.03)</strong></td>
+<td>+0.5 (0.14)</td>
+<td>−4.1 (−1.39)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The only significant slope is the stock's <em>own</em> reversal overnight. That is round 3's finding again, and it
+is not tradable at this size: R3-A covered it. The peer-reversal slope in the top 100 (t 2.03) is one of 16
+cells and did not carry into any rule.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule (signal, hold, selection)</th>
+<th>trades a day</th>
+<th>gross excess</th>
+<th>cost</th>
+<th><strong>net a day</strong></th>
+<th><strong>t</strong></th>
+<th>retail plain $</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G night top 10%</td>
+<td>40</td>
+<td>2.6</td>
+<td>3.9</td>
+<td>−1.3</td>
+<td>−0.51</td>
+<td>+575</td>
+</tr>
+<tr>
+<td>G night top 2%</td>
+<td>8</td>
+<td>0.4</td>
+<td>3.9</td>
+<td>−3.4</td>
+<td>−0.88</td>
+<td>+575</td>
+</tr>
+<tr>
+<td>G day top 10%</td>
+<td>40</td>
+<td>1.2</td>
+<td>3.9</td>
+<td>−2.7</td>
+<td>−0.59</td>
+<td>+259</td>
+</tr>
+<tr>
+<td>G day top 2%</td>
+<td>8</td>
+<td>−5.9</td>
+<td>4.0</td>
+<td>−9.7</td>
+<td>−1.08</td>
+<td>+259</td>
+</tr>
+<tr>
+<td>B1 night top 10%</td>
+<td>40</td>
+<td>7.1</td>
+<td>4.0</td>
+<td>3.2</td>
+<td>0.64</td>
+<td>+823</td>
+</tr>
+<tr>
+<td>B1 night top 2%</td>
+<td>8</td>
+<td>4.7</td>
+<td>4.0</td>
+<td>0.6</td>
+<td>0.09</td>
+<td>+823</td>
+</tr>
+<tr>
+<td><strong>B1 day top 10%</strong></td>
+<td>40</td>
+<td><strong>14.5</strong></td>
+<td>4.0</td>
+<td><strong>10.5</strong></td>
+<td><strong>1.27</strong></td>
+<td>+1,438</td>
+</tr>
+<tr>
+<td>B1 day top 2%</td>
+<td>8</td>
+<td>12.9</td>
+<td>4.1</td>
+<td>8.7</td>
+<td>0.62</td>
+<td>+1,438</td>
+</tr>
+<tr>
+<td>B3 night top 10%</td>
+<td>68*</td>
+<td>4.1</td>
+<td>3.9</td>
+<td>1.4</td>
+<td>0.51</td>
+<td>+2,822</td>
+</tr>
+<tr>
+<td>B3 night top 2%</td>
+<td>15*</td>
+<td>4.8</td>
+<td>3.9</td>
+<td>2.9</td>
+<td>0.60</td>
+<td>+2,822</td>
+</tr>
+<tr>
+<td>B3 day top 10%</td>
+<td>68*</td>
+<td>2.3</td>
+<td>3.9</td>
+<td>−1.2</td>
+<td>−0.29</td>
+<td>+89</td>
+</tr>
+<tr>
+<td>B3 day top 2%</td>
+<td>15*</td>
+<td>1.3</td>
+<td>3.9</td>
+<td>−7.2</td>
+<td>−0.94</td>
+<td>+89</td>
+</tr>
+</tbody>
+</table></div>
+<p>* B3 takes a few whole-number values, so ties at the cut-off let in more names. Retail = the top two names,
+$2,500 each. Its <em>plain</em> dollars include market drift over a rising period.</p>
+<p><img alt="rules" src="r4c_aftershocks/figs/C2_rules.png" />
+<img alt="signals" src="r4c_aftershocks/figs/C2_signals.png" /></p>
+<p><strong>Hawkes against counting</strong> (G rule minus B3 rule, daily net, bp): night top 10% −2.7 (t −1.09); night top
+2% −6.3 (−1.22); day top 10% −1.5 (−0.34); day top 2% −2.5 (−0.23). <strong>The fitted kernel never beats the
+count.</strong> This is the fifth time Hawkes has failed to beat a simple baseline, and the first at a clock where
+speed does not matter.</p>
+<p><strong>Gate (net &gt; 0, t ≥ 2, gross ≥ 2x cost, retail &gt; 0): no rule passes. STOP.</strong> No <code>PREREG.md</code>; the forward
+hourly bars ($0.70 cap) were not bought.</p>
+<h2>How this would run through IBKR (recorded)</h2>
+<p>LOC at the close, MOO or a LOC a day later, with a decision at 15:50 from 15:00 prices. The real constraint
+is data: the signal needs the 15:00 price of every name and its peers, and 400 names exceed the 100
+streaming lines. The top-100 restriction is reported above (peer lists and Hawkes states were <em>not</em> redrawn
+inside the top 100; it only restricts which names are scored). Alternatives would be a Quote Booster
+($30 a month for 100 more lines), $0.01 snapshots (400 a day, about $80 a month), or hourly historical bars
+(pacing unconfirmed). All moot.</p>
+<h2>The six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>pass (50 minutes of slack)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><strong>fail</strong>: the best gross is 14.5 bp against 4 bp, and not significant</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>pass (auction exits)</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>not reached</td>
+</tr>
+<tr>
+<td>Executable</td>
+<td>doubtful: data lines for 400 names</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>pass (cash account, one position a night or one-day holds)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spend:</strong> $0.89 of $1.00 (development hourly bars). Forward bars: $0 (not bought).</p>
+<h2>Closing items</h2>
+<ul>
+<li><strong>Gate that decided it:</strong> the C2 trading gate. Best rule t 1.27 (B1, one-day hold, top 10%) against
+  t ≥ 2. C0's continuation test also failed (t −0.73 at one day).</li>
+<li><strong>Most surprising:</strong> how <em>symmetric</em> the clustering is. A stock's big move, and its peers', make another
+  big move about twice as likely over the next day. But an up-shock is as likely to be followed by a
+  down-shock as by another up-shock. Peers even lean slightly toward the opposite sign. At this clock the
+  Hawkes picture is "volatility spreads", not "news spreads".</li>
+<li><strong>If it were my money:</strong> close the Hawkes line. The sentence for the final report: <em>at a clock of hours to
+  days, a Hawkes model with peer and market excitation describes when large moves come (half of all shocks
+  are aftershocks, with a half-life of about a quarter of a trading day for a stock's own and one day for its peers'), but it
+  predicts no direction, and a plain shock count does as well; without options, that cannot be traded.</em></li>
+</ul></article>
+</body></html>

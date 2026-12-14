@@ -1,0 +1,15 @@
+21:29:18 MainProcess frozen files: {'experiments/r3a_night_shift/analysis.py': 'unchanged', 'experiments/r3_task0_panel/r3lib.py': 'unchanged', 'experiments/r3a_night_shift/letf_list.csv': 'unchanged', 'experiments/r3_task0_panel/universe.csv': 'unchanged'}
+C:\Users\isaac\Desktop\mini-hwks\.venv-arm\Lib\site-packages\pandas\core\arraylike.py:438: RuntimeWarning: divide by zero encountered in log
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+21:29:20 MainProcess prepared 238677 rows, 598 days, LETF names 77
+21:29:43 MainProcess P:letf y<=-3 F>med: fresh net/day -14.7 t -0.92; back -17.7 t -0.62; fwd -13.0 t -0.68 -> FAIL
+21:30:12 MainProcess T:S60 top2 tstat: fresh net/day -3.4 t -0.41; back 8.1 t 0.52; fwd -10.4 t -1.14 -> FAIL
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:57 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+21:30:59 MainProcess done

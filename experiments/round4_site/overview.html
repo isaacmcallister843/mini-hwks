@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 4 results</title>
+<meta name="claude:search" content="A visual summary of a fourth round of trading-strategy backtests on US stock data: two earlier near misses re-tested on fresh data, a volatility fund, and a Hawkes aftershock model. Navy pages with a gate chart of t-statistics against the required line, key figures, plots and plain-language definitions. A research results report or scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--ink:#eef1fb;--mut:#a9b2d6;--line:#26315e;--pan:#121d45;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{max-width:70ch}
+.lead{font-size:18px;color:var(--ink)}
+.mut{color:var(--mut)}
+a{color:var(--teal)}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{font-weight:600;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:3}}
+.gate{background:var(--pan);border-radius:14px;padding:20px clamp(12px,2vw,28px);margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.nm b{display:block}.nm span{font-size:14px;color:var(--mut)}
+.trk{position:relative;height:34px}
+.z,.req{position:absolute;top:-4px;bottom:-4px;width:2px}
+.z{background:var(--mut);opacity:.5}
+.req{background:var(--yel)}
+.bar{position:absolute;top:7px;height:20px;border-radius:3px}
+.dot{position:absolute;top:9px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--mut);background:var(--bg)}
+.val{position:absolute;top:6px;font-weight:600;font-size:15px;white-space:nowrap}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mut)}
+.axis div{position:relative;height:18px}.axis span{position:absolute;transform:translateX(-50%)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+@media(max-width:620px){.row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:18px}
+figure{margin:0;background:#fff;border-radius:10px;padding:8px}
+figure img{width:100%;display:block}
+figcaption{color:#334;font-size:14px;padding:6px 4px 2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:18px 0}
+.kpi{border-left:3px solid var(--blue);padding:4px 0 4px 14px}
+.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Red Hat Display",sans-serif}
+.kpi.bad b{color:var(--red)}.kpi.ok b{color:var(--teal)}
+.kpi span{font-size:14px;color:var(--mut)}
+.verdict{display:inline-block;font-weight:700;padding:3px 10px;border-radius:6px;background:var(--red);color:#fff;font-size:15px;margin-bottom:10px}
+.verdict.d{background:var(--teal);color:#08122e}
+.alt{background:var(--pan)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:6px 28px;margin:0}
+dl div{padding:8px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}dd{margin:2px 0 0;color:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.warn{border:2px solid var(--yel);border-radius:12px;padding:14px 18px;margin-top:16px}
+.warn h3{color:var(--yel)}
+ul{padding-left:1.2em}li{margin:.3em 0;max-width:72ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+<div class="in">
+<p class="mut" style="margin:0 0 6px">Round 4 · December 2026 · backtests on real Nasdaq data, costs included</p>
+<h1>Nothing cleared the bar. The two near misses from round 3 vanished on fresh data</h1>
+<p class="lead">Every idea is scored by a <b>t-statistic</b>: the average daily profit divided by its standard error, so it reads like a z-score. The project only trades a rule if t ≥ 2 on data it was not tuned on. Here is every rule this round against that line.</p>
+<div class="gate" id="gate">
+<div id="rows"></div>
+<div class="axis"><div></div><div id="ax"></div></div>
+<div class="key"><span><i style="background:var(--yel)"></i>required t = 2</span><span><i style="background:var(--teal)"></i>result this round</span><span><i style="border:2px solid var(--mut);border-radius:50%"></i>round 3, on the data it was found on</span></div>
+</div>
+<div class="kpis">
+<div class="kpi bad"><b>None</b><span>of the rules tested passed its gate</span></div>
+<div class="kpi"><b>361</b><span>fresh nights nobody had looked at</span></div>
+<div class="kpi"><b>$2.46</b><span>data spend this round (cap $4.00); $15.65 over all rounds</span></div>
+<div class="kpi ok"><b>~4x</b><span>faster data downloads</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll"><a href="#terms">Terms</a><a href="#a">Night shift, re-tested</a><a href="#b">Volatility fund</a><a href="#c">Aftershocks</a><a href="#t0">Data pipeline</a><a href="#next">What it closes</a></nav>
+
+<section class="band alt" id="terms"><div class="in">
+<h2>Six terms used below</h2>
+<dl>
+<div><dt>Basis point (bp)</dt><dd>0.01%. A gain of 15 bp on $5,000 is $7.50.</dd></div>
+<div><dt>Closing and opening auction</dt><dd>At 16:00 and 09:30 Nasdaq matches all waiting orders at one price. "Buy at the close, sell at the open" means holding overnight.</dd></div>
+<div><dt>Excess return</dt><dd>A stock's return minus the average of all 400 stocks that day. It strips out "the whole market went up".</dd></div>
+<div><dt>Pre-registration</dt><dd>Writing the exact rule and pass test into a dated git commit before looking at the test data, so the test cannot be bent afterwards.</dd></div>
+<div><dt>Alpha and beta</dt><dd>Regress a strategy's daily return on the S&amp;P 500's: beta is the slope (how much market risk it carries), alpha the intercept (return left over). Alpha is the only part worth paying for.</dd></div>
+<div><dt>Hawkes process</dt><dd>A point process whose rate jumps after each event and then decays, like earthquake aftershocks. λ(t) = μ + Σ α e<sup>−β(t−t<sub>i</sub>)</sup> over past events t<sub>i</sub>.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="a"><div class="in">
+<span class="verdict">FAIL, as pre-registered</span>
+<h2>The night shift: round 3's best two rules lose money on unseen nights</h2>
+<p>Round 3 found two overnight rules just short of the bar. The <b>LETF rule</b> buys, at the close, stocks that fell 3% or more on a day when their leveraged ETFs traded heavily. The idea is that those funds are forced to sell into the close, so the price should bounce back overnight. The <b>tug-of-war rule</b> buys stocks that habitually rise overnight. Both rules were frozen in a git commit and then run on two blocks nobody had touched: July 2024 to March 2025, and March to November 2026.</p>
+<div class="kpis">
+<div class="kpi bad"><b>−14.7 bp</b><span>LETF rule per day, t −0.92 (round 3: +23.1, t 1.98)</span></div>
+<div class="kpi bad"><b>−3.4 bp</b><span>tug of war per day, t −0.41 (round 3: +14.7, t 1.90)</span></div>
+<div class="kpi bad"><b>−8.1</b><span>the forced-selling reversal slope, t −1.24; wrong sign on the earlier block</span></div>
+</div>
+<p>A warning about averages: in the 2026 block the LETF rule made <b>+21 bp per trade</b> but <b>−13 bp per day</b>. The 65 broad sell-off nights, with 10 or more qualifying names, made +39 bp per trade over 1,095 trades. Every smaller group of nights lost (−24 to −49 bp per trade). You trade every night, so the per-day figure is the one that counts. Round 3's t of 1.98 was the top of a noisy heap of 14 rules.</p>
+<div class="figs">
+<figure><img src="r4a_night_shift_replication/figs/A_equity.png" alt="Cumulative net excess return of both rules on the backward, development and forward blocks"><figcaption>Cumulative net return over the three blocks. The middle block is round 3's development data; both rules fall away on either side of it.</figcaption></figure>
+<figure><img src="r4a_night_shift_replication/figs/A_mechanism.png" alt="Overnight reversal against leveraged ETF flow, by block"><figcaption>The mechanism. Round 3 measured a strong reversal where leveraged-ETF flow was large; on fresh nights it is weak, and on the 2024 block it has the wrong sign.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band alt" id="b"><div class="in">
+<span class="verdict">STOP at the development gate</span>
+<h2>The volatility fund: stock-market risk in another wrapper</h2>
+<p><b>SVXY</b> is a fund that bets against stock-market volatility. It holds VIX futures short at −0.5x a day, so it earns a steady premium in calm markets and loses heavily in panics. The idea was to hold it only while the VIX curve slopes upward (VIX below VIX3M, a sign of calm), and step aside otherwise. Tested May 2018 to December 2022, on hourly prices, with a one-day delay to make the switch executable.</p>
+<div class="kpis">
+<div class="kpi bad"><b>+3.0%/yr</b><span>best alpha over the same S&amp;P exposure, t 0.25</span></div>
+<div class="kpi"><b>≈ 0.8</b><span>its beta: most of its return is stock-market return</span></div>
+<div class="kpi bad"><b>−38%</b><span>maximum drawdown (limit 35%); the S&amp;P alone had a better Sharpe ratio, 0.47 vs 0.36</span></div>
+<div class="kpi bad"><b>−48%</b><span>replayed loss on 5 Feb 2018: the switch was still on</span></div>
+</div>
+<p>The switch barely changes anything: SVXY's average day with V1 on minus its average day with V1 off is +0.17% (t 0.38). It also reacts a day late, so it is still holding on the first day of each spike. For information only, 2023 to 2026 was worse: alpha −16% a year, with a −21% day on 5 August 2024.</p>
+<div class="figs">
+<figure><img src="r4b_volatility_carry/figs/B_equity.png" alt="Growth of a dollar in the switch variants, buy-and-hold SVXY and SPY"><figcaption>Growth of $1 for the switch variants, buy-and-hold SVXY, and the S&amp;P 500 fund (SPY).</figcaption></figure>
+<figure><img src="r4b_volatility_carry/figs/B_spikes.png" alt="Behaviour around volatility spikes"><figcaption>Around the spikes. The switch is on when each one starts.</figcaption></figure>
+</div>
+<div class="warn"><h3>If you ever considered holding it</h3>
+<ul>
+<li>It is not a stock. It is a commodity pool, and one day can take about half of it: the index it tracks rose 96% on 5 February 2018.</li>
+<li>It sends a <b>Schedule K-1</b> tax form, not a 1099.</li>
+<li>Interactive Brokers requires a separate "complex or leveraged products" trading permission.</li>
+</ul></div>
+</div></section>
+
+<section class="band" id="c"><div class="in">
+<span class="verdict">STOP at the trading gate</span>
+<h2>Aftershocks: big moves do cluster, but in no particular direction</h2>
+<p>A <b>shock</b> is a stock's return over one slot of the day (overnight, the first half-hour, or one of the six later slots of about an hour) that is 3 or more standard deviations away from the market's. Over 237 days and 400 stocks there were 15,641 shocks, 2.2% of all slots. The question: does a shock in one stock make shocks in its 10 most correlated "peers" more likely, and in the same direction? If so, you could buy the peers before they move.</p>
+<p>A pooled Hawkes model was fitted with the project's frozen engine. It splits each shock into a background part and aftershocks of earlier events. Shocks per 100:</p>
+<div class="gate" id="src"></div>
+<div class="kpis">
+<div class="kpi ok"><b>4 of 6</b><span>held-out months in which adding peers improved the fit; all 6 when weighted by shock size</span></div>
+<div class="kpi"><b>1.1 days</b><span>half-life of the excess shock rate after a peer's shock</span></div>
+<div class="kpi bad"><b>t 1.27</b><span>best of 12 trading rules, and it was not the Hawkes rule</span></div>
+<div class="kpi bad"><b>0 of 4</b><span>head-to-head tests in which the Hawkes signal beat simply counting recent shocks</span></div>
+</div>
+<p>The catch is the sign. A stock's own up-shock is followed by down-shocks as often as by up-shocks. Peers lean slightly the <i>other</i> way (sign asymmetry ≈ −0.2, with the same sign in 5 of 6 refits). So the model forecasts <b>how much</b> things will move, not <b>which way</b>. Without options, a forecast of size with no direction cannot be traded.</p>
+<div class="figs">
+<figure><img src="r4c_aftershocks/figs/C0_omori.png" alt="Peer shock rate after a shock, relative to normal, same and opposite sign"><figcaption>After a shock, peers' shock rate is about 2x normal, then decays over about two days. The same-sign and opposite-sign curves lie on top of each other.</figcaption></figure>
+<figure><img src="r4c_aftershocks/figs/C1_example.png" alt="Example: INTC shock on 18 September 2025 and a peer's intensity"><figcaption>One episode: INTC jumped (z = 26) on 18 Sep 2025. The lower panel shows a peer's modelled shock rate; it jumps mainly on the peer's own later shock.</figcaption></figure>
+<figure><img src="r4c_aftershocks/figs/C2_rules.png" alt="Net daily return of the 12 trading rules"><figcaption>The 12 trading rules, net of costs. G is the Hawkes signal, B1 peers' return today, B3 a plain shock count.</figcaption></figure>
+<figure><img src="r4c_aftershocks/figs/C0_peer_path.png" alt="Peers' cumulative return after a shock"><figcaption>Peers move with the shock in the same hour (+50 bp, too late to trade), then nothing significant.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band alt" id="t0"><div class="in">
+<span class="verdict d">Done</span>
+<h2>The data pipeline is about four times faster, and the panel now spans 598 days</h2>
+<p>Downloads now run in parallel after one paced price-quote pass. A 365-request block takes 3.5 minutes; round 3 took about 20. The 3-minute target for a ~190-request block was missed (4.9 minutes), because Databento's price-quote call itself takes 1.2 to 2 seconds however many threads run. Two fresh blocks of official auction prices were bought for $1.41 and pass every check. On average 387 to 399 of 400 names have both prices each day, and the two official-close sources agree on 99.95% or more of name-days.</p>
+<div class="figs"><figure><img src="r4_task0/figs/P_coverage_all.png" alt="Names with official prices per day across the three blocks"><figcaption>Names with both official prices per day: July 2024 to November 2026 in three blocks.</figcaption></figure></div>
+</div></section>
+
+<section class="band" id="next"><div class="in">
+<h2>What this round closes</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Line of work</th><th>Status</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Overnight trading in single stocks</td><td>Closed</td><td>Pre-registered replication failed; no variants will be tried</td></tr>
+<tr><td>Short-volatility fund with a switch</td><td>Closed</td><td>No alpha beyond stock-market risk; tail risk of about half in one day</td></tr>
+<tr><td>Hawkes models at an hours-to-days clock</td><td>Closed</td><td>Describes timing, not direction; the fifth time a fitted Hawkes model failed to beat a simple baseline</td></tr>
+<tr><td>Insider-buying clusters</td><td>Parked</td><td>Waiting until you have time for the SEC data</td></tr>
+</tbody></table></div>
+<p class="mut">Full reports, with every table, are in <code>experiments/ROUND4_REPORT.md</code> and each experiment's <code>report/REPORT.md</code> on branch <code>claude/project-thread-vqskhy</code>.</p>
+</div></section>
+
+<script>{
+const rules=[
+ {n:"Night shift: LETF rule",s:"overnight, fresh nights",t:-0.92,was:1.98},
+ {n:"Night shift: tug of war",s:"overnight, fresh nights",t:-0.41,was:1.90},
+ {n:"Volatility fund (V1)",s:"alpha over S&P exposure",t:0.25},
+ {n:"Aftershocks: best rule",s:"peers' return, 1-day hold",t:1.27},
+ {n:"Aftershocks: best Hawkes rule",s:"model signal, overnight",t:-0.51}];
+const lo=-1.5,hi=2.5,x=v=>((v-lo)/(hi-lo)*100).toFixed(2)+"%";
+const f=v=>(v>0?"+":"")+v.toFixed(2);
+document.getElementById("rows").innerHTML=rules.map(r=>{
+ const a=Math.min(0,r.t),b=Math.max(0,r.t),col=r.t<0?"var(--red)":"var(--teal)";
+ const lab=r.t<0?`right:calc(100% - ${x(a)} + 8px)`:`left:calc(${x(b)} + 8px)`;
+ return `<div class="row"><div class="nm"><b>${r.n}</b><span>${r.s}</span></div><div class="trk"><div class="z" style="left:${x(0)}"></div><div class="req" style="left:${x(2)}"></div><div class="bar" style="left:${x(a)};width:calc(${x(b)} - ${x(a)});background:${col}"></div>${r.was!=null?`<div class="dot" style="left:${x(r.was)}" title="round 3: t ${r.was}"></div>`:""}<div class="val" style="${lab}">t ${f(r.t)}</div></div></div>`}).join("");
+document.getElementById("ax").innerHTML=[-1,0,1,2].map(v=>`<span style="left:${x(v)}">${v}</span>`).join("");
+const src=[["Background","49","53","var(--mut)"],["Own earlier shocks","26","25","var(--blue)"],["Market-wide shocks","12","6","var(--teal)"],["Peers' shocks","13","15","var(--yel)"]];
+const seg=i=>src.map(s=>`<div style="width:${s[i]}%;background:${s[3]};height:30px" title="${s[0]}: ${s[i]}"></div>`).join("");
+document.getElementById("src").innerHTML=`<div style="display:grid;gap:10px">
+ <div><b>Up-shocks</b><div style="display:flex;border-radius:4px;overflow:hidden;margin-top:4px">${seg(1)}</div></div>
+ <div><b>Down-shocks</b><div style="display:flex;border-radius:4px;overflow:hidden;margin-top:4px">${seg(2)}</div></div>
+ <div class="key">${src.map(s=>`<span><i style="background:${s[3]}"></i>${s[0]}: ${s[1]} up, ${s[2]} down</span>`).join("")}</div>
+ <p class="mut" style="margin:0;font-size:14px">Peers' share: about 5 same-sign + 8 opposite-sign (up), 6 + 9 (down). Rounded; down-shocks sum to 99.</p></div>`;
+}</script>
+</body></html>

@@ -128,11 +128,20 @@ def build(half):
     o = o[(o.date >= a) & (o.date <= b) & ~o.half_day].drop(columns=["rN_ok", "rD_ok", "di"])
     q = quotes(half, "bbo_open", {"0925": "09:25:00", "0927": "09:27:00"}) if (D / half / "bbo_open").exists() else None
     q2 = quotes(half, "bbo_close", {"1550": "15:50:00"})
-    x = o.merge(q, on=["date", "symbol"], how="left").merge(q2, on=["date", "symbol"], how="left")
-    pm = pm_volume(half)
+    x = o.copy()
+    if q is not None:
+        x = x.merge(q, on=["date", "symbol"], how="left")
+    else:       # round 4 blocks: 09:25/09:27 quotes not bought; columns kept, all NaN
+        for tag in ("0925", "0927"):
+            for c in ("bid", "ask", "last"):
+                x[f"{c}{tag}"] = np.nan
+    x = x.merge(q2, on=["date", "symbol"], how="left")
+    pm = pm_volume(half) if (D / half / "pm_1h").exists() else None
     if pm is not None:
         x = x.merge(pm, on=["date", "symbol"], how="left")
         x["pm_vol"] = x.pm_vol.fillna(0)      # no 08:00-09:00 bar = no pre-market trades in that hour
+    else:
+        x["pm_vol"] = np.nan
     for tag in ("0925", "0927", "1550"):
         if f"bid{tag}" in x:
             x[f"mid{tag}"], x[f"spread{tag}_bp"], x[f"midlast{tag}"] = mid_of(x, tag)

@@ -1,0 +1,91 @@
+symbol,stratum,px,dv,sp_bp,name,resolved
+IPGP,high,62.58,18024229.02,22.371364653243937,IPG Photonics Corporation - Common Stock,True
+HALO,high,59.53,32220781.02,15.118427683521487,"Halozyme Therapeutics, Inc. - Common Stock",True
+TMDX,high,67.5,19579320.0,29.629629629629,"TransMedics Group, Inc. - Common Stock",True
+LECO,high,198.47,27802026.45,16.6271980651994,"Lincoln Electric Holdings, Inc. - Common Shares",True
+INCY,high,70.01,47020956.32,12.855306384802656,Incyte Corporation - Common Stock,True
+ENSG,high,129.97,17612388.64,20.00461644994929,"The Ensign Group, Inc. - Common Stock",True
+CWST,high,112.47,25928946.27,21.339023739664718,"Casella Waste Systems, Inc. - Class A Common Stock",True
+SITM,high,174.84,27003513.48,48.615877373598394,SiTime Corporation - Common Stock,True
+COLM,high,83.77,31961166.16,14.32493732839973,Columbia Sportswear Company - Common Stock,True
+DAVE,high,90.0,20727539.0,52.22222222222209,Dave Inc.  - Class A Common Stock,True
+CGNX,high,32.47,21238073.439999998,12.31906375115465,Cognex Corporation - Common Stock,True
+GLBE,high,40.2,25485285.080000002,14.925373134327154,Global-E Online Ltd. - ordinary shares,True
+HQY,high,102.99,36818822.25,19.41936110301861,"HealthEquity, Inc. - Common Stock",True
+DOX,high,87.84,21879714.240000002,10.245901639344652,Amdocs Limited - Ordinary Shares,True
+WSC,high,30.15,34710533.46,9.950248756219283,WillScot Holdings Corporation - Class A Common Stock,True
+APPF,high,220.11,23763295.71,21.352959883694464,"AppFolio, Inc. - Class A Common Stock",True
+CACC,high,480.66,15746838.620000001,46.914659010527096,Credit Acceptance Corporation - Common Stock,True
+BHF,high,54.96,17538858.009999998,21.834061135370714,"Brighthouse Financial, Inc. - Common Stock",True
+BRZE,high,35.79,18295520.98,16.764459346186722,"Braze, Inc. - Class A Common Stock",True
+BPOP,high,94.61,26500782.22,12.683648662932516,"Popular, Inc. - Common Stock",True
+SHOO,high,29.43,16338112.89,13.591573224600458,"Steven Madden, Ltd. - Common Stock",True
+BBIO,high,33.18,34549139.52,15.069318866787436,"BridgeBio Pharma, Inc. - Common Stock",True
+CBSH,high,62.75,16582446.859999998,12.749003984063473,"Commerce Bancshares, Inc. - Common Stock",True
+GFS,high,38.24,29433209.9,10.460251046024881,GlobalFoundries Inc. - Ordinary Share,True
+EWBC,high,90.3,44985072.0,11.074197120709693,"East West Bancorp, Inc. - Common Stock",True
+LAMR,high,124.41,26638827.94,15.272084237601296,Lamar Advertising Company - Class A Common Stock,True
+WAFD,low,28.91,5872453.92,13.83604289173267,"WaFd, Inc. - Common Stock",True
+IMKTA,low,60.61,3254702.2199999997,51.1466754660939,"Ingles Markets, Incorporated - Class A Common Stock",True
+FBNC,low,40.36,3336128.3699999996,22.299306243806594,First Bancorp - Common Stock,True
+ESQ,low,73.87,1676904.6600000001,40.61188574522964,"Esquire Financial Holdings, Inc. - Common Stock",True
+NSSC,low,24.34,4042724.4,24.650780608053523,"NAPCO Security Technologies, Inc. - Common Stock",True
+BYRN,low,23.5,4339982.13,34.042553191488636,"Byrna Technologies, Inc. - Common Stock",True
+BJRI,low,36.1,4321635.45,24.930747922438616,"BJ's Restaurants, Inc. - Common Stock",True
+TREE,low,46.5,5988549.0,34.40860215053843,"LendingTree, Inc. - Common Stock",True
+COLL,low,28.47,4464893.16,31.612223393045262,"Collegium Pharmaceutical, Inc. - Common Stock",True
+MLKN,low,20.74,4234948.78,14.464802314368919,"MillerKnoll, Inc. - Common Stock",True
+FMBH,low,36.77,1106604.8,35.35490889312008,"First Mid Bancshares, Inc. - Common Stock",True
+MCRI,low,88.79,4125399.6,28.719450388556755,"Monarch Casino & Resort, Inc. - Common Stock",True
+APOG,low,47.57,4619998.4,29.430313222619414,"Apogee Enterprises, Inc. - Common Stock",True
+ANDE,low,41.84,5281527.28,28.680688336519463,"The Andersons, Inc. - Common Stock",True
+CCSI,low,24.27,1506553.2000000002,45.32344458178798,"Consensus Cloud Solutions, Inc. - Common Stock",True
+STBA,low,39.0,3632930.88,25.641025641024182,"S&T Bancorp, Inc. - Common Stock",True
+DCBO,low,31.83,1521990.86,28.27521206409044,Docebo Inc. - Common Shares,True
+SCSC,low,36.23,3404671.26,30.361578802097554,"ScanSource, Inc. - Common Stock",True
+REYN,low,23.95,5999987.84,8.350730688935105,Reynolds Consumer Products Inc. - Common Stock,True
+WDFC,low,240.55,6512651.52,26.189981292870314,WD-40 Company - Common Stock,True
+CHCO,low,116.62,3665832.92,37.729377465271625,City Holding Company - Common Stock,True
+RICK,low,47.71,1286649.5,34.58394466568836,"RCI Hospitality Holdings, Inc. - Common Stock",True
+SYBT,low,70.2,3030685.2,38.46153846153789,"Stock Yards Bancorp, Inc. - Common Stock",True
+CRTO,low,37.68,3951368.5500000003,26.539278131635196,Criteo S.A. - Ordinary Shares,True
+CAC,low,42.14,1714044.5,37.968675842430876,Camden National Corporation - Common Stock,True
+QCRH,low,72.37,2601701.5,37.3082769103214,"QCR Holdings, Inc. - Common Stock",True
+FFBC,low,25.81,5741602.7,15.497869043006258,First Financial Bancorp. - Common Stock,True
+SIGI,mid,85.75,12742621.5,18.658892128279486,"Selective Insurance Group, Inc. - Common Stock",True
+TTAN,mid,91.09,7682439.510000001,39.52135250850801,"ServiceTitan, Inc. - Class A Common Stock",True
+MYRG,mid,120.71,14631877.8,43.49266837875948,"MYR Group, Inc. - Common Stock",True
+PRGS,mid,55.61,10802781.36,12.587664089192643,Progress Software Corporation - Common Stock,True
+SKWD,mid,52.09,12604268.3,26.876559800345664,"Skyward Specialty Insurance Group, Inc. - Common Stock",True
+VICR,mid,59.55,6840000.319999999,41.98152812762385,Vicor Corporation - Common Stock,True
+ATRC,mid,37.85,7610836.0,21.136063408189774,"AtriCure, Inc. - Common Stock",True
+ARCB,mid,74.9,8972196.100000001,33.37783711615487,ArcBest Corporation - Common Stock,True
+LMAT,mid,87.0,10683108.719999999,37.93103448275843,"LeMaitre Vascular, Inc. - Common Stock",True
+CHEF,mid,61.76,14408481.17,12.953367875647393,"The Chefs' Warehouse, Inc. - Common Stock",True
+MIRM,mid,44.64,9067832.8,26.881720430106952,"Mirum Pharmaceuticals, Inc. - common stock",True
+RRR,mid,47.88,11155417.56,12.53132832080248,"Red Rock Resorts, Inc. - Class A Common Stock",True
+BOKF,mid,104.74,6985447.5,33.416077907198236,BOK Financial Corporation - Common Stock,True
+ICUI,mid,143.3,13661648.8,20.93510118632319,"ICU Medical, Inc. - Common Stock",True
+FELE,mid,100.95,10193150.600000001,15.849430411094263,"Franklin Electric Co., Inc. - Common Stock",True
+CNXC,mid,43.0,12977792.700000001,25.581395348837077,Concentrix Corporation - Common Stock,True
+ANIP,mid,59.68,9453550.72,33.51206434316283,"ANI Pharmaceuticals, Inc. - Common Stock",True
+MEOH,mid,41.47,6845334.16,12.056908608632062,Methanex Corporation - Common Stock,True
+RUSHA,mid,56.12,7168484.76,16.03706343549471,"Rush Enterprises, Inc. - Class A Common Stock",True
+IOSP,mid,99.4,7900411.4,22.13279678068399,Innospec Inc. - Common Stock,True
+COCO,mid,33.06,9125914.440000001,15.12401693889811,"The Vita Coco Company, Inc. - Common Stock",True
+UBSI,mid,35.24,12428263.249999998,8.513053348467972,"United Bankshares, Inc. - Common Stock",True
+HWC,mid,53.69,15405754.91,16.762898118830957,Hancock Whitney Corporation - Common Stock,True
+KSPI,mid,102.27,8433589.45,32.267527134058135,Joint Stock Company Kaspi.kz - American Depository Shares,True
+PRVA,mid,25.52,10570469.66,11.755485893416678,"Privia Health Group, Inc. - Common Stock",True
+FFIN,mid,36.62,9416942.86,19.115237575095655,"First Financial Bankshares, Inc. - Common Stock",True
+IRDM,mid,30.51,13058845.8,9.832841691247978,Iridium Communications Inc - Common Stock,True
+NVDA,control,114.45,8070155241.2,0.8737439930104951,NVIDIA Corporation - Common Stock,True
+TSLA,control,278.21,5216589583.349999,2.875525682038176,"Tesla, Inc.  - Common Stock",True
+AAPL,control,238.0,3784154202.9500003,1.26050420168072,Apple Inc. - Common Stock,True
+MSFT,control,392.62,3389230070.37,2.5469920024442434,Microsoft Corporation - Common Stock,True
+AMZN,control,205.14,3320405300.9900002,1.4624159110851682,"Amazon.com, Inc. - Common Stock",True
+PLTR,control,84.62,1940742150.12,2.363507445049661,Palantir Technologies Inc. - Class A Common Stock,True
+GOOGL,control,172.64,1755123716.8,1.737720111214153,Alphabet Inc. - Class A Common Stock,True
+GOOG,control,174.58,1356519979.98,1.7184098980410778,Alphabet Inc. - Class C Capital Stock,True
+AMD,control,100.13,947212777.9,1.9974033756113074,"Advanced Micro Devices, Inc. - Common Stock",True
+PEP,control,154.36,526386488.58,2.59134490800674,"PepsiCo, Inc. - Common Stock",True

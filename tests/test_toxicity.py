@@ -100,3 +100,34 @@ def test_walk_forward_uses_only_past_days(toy_days):
     days2[4] = DayData(d4.events, d4.timeline, d4.fills.assign(net_30=0.0))
     fills2, _ = WalkForwardStudy(TradeImbalanceScorer(), train_days=2).run(days2)
     assert np.allclose(fills.threshold, fills2.threshold)
+
+
+def test_ladder_plus_one_agrees_with_inside_quoter():
+    from minihawks.toxicity import LadderQuoter
+    for seed in range(3):
+        day = toy_day(seed=seed, T=2 * 3600)
+        a = InsideSpreadQuoter(latency=0.5).simulate_fills(day.events, day.timeline)
+        b = LadderQuoter(delta=1, latency=0.5).simulate_fills(day.events, day.timeline)
+        assert len(a) == len(b) > 50
+        assert np.allclose(a.px, b.px) and (a.side.to_numpy() == b.side.to_numpy()).all()
+        assert (a["size"].to_numpy() == b["size"].to_numpy()).all()
+
+
+def test_ladder_depth_and_fill_rules():
+    from minihawks.toxicity import LadderQuoter
+    tl = _tl([(0.0, 10.00, 10.05)])
+    ev = _ev([
+        (1.0, E.MO_SELL, 300, 9.98, 10.00, 10.05),   # sweeps 10.00, 9.99, 9.98
+        (2.0, E.MO_SELL, 100, 10.00, 10.00, 10.05),  # only the touch
+    ])
+    prints = pd.DataFrame({"event_idx": [0, 0, 0, 1], "price": [10.00, 9.99, 9.98, 10.00],
+                           "size": [100, 100, 100, 100]})
+    # delta = -1: our bid 9.99. Pessimistic: needs a print below 9.99 -> first event only.
+    f = LadderQuoter(delta=-1, latency=0.2).simulate_fills(ev, tl, prints)
+    assert list(f.t) == [1.0] and f["size"].iloc[0] == 100 and f.px.iloc[0] == pytest.approx(9.99)
+    # delta = -2: our bid 9.98. Pessimistic: nothing printed below 9.98; optimistic: fill.
+    assert len(LadderQuoter(delta=-2, latency=0.2).simulate_fills(ev, tl, prints)) == 0
+    assert len(LadderQuoter(delta=-2, latency=0.2, fill_rule="optimistic").simulate_fills(ev, tl, prints)) == 1
+    # delta = 0: join the touch. Optimistic fills on both; pessimistic only on the sweep.
+    assert len(LadderQuoter(delta=0, latency=0.2).simulate_fills(ev, tl, prints)) == 1
+    assert len(LadderQuoter(delta=0, latency=0.2, fill_rule="optimistic").simulate_fills(ev, tl, prints)) == 2

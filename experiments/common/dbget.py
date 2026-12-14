@@ -52,7 +52,9 @@ def get(path, cap: float, experiment: str, dry_run: bool = False, **req) -> floa
         print(f"exists, skipped: {path}", flush=True)
         return 0.0
     cost = quote(**req)
-    print(f"quote ${cost:.4f} (cap ${cap:.2f}) for {req.get('schema')} {req.get('symbols')} "
+    syms = req.get("symbols")
+    syms = syms if isinstance(syms, str) or syms is None or len(syms) <= 8 else f"{len(syms)} symbols"
+    print(f"quote ${cost:.4f} (cap ${cap:.2f}) for {req.get('schema')} {syms} "
           f"{req.get('start')}..{req.get('end')}", flush=True)
     if cost > cap:
         raise SystemExit(f"ABORT: quote ${cost:.4f} exceeds cap ${cap:.2f}")
@@ -75,11 +77,15 @@ def get(path, cap: float, experiment: str, dry_run: bool = False, **req) -> floa
 
 
 def spent(experiment: str | None = None) -> float:
+    """Total spend from the ledger; "E2" also counts sub-steps tagged "E2-...".
+    The running E2 screen download (started before this tagging) logs as "E2";
+    its lines are re-tagged by hand afterwards if needed."""
     if not LEDGER.exists():
         return 0.0
     with LEDGER.open() as fh:
         return sum(float(r["cost"]) for r in csv.DictReader(fh)
-                   if experiment is None or r["experiment"] == experiment)
+                   if experiment is None or r["experiment"] == experiment
+                   or (experiment.startswith("E") and r["experiment"].startswith(experiment + "-")))
 
 
 if __name__ == "__main__":

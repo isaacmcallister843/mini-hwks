@@ -1,0 +1,962 @@
+{
+ "step0": {
+  "checks": {
+   "pooled_R_exact_c": -0.3533830817948852,
+   "pooled_R_exact_t": -5.72584092031816,
+   "pooled_R_1min_c": -0.31533063312018045,
+   "pooled_sim_plus_tick_c": -0.29620476738721,
+   "max_abs_1min_vs_exact_c": 0.1714764366692102,
+   "check_1min_within_0.2c": true,
+   "check_R_close_to_sim_plus_tick": true,
+   "hidden_share_of_volume_pooled": 0.38661049712459367
+  },
+  "per_name": {
+   "ATAT": {
+    "R_exact_c": -0.1588,
+    "R_1min_c": -0.1437,
+    "sim_inside_gross_plus_tick_c": 0.018,
+    "R_exact_all_trades_c": -0.086,
+    "prints_per_day": 1495.5,
+    "diff_1min_minus_exact_c": 0.0151,
+    "hidden_share_of_volume": 0.3756
+   },
+   "CRNX": {
+    "R_exact_c": -0.4306,
+    "R_1min_c": -0.3819,
+    "sim_inside_gross_plus_tick_c": -0.3183,
+    "R_exact_all_trades_c": -0.664,
+    "prints_per_day": 1925.7,
+    "diff_1min_minus_exact_c": 0.0487,
+    "hidden_share_of_volume": 0.3985
+   },
+   "DRS": {
+    "R_exact_c": -0.203,
+    "R_1min_c": -0.111,
+    "sim_inside_gross_plus_tick_c": -0.1692,
+    "R_exact_all_trades_c": -0.2748,
+    "prints_per_day": 2277.7,
+    "diff_1min_minus_exact_c": 0.092,
+    "hidden_share_of_volume": 0.386
+   },
+   "FORM": {
+    "R_exact_c": -0.402,
+    "R_1min_c": -0.3287,
+    "sim_inside_gross_plus_tick_c": -0.4456,
+    "R_exact_all_trades_c": -0.4527,
+    "prints_per_day": 2143.1,
+    "diff_1min_minus_exact_c": 0.0732,
+    "hidden_share_of_volume": 0.3756
+   },
+   "SRRK": {
+    "R_exact_c": -0.5657,
+    "R_1min_c": -0.5406,
+    "sim_inside_gross_plus_tick_c": -0.4638,
+    "R_exact_all_trades_c": -0.5151,
+    "prints_per_day": 2262.6,
+    "diff_1min_minus_exact_c": 0.0251,
+    "hidden_share_of_volume": 0.3954
+   },
+   "VITL": {
+    "R_exact_c": -0.8921,
+    "R_1min_c": -0.7207,
+    "sim_inside_gross_plus_tick_c": -0.8326,
+    "R_exact_all_trades_c": -0.986,
+    "prints_per_day": 2158.9,
+    "diff_1min_minus_exact_c": 0.1715,
+    "hidden_share_of_volume": 0.3795
+   },
+   "WSBC": {
+    "R_exact_c": -0.2172,
+    "R_1min_c": -0.1976,
+    "sim_inside_gross_plus_tick_c": -0.175,
+    "R_exact_all_trades_c": -0.3507,
+    "prints_per_day": 1254.3,
+    "diff_1min_minus_exact_c": 0.0196,
+    "hidden_share_of_volume": 0.3761
+   },
+   "ZLAB": {
+    "R_exact_c": 0.0423,
+    "R_1min_c": -0.0985,
+    "sim_inside_gross_plus_tick_c": 0.0169,
+    "R_exact_all_trades_c": -0.2569,
+    "prints_per_day": 1079.4,
+    "diff_1min_minus_exact_c": -0.1408,
+    "hidden_share_of_volume": 0.4144
+   }
+  }
+ },
+ "step1": {
+  "days": [
+   "2025-03-11",
+   "2025-03-12",
+   "2025-03-13"
+  ],
+  "names_screened": 885,
+  "names_eligible": 834,
+  "names_LCB_pos": 39,
+  "strata": [
+   {
+    "category": "adr",
+    "dv_bucket": "$0.2-1M",
+    "n": 26,
+    "inside_c": -0.6215,
+    "R_c": 0.5485
+   },
+   {
+    "category": "adr",
+    "dv_bucket": "$1-3M",
+    "n": 13,
+    "inside_c": -1.5994,
+    "R_c": -0.4294
+   },
+   {
+    "category": "adr",
+    "dv_bucket": "$3-15M",
+    "n": 13,
+    "inside_c": -1.6231,
+    "R_c": -0.4531
+   },
+   {
+    "category": "adr",
+    "dv_bucket": ">$15M",
+    "n": 18,
+    "inside_c": -1.879,
+    "R_c": -0.709
+   },
+   {
+    "category": "cef",
+    "dv_bucket": "$0.2-1M",
+    "n": 11,
+    "inside_c": 0.1798,
+    "R_c": 1.3498
+   },
+   {
+    "category": "cef",
+    "dv_bucket": "$1-3M",
+    "n": 3,
+    "inside_c": -1.3064,
+    "R_c": -0.1364
+   },
+   {
+    "category": "common",
+    "dv_bucket": "$0.2-1M",
+    "n": 87,
+    "inside_c": -0.5244,
+    "R_c": 0.6456
+   },
+   {
+    "category": "common",
+    "dv_bucket": "$1-3M",
+    "n": 66,
+    "inside_c": -0.7815,
+    "R_c": 0.3885
+   },
+   {
+    "category": "common",
+    "dv_bucket": "$3-15M",
+    "n": 146,
+    "inside_c": -1.9011,
+    "R_c": -0.7311
+   },
+   {
+    "category": "common",
+    "dv_bucket": ">$15M",
+    "n": 148,
+    "inside_c": -2.1971,
+    "R_c": -1.0271
+   },
+   {
+    "category": "etf",
+    "dv_bucket": "$0.2-1M",
+    "n": 35,
+    "inside_c": -0.9104,
+    "R_c": 0.2596
+   },
+   {
+    "category": "etf",
+    "dv_bucket": "$1-3M",
+    "n": 35,
+    "inside_c": -1.3782,
+    "R_c": -0.2082
+   },
+   {
+    "category": "etf",
+    "dv_bucket": "$3-15M",
+    "n": 39,
+    "inside_c": -1.6847,
+    "R_c": -0.5147
+   },
+   {
+    "category": "etf",
+    "dv_bucket": ">$15M",
+    "n": 40,
+    "inside_c": -0.9682,
+    "R_c": 0.2018
+   },
+   {
+    "category": "pref_note",
+    "dv_bucket": "$0.2-1M",
+    "n": 4,
+    "inside_c": 1.6764,
+    "R_c": 2.8464
+   },
+   {
+    "category": "pref_note",
+    "dv_bucket": "$1-3M",
+    "n": 2,
+    "inside_c": -2.1012,
+    "R_c": -0.9312
+   },
+   {
+    "category": "pref_note",
+    "dv_bucket": "$3-15M",
+    "n": 2,
+    "inside_c": -0.1312,
+    "R_c": 1.0388
+   },
+   {
+    "category": "unknown",
+    "dv_bucket": "$0.2-1M",
+    "n": 35,
+    "inside_c": -0.2981,
+    "R_c": 0.8719
+   },
+   {
+    "category": "unknown",
+    "dv_bucket": "$1-3M",
+    "n": 35,
+    "inside_c": -1.2693,
+    "R_c": -0.0993
+   },
+   {
+    "category": "unknown",
+    "dv_bucket": "$3-15M",
+    "n": 40,
+    "inside_c": -1.8935,
+    "R_c": -0.7235
+   },
+   {
+    "category": "unknown",
+    "dv_bucket": ">$15M",
+    "n": 36,
+    "inside_c": -1.9757,
+    "R_c": -0.8057
+   }
+  ],
+  "strata_20plus_positive": [],
+  "pooled_inside_c": [
+   -1.4121821957309308,
+   0.07388350338102054,
+   -19.11363337020233
+  ],
+  "pooled_R_c": [
+   -0.2421821957309308,
+   0.07388350338102054,
+   -3.277892691173378
+  ],
+  "share_names_R_above_1.2c": 0.08393285371702638,
+  "stop_condition_2_triggered": false,
+  "top20": [
+   {
+    "symbol": "DJCO",
+    "category": "common",
+    "dv_bucket": "$1-3M",
+    "px": 380.6,
+    "trades_per_day": 98.0,
+    "med_spread_ticks": 427.0,
+    "R_c": 32.836,
+    "inside_c": 31.666,
+    "LCB_c": 21.032,
+    "name": "Daily Journal Corp. (S.C.) - Common Stock"
+   },
+   {
+    "symbol": "QVCGP",
+    "category": "unknown",
+    "dv_bucket": "$0.2-1M",
+    "px": 31.85,
+    "trades_per_day": 109.333,
+    "med_spread_ticks": 40.0,
+    "R_c": 13.495,
+    "inside_c": 12.325,
+    "LCB_c": 6.66,
+    "name": NaN
+   },
+   {
+    "symbol": "DHIL",
+    "category": "unknown",
+    "dv_bucket": "$0.2-1M",
+    "px": 147.59,
+    "trades_per_day": 166.667,
+    "med_spread_ticks": 78.0,
+    "R_c": 9.111,
+    "inside_c": 7.941,
+    "LCB_c": 6.518,
+    "name": NaN
+   },
+   {
+    "symbol": "OBT",
+    "category": "common",
+    "dv_bucket": "$0.2-1M",
+    "px": 24.55,
+    "trades_per_day": 55.667,
+    "med_spread_ticks": 32.0,
+    "R_c": 9.165,
+    "inside_c": 7.995,
+    "LCB_c": 6.394,
+    "name": "Orange County Bancorp, Inc. - Common Stock"
+   },
+   {
+    "symbol": "BFC",
+    "category": "common",
+    "dv_bucket": "$0.2-1M",
+    "px": 102.04,
+    "trades_per_day": 265.333,
+    "med_spread_ticks": 41.0,
+    "R_c": 9.027,
+    "inside_c": 7.857,
+    "LCB_c": 6.045,
+    "name": "Bank First Corporation - Common Stock"
+   },
+   {
+    "symbol": "PLPC",
+    "category": "common",
+    "dv_bucket": "$0.2-1M",
+    "px": 123.19,
+    "trades_per_day": 226.667,
+    "med_spread_ticks": 87.0,
+    "R_c": 8.726,
+    "inside_c": 7.556,
+    "LCB_c": 4.928,
+    "name": "Preformed Line Products Company - Common Stock"
+   },
+   {
+    "symbol": "UTF",
+    "category": "cef",
+    "dv_bucket": "$0.2-1M",
+    "px": 24.49,
+    "trades_per_day": 30.333,
+    "med_spread_ticks": 25.0,
+    "R_c": 6.198,
+    "inside_c": 5.028,
+    "LCB_c": 4.427,
+    "name": "Cohen & Steers Infrastructure Fund, Inc Common Stock"
+   },
+   {
+    "symbol": "BHFAL",
+    "category": "pref_note",
+    "dv_bucket": "$0.2-1M",
+    "px": 21.26,
+    "trades_per_day": 44.0,
+    "med_spread_ticks": 21.0,
+    "R_c": 8.904,
+    "inside_c": 7.734,
+    "LCB_c": 4.413,
+    "name": "Brighthouse Financial, Inc. - Junior Subordinated Debentures due 2058"
+   },
+   {
+    "symbol": "AYI",
+    "category": "common",
+    "dv_bucket": ">$15M",
+    "px": 280.305,
+    "trades_per_day": 1373.0,
+    "med_spread_ticks": 71.0,
+    "R_c": 5.826,
+    "inside_c": 4.656,
+    "LCB_c": 3.828,
+    "name": "Acuity Inc. Common Stock"
+   },
+   {
+    "symbol": "GCBC",
+    "category": "common",
+    "dv_bucket": "$0.2-1M",
+    "px": 26.15,
+    "trades_per_day": 114.333,
+    "med_spread_ticks": 34.0,
+    "R_c": 5.367,
+    "inside_c": 4.197,
+    "LCB_c": 2.986,
+    "name": "Greene Bancorp, Inc. - Common Stock"
+   },
+   {
+    "symbol": "TLX",
+    "category": "adr",
+    "dv_bucket": "$0.2-1M",
+    "px": 18.2,
+    "trades_per_day": 37.667,
+    "med_spread_ticks": 16.0,
+    "R_c": 5.236,
+    "inside_c": 4.066,
+    "LCB_c": 2.832,
+    "name": "Telix Pharmaceuticals Limited - American Depositary Shares"
+   },
+   {
+    "symbol": "XSD",
+    "category": "etf",
+    "dv_bucket": "$1-3M",
+    "px": 218.62,
+    "trades_per_day": 41.667,
+    "med_spread_ticks": 36.5,
+    "R_c": 7.374,
+    "inside_c": 6.204,
+    "LCB_c": 2.559,
+    "name": "State Street SPDR S&P Semiconductor ETF"
+   },
+   {
+    "symbol": "XOMA",
+    "category": "unknown",
+    "dv_bucket": "$0.2-1M",
+    "px": 21.6,
+    "trades_per_day": 77.667,
+    "med_spread_ticks": 39.5,
+    "R_c": 4.872,
+    "inside_c": 3.702,
+    "LCB_c": 2.137,
+    "name": NaN
+   },
+   {
+    "symbol": "BCML",
+    "category": "common",
+    "dv_bucket": "$0.2-1M",
+    "px": 26.27,
+    "trades_per_day": 104.667,
+    "med_spread_ticks": 24.0,
+    "R_c": 4.435,
+    "inside_c": 3.265,
+    "LCB_c": 2.034,
+    "name": "BayCom Corp - Common Stock"
+   },
+   {
+    "symbol": "QQA",
+    "category": "etf",
+    "dv_bucket": "$0.2-1M",
+    "px": 48.105,
+    "trades_per_day": 67.0,
+    "med_spread_ticks": 11.0,
+    "R_c": 3.359,
+    "inside_c": 2.189,
+    "LCB_c": 1.912,
+    "name": "Invesco QQQ Income Advantage ETF"
+   },
+   {
+    "symbol": "ESGR",
+    "category": "unknown",
+    "dv_bucket": ">$15M",
+    "px": 331.2,
+    "trades_per_day": 240.333,
+    "med_spread_ticks": 28.0,
+    "R_c": 3.886,
+    "inside_c": 2.716,
+    "LCB_c": 1.84,
+    "name": NaN
+   },
+   {
+    "symbol": "GRVY",
+    "category": "adr",
+    "dv_bucket": "$0.2-1M",
+    "px": 56.12,
+    "trades_per_day": 40.667,
+    "med_spread_ticks": 86.0,
+    "R_c": 12.045,
+    "inside_c": 10.875,
+    "LCB_c": 1.582,
+    "name": "GRAVITY Co., Ltd. - American depositary shares, each representing one common share."
+   },
+   {
+    "symbol": "RSPG",
+    "category": "etf",
+    "dv_bucket": "$0.2-1M",
+    "px": 77.24,
+    "trades_per_day": 45.333,
+    "med_spread_ticks": 5.0,
+    "R_c": 2.58,
+    "inside_c": 1.41,
+    "LCB_c": 1.15,
+    "name": "Invesco S&P 500 Equal Weight Energy ETF"
+   },
+   {
+    "symbol": "MSGS",
+    "category": "unknown",
+    "dv_bucket": "$1-3M",
+    "px": 198.66,
+    "trades_per_day": 546.0,
+    "med_spread_ticks": 50.0,
+    "R_c": 2.82,
+    "inside_c": 1.65,
+    "LCB_c": 0.966,
+    "name": NaN
+   },
+   {
+    "symbol": "CHCO",
+    "category": "common",
+    "dv_bucket": "$3-15M",
+    "px": 116.62,
+    "trades_per_day": 639.0,
+    "med_spread_ticks": 34.0,
+    "R_c": 3.224,
+    "inside_c": 2.054,
+    "LCB_c": 0.911,
+    "name": "City Holding Company - Common Stock"
+   }
+  ]
+ },
+ "step2": {
+  "d0_opti": {
+   "fills": 3310,
+   "fills_per_stock_day": 41.375,
+   "shares_per_fill": 23.173413897280966,
+   "net_5_c": 10.200369738948725,
+   "net_5_t": 9.984820591165354,
+   "adverse_5_c": -20.454881944322782,
+   "net_30_c": 9.096048520959231,
+   "net_30_t": 7.836450155052106,
+   "adverse_30_c": -21.559203162312276,
+   "net_120_c": 8.183280673418732,
+   "net_120_t": 6.166546817589457,
+   "adverse_120_c": -22.47197100985277,
+   "net_300_c": 6.301900753970958,
+   "net_300_t": 3.907838242345513,
+   "adverse_300_c": -24.710261437289034,
+   "capture_c": 30.825251683271514,
+   "n_stock_days_with_fills": 79,
+   "dollars_per_stock_day": 51.39072750000014,
+   "per_name_net_120_c": {
+    "BFC": 8.559,
+    "BHFAL": 4.009,
+    "DHIL": 5.227,
+    "DJCO": 26.483,
+    "OBT": 6.832,
+    "PLPC": 4.189,
+    "QVCGP": 7.301,
+    "UTF": 2.449
+   },
+   "names_positive": 8,
+   "dollars_per_stock_day_by_name": {
+    "BFC": 104.19,
+    "BHFAL": 60.67,
+    "DHIL": 36.49,
+    "DJCO": 31.51,
+    "OBT": 27.13,
+    "PLPC": -10.85,
+    "QVCGP": 136.69,
+    "UTF": 25.3
+   }
+  },
+  "d0_pess": {
+   "fills": 684,
+   "fills_per_stock_day": 8.55,
+   "shares_per_fill": 29.13888888888889,
+   "net_5_c": 6.80861813211355,
+   "net_5_t": 4.241195960733963,
+   "adverse_5_c": -23.39741793588477,
+   "net_30_c": 4.059777474901415,
+   "net_30_t": 2.401921739698843,
+   "adverse_30_c": -26.14625859309691,
+   "net_120_c": 3.4327347830034527,
+   "net_120_t": 1.2611026356606343,
+   "adverse_120_c": -26.773301284994865,
+   "net_300_c": -0.4521067745885285,
+   "net_300_t": -0.16295161313937095,
+   "adverse_300_c": -30.633365975575234,
+   "capture_c": 30.376036067998314,
+   "n_stock_days_with_fills": 65,
+   "dollars_per_stock_day": 6.067153750000173,
+   "per_name_net_120_c": {
+    "BFC": 5.035,
+    "BHFAL": -4.233,
+    "DHIL": 10.242,
+    "DJCO": 6.184,
+    "OBT": 2.403,
+    "PLPC": -6.167,
+    "QVCGP": 4.632,
+    "UTF": 10.705
+   },
+   "names_positive": 6,
+   "dollars_per_stock_day_by_name": {
+    "BFC": 22.93,
+    "BHFAL": -0.09,
+    "DHIL": 31.06,
+    "DJCO": 19.3,
+    "OBT": 4.8,
+    "PLPC": -45.63,
+    "QVCGP": 12.68,
+    "UTF": 3.5
+   }
+  },
+  "inside": {
+   "fills": 3311,
+   "fills_per_stock_day": 41.3875,
+   "shares_per_fill": 23.19782543038357,
+   "net_5_c": 9.208589481159688,
+   "net_5_t": 9.012241117754403,
+   "adverse_5_c": -20.428355707630416,
+   "net_30_c": 8.10286590842014,
+   "net_30_t": 6.983122652863804,
+   "adverse_30_c": -21.534079280369962,
+   "net_120_c": 7.17754369989015,
+   "net_120_t": 5.409607256296647,
+   "adverse_120_c": -22.459401488899957,
+   "net_300_c": 5.31836601192751,
+   "net_300_t": 3.3003008396599216,
+   "adverse_300_c": -24.675043911713313,
+   "capture_c": 29.806945188790113,
+   "n_stock_days_with_fills": 79,
+   "dollars_per_stock_day": 41.92339250000138,
+   "per_name_net_120_c": {
+    "BFC": 7.421,
+    "BHFAL": 3.036,
+    "DHIL": 4.227,
+    "DJCO": 25.483,
+    "OBT": 5.832,
+    "PLPC": 3.221,
+    "QVCGP": 6.337,
+    "UTF": 1.449
+   },
+   "names_positive": 8,
+   "dollars_per_stock_day_by_name": {
+    "BFC": 91.61,
+    "BHFAL": 49.82,
+    "DHIL": 31.11,
+    "DJCO": 27.93,
+    "OBT": 22.67,
+    "PLPC": -27.11,
+    "QVCGP": 122.48,
+    "UTF": 16.88
+   },
+   "success": true,
+   "too_small": false
+  }
+ },
+ "nbbo_check": {
+  "share_at_nbbo": 0.9656640181611805,
+  "share_strictly_best": 0.9540295119182747,
+  "median_nbbo_spread_ticks": 37.999999999999545,
+  "median_nasdaq_spread_ticks": 41.99999999999875,
+  "all": {
+   "fills_per_stock_day": 44.05,
+   "capture_nbbo_c": 22.774959435173574,
+   "net_nbbo_5_c": 10.75070282557625,
+   "net_nbbo_5_t": 7.653298614371074,
+   "net_nasdaq_5_c": 9.217405816849416,
+   "net_nasdaq_5_t": 9.355961160404402,
+   "net_nbbo_30_c": 7.509697795203345,
+   "net_nbbo_30_t": 6.902628583013832,
+   "net_nasdaq_30_c": 7.836224095772851,
+   "net_nasdaq_30_t": 7.003341067309261,
+   "net_nbbo_120_c": 5.693619925428269,
+   "net_nbbo_120_t": 4.832802352523461,
+   "net_nasdaq_120_c": 7.17754369989015,
+   "net_nasdaq_120_t": 5.409607256296647,
+   "net_nbbo_300_c": 4.1666014455393325,
+   "net_nbbo_300_t": 2.788007790064824,
+   "net_nasdaq_300_c": 5.31836601192751,
+   "net_nasdaq_300_t": 3.3003008396599216,
+   "per_name_net_nbbo_120_c": {
+    "BFC": 8.032,
+    "BHFAL": 1.171,
+    "DHIL": 6.08,
+    "DJCO": 17.171,
+    "OBT": 5.881,
+    "PLPC": 4.822,
+    "QVCGP": 3.177,
+    "UTF": -0.785
+   },
+   "per_name_share_at_nbbo": {
+    "BFC": 0.985,
+    "BHFAL": 0.994,
+    "DHIL": 0.957,
+    "DJCO": 0.909,
+    "OBT": 0.99,
+    "PLPC": 0.961,
+    "QVCGP": 0.972,
+    "UTF": 0.991
+   },
+   "dollars_per_stock_day": 41.747251250000915
+  },
+  "at_nbbo": {
+   "fills_per_stock_day": 42.5375,
+   "capture_nbbo_c": 22.448745428258505,
+   "net_nbbo_5_c": 10.532546692504045,
+   "net_nbbo_5_t": 7.613439241487761,
+   "net_nasdaq_5_c": 8.862139066111109,
+   "net_nasdaq_5_t": 9.581895157963107,
+   "net_nbbo_30_c": 7.326284817952605,
+   "net_nbbo_30_t": 6.6823924922521165,
+   "net_nasdaq_30_c": 7.37983299206512,
+   "net_nasdaq_30_t": 7.118125347620886,
+   "net_nbbo_120_c": 5.550678963264496,
+   "net_nbbo_120_t": 4.553957571328181,
+   "net_nasdaq_120_c": 6.94354970993835,
+   "net_nasdaq_120_t": 5.727118429408235,
+   "net_nbbo_300_c": 4.213393910883704,
+   "net_nbbo_300_t": 2.6437086967853407,
+   "net_nasdaq_300_c": 5.510925175243869,
+   "net_nasdaq_300_t": 3.401320189354089,
+   "per_name_net_nbbo_120_c": {
+    "BFC": 7.943,
+    "BHFAL": 1.055,
+    "DHIL": 6.112,
+    "DJCO": 16.546,
+    "OBT": 5.82,
+    "PLPC": 4.648,
+    "QVCGP": 3.067,
+    "UTF": -0.785
+   },
+   "per_name_share_at_nbbo": null,
+   "dollars_per_stock_day": 33.3074062500007
+  },
+  "not_at_nbbo": {
+   "fills_per_stock_day": 1.5125,
+   "capture_nbbo_c": 44.43670634920695,
+   "net_nbbo_5_c": 26.06145502645588,
+   "net_nbbo_5_t": 6.307594976664662,
+   "net_nasdaq_5_c": 22.23018518518588,
+   "net_nasdaq_5_t": 5.040622369934574,
+   "net_nbbo_30_c": 19.298399470900232,
+   "net_nbbo_30_t": 4.236233154068759,
+   "net_nasdaq_30_c": 19.360899470900065,
+   "net_nasdaq_30_t": 3.497527119969415,
+   "net_nbbo_120_c": 15.242883597884333,
+   "net_nbbo_120_t": 2.167259208118358,
+   "net_nasdaq_120_c": 14.297724867725222,
+   "net_nasdaq_120_t": 1.9210336014388953,
+   "net_nbbo_300_c": 12.319113756614502,
+   "net_nbbo_300_t": 1.7080214797073878,
+   "net_nasdaq_300_c": 10.735634920635597,
+   "net_nasdaq_300_t": 1.405663695178925,
+   "per_name_net_nbbo_120_c": {
+    "BFC": 12.187,
+    "BHFAL": 13.83,
+    "DHIL": 8.087,
+    "DJCO": 31.339,
+    "OBT": 13.163,
+    "PLPC": 13.044,
+    "QVCGP": 12.622,
+    "UTF": -0.67
+   },
+   "per_name_share_at_nbbo": null,
+   "dollars_per_stock_day": 8.43984500000021
+  }
+ },
+ "venue_check": {
+  "BATY.PITCH": {
+   "R_120_c": -0.10925890247956452,
+   "t": -0.7686583639182333,
+   "maker_fee_or_rebate_c": -0.2,
+   "R_after_fee_c": -0.30925890247956456,
+   "trades_per_stock_day": 103.275,
+   "too_thin": false
+  },
+  "EDGA.PITCH": {
+   "R_120_c": -0.291867125819136,
+   "t": -1.636558663330786,
+   "maker_fee_or_rebate_c": -0.2,
+   "R_after_fee_c": -0.491867125819136,
+   "trades_per_stock_day": 41.0625,
+   "too_thin": false
+  },
+  "XBOS.ITCH": {
+   "R_120_c": 0.5340533925052623,
+   "t": 1.8300943010683006,
+   "maker_fee_or_rebate_c": -0.2,
+   "R_after_fee_c": 0.3340533925052623,
+   "trades_per_stock_day": 27.45,
+   "too_thin": false
+  },
+  "XNAS (Nasdaq)": {
+   "R_120_c": -0.44825961116743657,
+   "t": -6.692455795677736,
+   "maker_fee_or_rebate_c": 0.2,
+   "R_after_fee_c": -0.24825961116743656,
+   "trades_per_stock_day": 2264.2625,
+   "too_thin": false
+  }
+ },
+ "stress": {
+  "exit_by_crossing": {
+   "30": {
+    "net_c": -25.9506059212942,
+    "t": -6.805802042970209,
+    "usd_per_stock_day": -226.82968499999825
+   },
+   "120": {
+    "net_c": -27.73624131078649,
+    "t": -6.824001548490787,
+    "usd_per_stock_day": -235.234309999998
+   },
+   "300": {
+    "net_c": -30.153252113335284,
+    "t": -6.7889412469905235,
+    "usd_per_stock_day": -270.8530599999979
+   }
+  },
+  "inventory": {
+   "100": {
+    "mean_usd_per_stock_day": -49.786032499998115,
+    "t": -1.5548123132604166,
+    "median": -9.17899999999213,
+    "worst_day_usd": -1780.1693999999698,
+    "best_day_usd": 1060.5645999999833,
+    "share_days_positive": 0.3875,
+    "mean_shares_per_day": 549.5375,
+    "mean_open_at_close": 70.8125,
+    "by_name_usd_per_day": {
+     "BFC": 31.42,
+     "BHFAL": -5.81,
+     "DHIL": -8.51,
+     "DJCO": -180.47,
+     "OBT": -3.87,
+     "PLPC": -217.65,
+     "QVCGP": -8.54,
+     "UTF": -4.85
+    },
+    "portfolio_daily_usd": {
+     "2025-03-17": -527.38,
+     "2025-03-18": 58.46,
+     "2025-03-19": -790.92,
+     "2025-03-20": -415.61,
+     "2025-03-21": -117.86,
+     "2025-03-24": 299.11,
+     "2025-03-25": 56.54,
+     "2025-03-26": -1338.91,
+     "2025-03-27": 969.17,
+     "2025-03-28": -2175.49
+    }
+   },
+   "300": {
+    "mean_usd_per_stock_day": -72.70811499999857,
+    "t": -1.5408495705235048,
+    "median": -6.023600000000897,
+    "worst_day_usd": -2107.2695999999432,
+    "best_day_usd": 1247.4129999999568,
+    "share_days_positive": 0.4125,
+    "mean_shares_per_day": 837.95,
+    "mean_open_at_close": 185.5,
+    "by_name_usd_per_day": {
+     "BFC": 17.77,
+     "BHFAL": -17.16,
+     "DHIL": -0.69,
+     "DJCO": -284.55,
+     "OBT": -11.02,
+     "PLPC": -224.7,
+     "QVCGP": -55.34,
+     "UTF": -5.97
+    },
+    "portfolio_daily_usd": {
+     "2025-03-17": -1569.76,
+     "2025-03-18": -506.87,
+     "2025-03-19": -850.4,
+     "2025-03-20": 619.95,
+     "2025-03-21": 151.91,
+     "2025-03-24": 943.33,
+     "2025-03-25": 71.49,
+     "2025-03-26": -2666.19,
+     "2025-03-27": 663.47,
+     "2025-03-28": -2673.58
+    }
+   },
+   "1000": {
+    "mean_usd_per_stock_day": -154.2906875000005,
+    "t": -2.0904733050024853,
+    "median": -7.433600000000524,
+    "worst_day_usd": -3305.8406000001123,
+    "best_day_usd": 1247.4129999999568,
+    "share_days_positive": 0.4375,
+    "mean_shares_per_day": 1142.075,
+    "mean_open_at_close": 391.05,
+    "by_name_usd_per_day": {
+     "BFC": -29.89,
+     "BHFAL": -30.43,
+     "DHIL": 17.43,
+     "DJCO": -279.51,
+     "OBT": -9.79,
+     "PLPC": -713.26,
+     "QVCGP": -185.07,
+     "UTF": -3.81
+    },
+    "portfolio_daily_usd": {
+     "2025-03-17": -4046.89,
+     "2025-03-18": -1869.1,
+     "2025-03-19": -2380.54,
+     "2025-03-20": 664.4,
+     "2025-03-21": -377.02,
+     "2025-03-24": 1219.05,
+     "2025-03-25": -9.01,
+     "2025-03-26": -2198.45,
+     "2025-03-27": -152.4,
+     "2025-03-28": -3193.29
+    }
+   }
+  },
+  "fill_realism": {
+   "baseline": {
+    "net_120_c": 7.17754369989015,
+    "t": 5.409607256296647,
+    "fills_per_stock_day": 41.3875,
+    "names_positive": 8,
+    "usd_per_stock_day": 41.92339250000138
+   },
+   "join_touch_pess": {
+    "net_120_c": 3.4327347830034527,
+    "t": 1.2611026356606343,
+    "fills_per_stock_day": 8.55,
+    "names_positive": 6,
+    "usd_per_stock_day": 6.067153750000173
+   },
+   "latency_2s": {
+    "net_120_c": 6.43384208128836,
+    "t": 5.51067538091176,
+    "fills_per_stock_day": 38.3,
+    "names_positive": 8,
+    "usd_per_stock_day": 37.29020500000121
+   },
+   "rival_ahead": {
+    "net_120_c": -1.072745959313281,
+    "t": -0.22650991025061915,
+    "fills_per_stock_day": 2.6375,
+    "names_positive": 4,
+    "usd_per_stock_day": -9.434363749999894
+   }
+  },
+  "capacity": {
+   "100": {
+    "shares_per_stock_day": 1027.4625,
+    "by_name": {
+     "BFC": 1309.0,
+     "BHFAL": 1305.0,
+     "DHIL": 572.0,
+     "DJCO": 400.0,
+     "OBT": 502.0,
+     "PLPC": 1728.0,
+     "QVCGP": 1525.0,
+     "UTF": 878.0
+    }
+   },
+   "300": {
+    "shares_per_stock_day": 1293.725,
+    "by_name": {
+     "BFC": 1429.0,
+     "BHFAL": 2268.0,
+     "DHIL": 636.0,
+     "DJCO": 416.0,
+     "OBT": 552.0,
+     "PLPC": 2066.0,
+     "QVCGP": 1923.0,
+     "UTF": 1059.0
+    }
+   },
+   "1000": {
+    "shares_per_stock_day": 1465.275,
+    "by_name": {
+     "BFC": 1429.0,
+     "BHFAL": 3062.0,
+     "DHIL": 643.0,
+     "DJCO": 416.0,
+     "OBT": 552.0,
+     "PLPC": 2373.0,
+     "QVCGP": 2138.0,
+     "UTF": 1109.0
+    }
+   }
+  }
+ }
+}

@@ -9,9 +9,9 @@ Pipeline parts, each replaceable by anything with the same interface:
 from .costs import CostModel
 from .markout import add_markouts
 from .pipeline import prepare_day
-from .quoting import InsideSpreadQuoter
+from .quoting import InsideSpreadQuoter, LadderQuoter
 from .scorers import HawkesFlowScorer, TradeImbalanceScorer
 from .study import DayData, WalkForwardStudy, summarise_fills
 
-__all__ = ["CostModel", "InsideSpreadQuoter", "add_markouts", "prepare_day", "DayData",
+__all__ = ["CostModel", "InsideSpreadQuoter", "LadderQuoter", "add_markouts", "prepare_day", "DayData",
            "HawkesFlowScorer", "TradeImbalanceScorer", "WalkForwardStudy", "summarise_fills"]

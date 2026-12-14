@@ -10,7 +10,7 @@ from .types import EventType
 __all__ = ["build_event_table", "MBOEventEncoder"]
 
 
-def build_event_table(book: pd.DataFrame, price_tol: float = 1e-9) -> pd.DataFrame:
+def build_event_table(book: pd.DataFrame, price_tol: float = 1e-9, return_prints: bool = False):
     """Turn a reconstructed book (one row per MBO record) into signed events.
 
     Rules, each a design choice worth questioning on real data:
@@ -27,6 +27,10 @@ def build_event_table(book: pd.DataFrame, price_tol: float = 1e-9) -> pd.DataFra
     Returns columns ``ts, etype, size, price, bid_px_before, ask_px_before``
     (the top of book just before the event). For prices *after* events use
     :func:`minihawks.book.book_timeline`, which waits for each event's last record.
+
+    ``return_prints=True`` also returns a frame ``event_idx, price, size`` with
+    every individual print of each market-order event (a sweep's prints at
+    each level it reached), so a quote behind the touch can be checked.
     """
     a = book["action"].to_numpy()
     s = book["side"].to_numpy()
@@ -67,14 +71,24 @@ def build_event_table(book: pd.DataFrame, price_tol: float = 1e-9) -> pd.DataFra
     is_mo = ev["etype"].isin([EventType.MO_BUY, EventType.MO_SELL])
     key = (ev["ts"].astype(str) + "_" + ev["etype"].astype(str)).where(is_mo, None)
     grp = (key != key.shift()).cumsum().where(is_mo, None)
+    prints = pd.DataFrame(columns=["event_idx", "price", "size"])
     if is_mo.any():
-        agg = ev[is_mo].groupby(grp[is_mo], sort=False).agg(
+        g = grp[is_mo].astype("int64")
+        agg = ev[is_mo].groupby(g, sort=False).agg(
             ts=("ts", "first"), etype=("etype", "first"), size=("size", "sum"),
             price=("price", "last"),  # worst price reached by the sweep
             bid_px_before=("bid_px_before", "first"), ask_px_before=("ask_px_before", "first"))
-        ev = pd.concat([ev[~is_mo], agg], ignore_index=True)
-        ev = ev.sort_values("ts", kind="stable")
-    return ev.reset_index(drop=True)
+        agg["_grp"] = agg.index.to_numpy()
+        pr = pd.DataFrame({"_grp": g.to_numpy(), "price": ev.loc[is_mo, "price"].to_numpy(),
+                           "size": ev.loc[is_mo, "size"].to_numpy()})
+        ev = pd.concat([ev[~is_mo].assign(_grp=-1), agg.reset_index(drop=True)], ignore_index=True)
+        ev = ev.sort_values("ts", kind="stable").reset_index(drop=True)
+        gmap = pd.Series(ev.index[ev["_grp"] >= 0], index=ev.loc[ev["_grp"] >= 0, "_grp"].to_numpy())
+        prints = pd.DataFrame({"event_idx": gmap.loc[pr["_grp"]].to_numpy(),
+                               "price": pr["price"].to_numpy(), "size": pr["size"].to_numpy()})
+        ev = ev.drop(columns="_grp")
+    ev = ev.reset_index(drop=True)
+    return (ev, prints) if return_prints else ev
 
 
 class MBOEventEncoder(BaseEstimator, TransformerMixin):

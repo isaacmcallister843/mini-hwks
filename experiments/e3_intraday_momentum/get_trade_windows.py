@@ -1,6 +1,6 @@
 """E3 stage B data: SPY trades on Nasdaq, 15:00-15:30 New York time, one request per kept day.
 
-    .venv-x64\\Scripts\\python experiments/e3_intraday_momentum/get_trade_windows.py [--quote-only]
+    .venv-x64\\Scripts\\python experiments/e3_intraday_momentum/get_trade_windows.py [--quote-only] [--worker=k/K]
 
 Pass 1 quotes every day (metadata.get_cost is free) and writes results/stage_b_quotes.csv.
 If the total exceeds the $3.90 cap, the earliest days are dropped until it fits (spec).
@@ -73,7 +73,13 @@ def main():
     if "--quote-only" in sys.argv:
         return
     spent = 0.0
+    k, K = 0, 1                      # --worker k/K: download every K-th day (parallel, disjoint)
+    for a in sys.argv:
+        if a.startswith("--worker="):
+            k, K = map(int, a.split("=")[1].split("/"))
     for j, d in enumerate(q.date):
+        if j % K != k:
+            continue
         p = OUT / f"{d}.trades.dbn.zst"
         if p.exists():
             continue

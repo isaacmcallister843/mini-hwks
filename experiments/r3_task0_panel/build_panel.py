@@ -71,7 +71,9 @@ def quotes(half, part, times):
         d = Path(p).name[:10]
         b = pd.read_csv(p, usecols=["ts_recv", "symbol", "bid_px_00", "ask_px_00", "price"])
         for tag, hms in times.items():
-            x = b[b.ts_recv == ns(d, hms)].drop_duplicates("symbol", keep="last")
+            # a bbo-1m record is only emitted for a minute with book activity; the quote in force at hms is
+            # the latest record at or before hms within the requested window
+            x = b[b.ts_recv <= ns(d, hms)].sort_values("ts_recv").drop_duplicates("symbol", keep="last")
             rows.append(pd.DataFrame({"date": d, "symbol": x.symbol, f"bid{tag}": x.bid_px_00.values,
                                       f"ask{tag}": x.ask_px_00.values, f"last{tag}": x.price.values}))
     out = pd.concat(rows)

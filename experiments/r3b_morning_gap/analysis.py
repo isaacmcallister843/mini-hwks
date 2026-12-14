@@ -107,7 +107,8 @@ def score(c, h, V=2500.0, fee_mult=1.0, entry_px="O"):
 def book_t(c, h, x):
     """t-stat: H0 day-clustered (day means); H>0 Newey-West on the daily return of the open book, lag h."""
     if h == 0:
-        return r3lib.day_stats(c, "net_bp")["t"]
+        d = r3lib.day_stats(c, "net_bp")
+        return d["mean"], d["t"], d.get("se")
     days = sorted(x.date.unique())
     dix = {d: i for i, d in enumerate(days)}
     piv_eD = x.pivot(index="date", columns="symbol", values="eD")
@@ -122,7 +123,7 @@ def book_t(c, h, x):
             contrib.setdefault(i0 + k, []).append(s)
     ser = pd.Series({k: np.nanmean(v) for k, v in contrib.items()}).reindex(range(len(days)))
     ser = ser.dropna()
-    return r3lib.newey_west_t(ser.values, h)[1]
+    return r3lib.newey_west_t(ser.values, h)
 
 
 def summarize(c, h, x, with_t=True):
@@ -139,7 +140,7 @@ def summarize(c, h, x, with_t=True):
            "share_pos_days": d.get("share_pos_days"), "worst_day_bp": d.get("worst_day"),
            "worst_trade_bp": float(c.net_bp.min()), "day_mean_net_bp": d.get("mean")}
     if with_t:
-        out["t"] = book_t(c, h, x)
+        out["book_mean_bp"], out["t"], out["se_bp"] = book_t(c, h, x)
     return out
 
 
@@ -279,7 +280,7 @@ def robustness(c, h, x, band, q):
 
 def gate_and_freeze(tab):
     g = tab[tab.in_grid].copy()
-    g["pass_t"] = (g.net_excess_bp > 0) & (g.t >= 2)
+    g["pass_t"] = (g.book_mean_bp > 0) & (g.t >= 2)
     g["pass_cost"] = g.gross_excess_bp >= 2 * g.cost_bp
     g["pass_retail"] = g.retail_pnl_net_usd > 0
     g["passes"] = g.pass_t & g.pass_cost & g.pass_retail
@@ -295,9 +296,8 @@ def fig_rules(tab):
         for j, q in enumerate(("all", "quiet")):
             s = g[(g.band == band) & (g.volume == q)].sort_values("H")
             xs = np.arange(len(s)) + (j - .5) * .3
-            se = s.net_excess_bp / s.t.replace(0, np.nan)
-            axes[k].bar(xs, s.net_excess_bp, width=.3, color=[BLUE, ORANGE][j], label=f"{q}: net excess")
-            axes[k].errorbar(xs, s.net_excess_bp, yerr=2 * se.abs(), fmt="none", color=INK2)
+            axes[k].bar(xs, s.book_mean_bp, width=.3, color=[BLUE, ORANGE][j], label=f"{q}: net excess (research book)")
+            axes[k].errorbar(xs, s.book_mean_bp, yerr=2 * s.se_bp, fmt="none", color=INK2)
             axes[k].scatter(xs, s.net_plain_bp, marker="_", s=200, color=INK2, label="plain long-only net" if j == 0 else None)
         axes[k].set_xticks(range(4), [f"H{h}" for h in HOLDS])
         axes[k].set_title(f"{band}: {'−4% < g ≤ −2%' if band == 'B1' else '−7% < g ≤ −4%' if band == 'B2' else 'g ≤ −7%'}")

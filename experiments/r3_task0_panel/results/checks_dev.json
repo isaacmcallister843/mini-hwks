@@ -1,0 +1,126 @@
+{
+ "rows": 94661,
+ "days": 237,
+ "names": 400,
+ "coverage_names_by_month": {
+  "2025-03": 397,
+  "2025-04": 397,
+  "2025-05": 398,
+  "2025-06": 400,
+  "2025-07": 400,
+  "2025-08": 400,
+  "2025-09": 399,
+  "2025-10": 398,
+  "2025-11": 397,
+  "2025-12": 398,
+  "2026-01": 397,
+  "2026-02": 397
+ },
+ "namedays_with_O_and_C": 93986,
+ "expected_namedays": 94800,
+ "names_vanishing": {
+  "PARA": "2025-08-06",
+  "GM": "2025-09-24",
+  "HLT": "2025-12-01"
+ },
+ "names_never_present": [],
+ "monthly_identity_unbroken_symbol_months": 3980,
+ "monthly_identity_max_abs_err_unbroken": 1.1102230246251565e-15,
+ "monthly_identity_symbol_months_with_gap": 798,
+ "breaks_over_25pct": 45,
+ "missing_price_namedays": 676,
+ "break_examples": [
+  {
+   "date": "2025-03-31",
+   "symbol": "SEZL",
+   "rN": -1.791048787654543,
+   "C_prev": 210.99,
+   "O": 35.19
+  },
+  {
+   "date": "2025-06-18",
+   "symbol": "IBKR",
+   "rN": -1.3880733360343307,
+   "C_prev": 208.17,
+   "O": 51.95
+  },
+  {
+   "date": "2025-03-31",
+   "symbol": "PCVX",
+   "rN": -0.7442434858494477,
+   "C_prev": 69.46,
+   "O": 33.0
+  },
+  {
+   "date": "2026-02-20",
+   "symbol": "GRAL",
+   "rN": -0.7145506156989022,
+   "C_prev": 101.53,
+   "O": 49.69
+  },
+  {
+   "date": "2025-06-23",
+   "symbol": "PEGA",
+   "rN": -0.6950641462884793,
+   "C_prev": 99.21,
+   "O": 49.51
+  },
+  {
+   "date": "2025-10-27",
+   "symbol": "RNA",
+   "rN": 0.3580371896178945,
+   "C_prev": 49.15,
+   "O": 70.31
+  },
+  {
+   "date": "2025-07-22",
+   "symbol": "MEDP",
+   "rN": 0.36644639475357016,
+   "C_prev": 308.88,
+   "O": 445.59
+  },
+  {
+   "date": "2026-02-04",
+   "symbol": "SLAB",
+   "rN": 0.4070741189138649,
+   "C_prev": 136.62,
+   "O": 205.26
+  },
+  {
+   "date": "2025-09-09",
+   "symbol": "NBIS",
+   "rN": 0.4148908343223708,
+   "C_prev": 64.06,
+   "O": 97.0
+  },
+  {
+   "date": "2025-03-31",
+   "symbol": "CORT",
+   "rN": 0.5503419887280692,
+   "C_prev": 54.63,
+   "O": 94.72
+  }
+ ],
+ "rN_bp": {
+  "mean": 0.668218064451045,
+  "sd": 173.32689241578103
+ },
+ "rD_bp": {
+  "mean": 4.632169044552813,
+  "sd": 268.96926388496456
+ },
+ "universe_mean_per_day_bp": {
+  "overnight": 0.6513639672902881,
+  "intraday": 4.637172326295127
+ },
+ "corr_rN_rD_pooled": -0.048855124308519925,
+ "share_with_0927_quote": 0.9296119838159327,
+ "median_spread0927_bp": 210.6461713635076,
+ "share_0927_used_last_trade": 0.5290563167513548,
+ "median_abs_log_O_over_mid0927_bp": 36.06706301883843,
+ "share_with_1550_quote": 0.9999471799368272,
+ "median_spread1550_bp": 6.165608237254006,
+ "s1_open_vs_cross_agree": 0.7918466950486472,
+ "s4_close_vs_s1_close_agree": 0.9999042023246902,
+ "share_pm_vol_positive": 0.6119309958694711
+}

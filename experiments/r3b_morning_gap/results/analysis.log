@@ -1,0 +1,129 @@
+20:26:53 MainProcess panel dev: 94661 rows, 237 days
+20:26:55 MainProcess B1 long-short 7.5 bp/day (t 0.6); indication [{'band': 'B1', 'per_day': 8.632911392405063, 'same_band_share': 0.5518084066471163, 'median_abs_g_minus_gstar_bp': 64.46862782568813, 'mean_log_O_over_mid0927_bp': 40.29562531352275, 'quiet_per_day': 4.864978902953586, 'loud_per_day': 3.4852320675105486}, {'band': 'B2', 'per_day': 2.438818565400844, 'same_band_share': 0.5570934256055363, 'median_abs_g_minus_gstar_bp': 84.88589636667082, 'mean_log_O_over_mid0927_bp': 59.37523398694245, 'quiet_per_day': 0.9029535864978903, 'loud_per_day': 1.5021097046413503}, {'band': 'B3', 'per_day': 1.2911392405063291, 'same_band_share': 0.8529411764705882, 'median_abs_g_minus_gstar_bp': 91.18052933839347, 'mean_log_O_over_mid0927_bp': 31.363181559642896, 'quiet_per_day': 0.1308016877637131, 'loud_per_day': 1.1476793248945147}]
+20:26:56 MainProcess B1-all-H0: n=2046 net 11.4 t -0.22
+20:26:57 MainProcess B1-all-H1: n=2011 net 9.2 t 0.50
+20:26:58 MainProcess B1-all-H3: n=1995 net 24.2 t 0.56
+20:26:58 MainProcess B1-all-H5: n=1971 net 52.7 t 1.24
+20:26:59 MainProcess B1-quiet-H0: n=1153 net 16.9 t 0.62
+20:27:00 MainProcess B1-quiet-H1: n=1132 net 12.9 t 0.56
+20:27:00 MainProcess B1-quiet-H3: n=1126 net 18.4 t 1.23
+20:27:01 MainProcess B1-quiet-H5: n=1109 net 50.8 t 1.18
+20:27:02 MainProcess B1-loud-H0: n=826 net 13.2 t -0.68
+20:27:03 MainProcess B1-loud-H1: n=812 net 3.8 t -1.29
+20:27:03 MainProcess B1-loud-H3: n=802 net 43.8 t -0.34
+20:27:04 MainProcess B1-loud-H5: n=795 net 72.8 t 0.56
+20:27:04 MainProcess B2-all-H0: n=578 net 41.7 t 0.08
+20:27:05 MainProcess B2-all-H1: n=570 net 44.8 t 0.01
+20:27:05 MainProcess B2-all-H3: n=559 net 34.8 t -0.50
+20:27:06 MainProcess B2-all-H5: n=549 net 97.2 t 0.62
+20:27:06 MainProcess B2-quiet-H0: n=214 net 76.4 t 0.00
+20:27:07 MainProcess B2-quiet-H1: n=210 net 64.7 t -1.00
+20:27:07 MainProcess B2-quiet-H3: n=210 net 47.5 t -0.47
+20:27:07 MainProcess B2-quiet-H5: n=206 net 120.9 t 0.25
+20:27:08 MainProcess B2-loud-H0: n=356 net 21.0 t -0.05
+20:27:08 MainProcess B2-loud-H1: n=352 net 37.8 t 0.34
+20:27:09 MainProcess B2-loud-H3: n=341 net 34.1 t 0.26
+20:27:09 MainProcess B2-loud-H5: n=335 net 82.5 t 0.60
+20:27:10 MainProcess B3-all-H0: n=306 net 33.3 t 0.55
+20:27:10 MainProcess B3-all-H1: n=301 net 31.4 t 0.34
+20:27:11 MainProcess B3-all-H3: n=294 net 24.4 t 0.29
+20:27:11 MainProcess B3-all-H5: n=293 net 66.3 t 1.02
+20:27:11 MainProcess B3-quiet-H0: n=31 net -85.7 t -1.74
+20:27:11 MainProcess B3-quiet-H1: n=31 net -180.5 t -1.50
+20:27:12 MainProcess B3-quiet-H3: n=31 net -42.5 t -0.67
+20:27:12 MainProcess B3-quiet-H5: n=31 net 155.0 t 0.75
+20:27:12 MainProcess B3-loud-H0: n=272 net 48.8 t 1.11
+20:27:13 MainProcess B3-loud-H1: n=267 net 57.9 t 0.81
+20:27:13 MainProcess B3-loud-H3: n=260 net 34.9 t 0.15
+20:27:13 MainProcess B3-loud-H5: n=259 net 57.6 t 0.73
+20:27:14 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:14 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:14 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:14 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:15 MainProcess done dev
+20:28:26 MainProcess panel dev: 94661 rows, 237 days
+20:28:28 MainProcess B1 long-short 7.5 bp/day (t 0.6); indication [{'band': 'B1', 'per_day': 8.632911392405063, 'same_band_share': 0.5518084066471163, 'median_abs_g_minus_gstar_bp': 64.46862782568813, 'mean_log_O_over_mid0927_bp': 40.29562531352275, 'quiet_per_day': 4.864978902953586, 'loud_per_day': 3.4852320675105486}, {'band': 'B2', 'per_day': 2.438818565400844, 'same_band_share': 0.5570934256055363, 'median_abs_g_minus_gstar_bp': 84.88589636667082, 'mean_log_O_over_mid0927_bp': 59.37523398694245, 'quiet_per_day': 0.9029535864978903, 'loud_per_day': 1.5021097046413503}, {'band': 'B3', 'per_day': 1.2911392405063291, 'same_band_share': 0.8529411764705882, 'median_abs_g_minus_gstar_bp': 91.18052933839347, 'mean_log_O_over_mid0927_bp': 31.363181559642896, 'quiet_per_day': 0.1308016877637131, 'loud_per_day': 1.1476793248945147}]
+20:28:29 MainProcess B1-all-H0: n=2046 net 11.4 t -0.22
+20:28:29 MainProcess B1-all-H1: n=2011 net 9.2 t 0.50
+20:28:30 MainProcess B1-all-H3: n=1995 net 24.2 t 0.56
+20:28:31 MainProcess B1-all-H5: n=1971 net 52.7 t 1.24
+20:28:32 MainProcess B1-quiet-H0: n=1153 net 16.9 t 0.62
+20:28:32 MainProcess B1-quiet-H1: n=1132 net 12.9 t 0.56
+20:28:33 MainProcess B1-quiet-H3: n=1126 net 18.4 t 1.23
+20:28:33 MainProcess B1-quiet-H5: n=1109 net 50.8 t 1.18
+20:28:34 MainProcess B1-loud-H0: n=826 net 13.2 t -0.68
+20:28:35 MainProcess B1-loud-H1: n=812 net 3.8 t -1.29
+20:28:35 MainProcess B1-loud-H3: n=802 net 43.8 t -0.34
+20:28:36 MainProcess B1-loud-H5: n=795 net 72.8 t 0.56
+20:28:36 MainProcess B2-all-H0: n=578 net 41.7 t 0.08
+20:28:37 MainProcess B2-all-H1: n=570 net 44.8 t 0.01
+20:28:38 MainProcess B2-all-H3: n=559 net 34.8 t -0.50
+20:28:38 MainProcess B2-all-H5: n=549 net 97.2 t 0.62
+20:28:38 MainProcess B2-quiet-H0: n=214 net 76.4 t 0.00
+20:28:39 MainProcess B2-quiet-H1: n=210 net 64.7 t -1.00
+20:28:39 MainProcess B2-quiet-H3: n=210 net 47.5 t -0.47
+20:28:39 MainProcess B2-quiet-H5: n=206 net 120.9 t 0.25
+20:28:40 MainProcess B2-loud-H0: n=356 net 21.0 t -0.05
+20:28:40 MainProcess B2-loud-H1: n=352 net 37.8 t 0.34
+20:28:41 MainProcess B2-loud-H3: n=341 net 34.1 t 0.26
+20:28:41 MainProcess B2-loud-H5: n=335 net 82.5 t 0.60
+20:28:42 MainProcess B3-all-H0: n=306 net 33.3 t 0.55
+20:28:42 MainProcess B3-all-H1: n=301 net 31.4 t 0.34
+20:28:43 MainProcess B3-all-H3: n=294 net 24.4 t 0.29
+20:28:43 MainProcess B3-all-H5: n=293 net 66.3 t 1.02
+20:28:43 MainProcess B3-quiet-H0: n=31 net -85.7 t -1.74
+20:28:43 MainProcess B3-quiet-H1: n=31 net -180.5 t -1.50
+20:28:44 MainProcess B3-quiet-H3: n=31 net -42.5 t -0.67
+20:28:44 MainProcess B3-quiet-H5: n=31 net 155.0 t 0.75
+20:28:44 MainProcess B3-loud-H0: n=272 net 48.8 t 1.11
+20:28:45 MainProcess B3-loud-H1: n=267 net 57.9 t 0.81
+20:28:45 MainProcess B3-loud-H3: n=260 net 34.9 t 0.15
+20:28:45 MainProcess B3-loud-H5: n=259 net 57.6 t 0.73
+20:28:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:47 MainProcess done dev
+20:30:26 MainProcess panel dev: 94661 rows, 237 days
+20:30:28 MainProcess B1 long-short 7.5 bp/day (t 0.6); indication [{'band': 'B1', 'per_day': 8.632911392405063, 'same_band_share': 0.5518084066471163, 'median_abs_g_minus_gstar_bp': 64.46862782568813, 'mean_log_O_over_mid0927_bp': 40.29562531352275, 'quiet_per_day': 4.864978902953586, 'loud_per_day': 3.4852320675105486}, {'band': 'B2', 'per_day': 2.438818565400844, 'same_band_share': 0.5570934256055363, 'median_abs_g_minus_gstar_bp': 84.88589636667082, 'mean_log_O_over_mid0927_bp': 59.37523398694245, 'quiet_per_day': 0.9029535864978903, 'loud_per_day': 1.5021097046413503}, {'band': 'B3', 'per_day': 1.2911392405063291, 'same_band_share': 0.8529411764705882, 'median_abs_g_minus_gstar_bp': 91.18052933839347, 'mean_log_O_over_mid0927_bp': 31.363181559642896, 'quiet_per_day': 0.1308016877637131, 'loud_per_day': 1.1476793248945147}]
+20:30:29 MainProcess B1-all-H0: n=2046 net 11.4 t -0.22
+20:30:29 MainProcess B1-all-H1: n=2011 net 9.2 t 0.50
+20:30:30 MainProcess B1-all-H3: n=1995 net 24.2 t 0.56
+20:30:31 MainProcess B1-all-H5: n=1971 net 52.7 t 1.24
+20:30:31 MainProcess B1-quiet-H0: n=1153 net 16.9 t 0.62
+20:30:32 MainProcess B1-quiet-H1: n=1132 net 12.9 t 0.56
+20:30:33 MainProcess B1-quiet-H3: n=1126 net 18.4 t 1.23
+20:30:33 MainProcess B1-quiet-H5: n=1109 net 50.8 t 1.18
+20:30:34 MainProcess B1-loud-H0: n=826 net 13.2 t -0.68
+20:30:35 MainProcess B1-loud-H1: n=812 net 3.8 t -1.29
+20:30:35 MainProcess B1-loud-H3: n=802 net 43.8 t -0.34
+20:30:36 MainProcess B1-loud-H5: n=795 net 72.8 t 0.56
+20:30:36 MainProcess B2-all-H0: n=578 net 41.7 t 0.08
+20:30:37 MainProcess B2-all-H1: n=570 net 44.8 t 0.01
+20:30:38 MainProcess B2-all-H3: n=559 net 34.8 t -0.50
+20:30:38 MainProcess B2-all-H5: n=549 net 97.2 t 0.62
+20:30:38 MainProcess B2-quiet-H0: n=214 net 76.4 t 0.00
+20:30:39 MainProcess B2-quiet-H1: n=210 net 64.7 t -1.00
+20:30:39 MainProcess B2-quiet-H3: n=210 net 47.5 t -0.47
+20:30:39 MainProcess B2-quiet-H5: n=206 net 120.9 t 0.25
+20:30:40 MainProcess B2-loud-H0: n=356 net 21.0 t -0.05
+20:30:40 MainProcess B2-loud-H1: n=352 net 37.8 t 0.34
+20:30:41 MainProcess B2-loud-H3: n=341 net 34.1 t 0.26
+20:30:41 MainProcess B2-loud-H5: n=335 net 82.5 t 0.60
+20:30:42 MainProcess B3-all-H0: n=306 net 33.3 t 0.55
+20:30:42 MainProcess B3-all-H1: n=301 net 31.4 t 0.34
+20:30:43 MainProcess B3-all-H3: n=294 net 24.4 t 0.29
+20:30:43 MainProcess B3-all-H5: n=293 net 66.3 t 1.02
+20:30:43 MainProcess B3-quiet-H0: n=31 net -85.7 t -1.74
+20:30:43 MainProcess B3-quiet-H1: n=31 net -180.5 t -1.50
+20:30:44 MainProcess B3-quiet-H3: n=31 net -42.5 t -0.67
+20:30:44 MainProcess B3-quiet-H5: n=31 net 155.0 t 0.75
+20:30:44 MainProcess B3-loud-H0: n=272 net 48.8 t 1.11
+20:30:45 MainProcess B3-loud-H1: n=267 net 57.9 t 0.81
+20:30:45 MainProcess B3-loud-H3: n=260 net 34.9 t 0.15
+20:30:45 MainProcess B3-loud-H5: n=259 net 57.6 t 0.73
+20:30:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:47 MainProcess done dev

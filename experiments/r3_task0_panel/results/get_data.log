@@ -1,0 +1,16 @@
+19:49:00 universe: 400 names, last dv $13.54M
+19:49:52 P0 on R2-C name-days (90 names, 42 days): S1 $0.0125, S2 $0.0072
+19:53:36 S4 (XNAS.ITCH statistics): {"p0_w1": 0.003777503967, "p0_w2": 0.003776550293, "panel_dev": 0.205752372742, "panel_test": 0.166139602661}
+19:56:06 panel dev: S1 $0.1500, S2 open $0.1132, S2 close $0.0645
+19:59:14 panel test: S1 $0.1181, S2 open $0.1010, S2 close $0.0552
+19:59:44 dev: {"half": "dev", "names": 400, "drop": [], "open": "S4", "close": "S4", "days": 239, "half_days_skipped": ["2025-12-24"], "total": 1.1863} by part {"s1": 0.3745, "bbo_open": 0.156, "bbo_close": 0.5645, "pm_1h": 0.0913}
+20:05:10 dev: {"half": "dev", "names": 400, "drop": [], "open": "S4", "close": "S1", "days": 237, "half_days_skipped": ["2025-07-03", "2025-11-28", "2025-12-24"], "total": 1.1838} by part {"s1": 0.3745, "bbo_open": 0.1547, "bbo_close": 0.5639, "pm_1h": 0.0906}
+20:12:27 get data\r3\panel\dev\bbo_open\2025-07-16.dbn.zst failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:21:31 get data\r3\panel\dev\bbo_close\2025-12-16.dbn.zst failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:21:38 get data\r3\panel\dev\bbo_open\2025-12-18.dbn.zst failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:23:08 get data\r3\panel\dev\pm_1h\2026-01-08.dbn.zst failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:23:48 get data\r3\panel\dev\bbo_open\2026-01-21.dbn.zst failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:25:14 dev: downloaded, spent $1.1838
+20:32:02 quote failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:32:10 quote failed (BentoServerError: 504 The remote gateway timed out.), retry 1
+20:34:57 test: {"half": "test", "names": 400, "drop": [], "open": "S4", "close": "S1", "days": 188, "half_days_skipped": ["2026-11-27"], "total": 0.9451} by part {"s1": 0.301, "bbo_open": 0.1242, "bbo_close": 0.4472, "pm_1h": 0.0728}

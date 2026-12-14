@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 3: auctions, overnight moves and gaps</title>
+<meta name="claude:search" content="Research reports on simulated passive quoting experiments with US stock order-book data. Long-form article pages with charts, tables and formulas, each opening with its bottom line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e8e8ee);--mut:light-dark(#5c6070,#a3a7b8);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e5ea,#262838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:28px 16px}
+header h1{font:600 clamp(30px,5vw,46px)/1.08 Spectral,Georgia,serif;margin:0 auto;max-width:980px}
+header p{max-width:980px;margin:10px auto 0;opacity:.9}
+nav{display:flex;gap:18px;flex-wrap:wrap;max-width:980px;margin:0 auto;padding:12px 16px;border-bottom:1px solid var(--rule)}
+nav a{color:var(--acc);font-weight:600;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+article{max-width:980px;margin:0 auto;padding:24px 16px 48px;border-bottom:6px solid var(--acc)}
+article h1{font:600 clamp(28px,4vw,40px)/1.1 Spectral,Georgia,serif;margin:.6em 0 .4em}
+h2{font:600 26px/1.2 Spectral,Georgia,serif;margin:1.8em 0 .5em}
+h3{font-size:18px}
+p,li{max-width:72ch}
+img{max-width:100%;height:auto;display:block;margin:18px 0;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+strong{color:var(--acc)}
+code{font-size:.9em;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+html{scroll-padding-top:60px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body>
+<header><h1>Round 3: auctions, overnight moves and gaps</h1><p>Round 3: opening and closing auctions on 400 Nasdaq stocks (March 2025 to February 2026), and a cheap source of official auction prices. Costs shown separately; negative results stated plainly.</p></header>
+<nav><a href="#r0">Round 3</a><a href="#r1">Task 0</a><a href="#r2">R3-A</a><a href="#r3">R3-B</a><a href="#r4">R3-C</a></nav>
+<article><h1 id="r0">Round 3: auctions with bigger moves, and a cheap panel of official prices</h1>
+<p><strong>Bottom line. Nothing passed; both auction experiments stopped at their development gates, one of them
+narrowly.</strong> R3-A (buy at the close, sell at the next open, on chosen nights) came closest: buying stocks
+with leveraged single-stock ETFs after a fall of 3% or more earned +23 bp of net excess a day with
+<strong>t = 1.98</strong>, and the "tug of war" rule (stocks that habitually gain overnight) +15 bp with <strong>t = 1.90</strong>,
+against a required t of 2. R3-B (buy at the open what gapped down overnight) found that with true
+auction prices the published 1.68%-a-day reversal shrinks to <strong>0.075% a day (t 0.65)</strong>; its best rule had
+t = 1.24. R3-C (insider purchases) is <strong>parked</strong> on Isaac's instruction, not tested. Task 0 found the
+cheap source the design asked for: Nasdaq's own statistics feed gives the official opening price and
+Databento's end-of-day summary the official close, both matching hand-identified auction prints on
+99.75% to 100% of name-days, at about <strong><span class="arithmatex">\(0.03 per month of 400 stocks**. Round spend: **\)</span>1.29</strong> (cap $5.50).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Task 0: auction panel</th>
+<th>R3-A: night shift</th>
+<th>R3-B: morning gap</th>
+<th>R3-C: insider clusters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Is there a cheap daily source of true auction prices?</td>
+<td>Is the overnight move predictable after forced selling or for "overnight habit" stocks?</td>
+<td>Do overnight gap-downs come back over 0 to 5 days?</td>
+<td>Do clusters of insider buys still pay after the filing?</td>
+</tr>
+<tr>
+<td>Headline</td>
+<td>Open: XNAS.ITCH statistics, 99.75% agree; close: EQUS.SUMMARY, 100%; 400 names x 237 days built and checked</td>
+<td>LETF reversal coefficient c = −15 (t ≈ −3); best rules t 1.98 (P) and 1.90 (T); gross 18 to 22 bp vs 4 bp cost</td>
+<td>Long-short 7.5 bp/day (paper 168); best t 1.24; quiet and loud gaps alike; names open 30 to 60 bp above the 09:27 mid</td>
+<td>not run</td>
+</tr>
+<tr>
+<td>Stop rule</td>
+<td>delivered; test half not bought (no experiment needed it)</td>
+<td>A2 gate, both families</td>
+<td>B2 gate</td>
+<td>parked by Isaac</td>
+</tr>
+<tr>
+<td>Spend / cap</td>
+<td>$1.26 / $3.00</td>
+<td>$0.03 / $0.30</td>
+<td>$0 / $0</td>
+<td>$0 / $1.50</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>done</strong></td>
+<td><strong>closed in this form</strong> (near miss)</td>
+<td><strong>closed in this form</strong></td>
+<td><strong>parked</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reports: <a href="#r1">Task 0</a> · <a href="#r2">R3-A</a> ·
+<a href="#r3">R3-B</a> · <a href="#r4">R3-C</a>.
+Numbers: <a href="#"><code>round3_results.json</code></a>.</p>
+<hr />
+<h2>Ranked by what survived</h2>
+<ol>
+<li><strong>R3-A, the leveraged-ETF night: a real mechanism just short of the bar.</strong> Funds that promise 2x (or
+   −1x) a stock's daily return must trade in the direction of the day's move at the close, by an amount
+   anyone can compute. In 2025-26 the data show it: where fund volume is large relative to the stock, the
+   close is pushed with the move (slope +4.4, t ≈ 3) and the next night reverses it (slope −15, t ≈ −3).
+   The rule built on it (51 LETF stocks, a fall of 3% or more, fund volume above the day's median, about 3
+   trades a day) made +17.5 bp gross per trade against 4 bp of costs, positive in 7 of 12 months, t 1.98.
+   Restricted to the top 100 names it was t 2.08. The tug-of-war spread is still about 8 bp a night
+   (paper: about 10), but its intraday mirror has gone.
+   <img alt="R3-A rules" src="r3a_night_shift/figs/A2_rules.png" /></li>
+<li><strong>R3-B: the opening reversal is mostly an artefact of first-trade prices.</strong> With auction prices it is
+   4% of the published number and not significant. Gap-down stocks do drift up relative to the market
+   over five days (and gap-up stocks down) in both quiet and loud gaps, which is the right shape, but per
+   trade it is driven by a few very volatile 2025 names and t never exceeds 1.24.
+   <img alt="R3-B event path" src="r3b_morning_gap/figs/B1_event_path.png" /></li>
+<li><strong>Task 0: the panel is cheap; the pre-open quote is not good.</strong> Prices cost $0.36 for eleven months of 400
+   names; the two one-minute quote snapshots cost twice that. Nasdaq's own pre-market book has a median
+   09:27 spread of 211 bp, so half of the 09:27 "mids" are last trades, and the mid misses the open by a
+   median 36 bp.
+   <img alt="coverage" src="r3_task0_panel/figs/P_coverage.png" /></li>
+</ol>
+<h2>Gates and the numbers that decided them</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Gate</th>
+<th>Required</th>
+<th>Best achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R3-A family P (forced selling)</td>
+<td>research-book net excess &gt; 0, t ≥ 2, gross ≥ 2x cost, retail &gt; 0</td>
+<td>t ≥ 2</td>
+<td>t 1.98 (LETF, y ≤ −3%, F &gt; median); other three conditions met</td>
+</tr>
+<tr>
+<td>R3-A family T (tug of war)</td>
+<td>same</td>
+<td>t ≥ 2</td>
+<td>t 1.90 (60-night habit, top 2%, t-form); other conditions met</td>
+</tr>
+<tr>
+<td>R3-B</td>
+<td>same</td>
+<td>t ≥ 2</td>
+<td>t 1.24 (gap −2% to −4%, all volumes, hold 5 days)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Most surprising, per experiment</h2>
+<ul>
+<li>Task 0: an almost free source of official opening prices (two messages a name a day) that was not on
+  the spec's list.</li>
+<li>R3-A: the leveraged-ETF effect appears clearly in a regression while the trading rule built on it falls
+  0.02 short in t.</li>
+<li>R3-B: 96% of the published opening reversal disappears with auction prices; and the stocks we would buy
+  have already bounced 30 to 60 bp between 09:27 and the open.</li>
+</ul>
+<h2>What I would test next if it were my money</h2>
+<ul>
+<li><strong>R3-A's LETF night on more data</strong>, not a new variant: the same frozen rule on the March to November 2026
+  half (the panel's test half, about $1.0 to buy, quote in <code>round3_results.json</code>) as a straight
+  pre-registered test, with real fund assets (shares outstanding from the issuers) in place of the volume
+  proxy. This is the only line this round that is close.</li>
+<li>R3-C when Isaac has time for the SEC files: it is the only design so far that fits a cash account without
+  caveats, and its budget is unspent.</li>
+</ul>
+<h2>Deviations from the specs</h2>
+<ul>
+<li>Task 0: added source S4 (<code>XNAS.ITCH</code> <code>statistics</code>) to P0; chosen for the open. The test half was not
+  bought, because both experiments that needed it stopped.</li>
+<li>Task 0: half days come from the exchange calendar (2025-07-03, 2025-11-28, 2025-12-24): SPY's 1-minute
+  bars include after-hours prints, so the bar test alone missed them.</li>
+<li>Task 0: the 09:27 / 15:50 quote is the latest <code>bbo-1m</code> record at or before that time (a record is only
+  emitted for a minute with activity).</li>
+<li>R3-A: the LETF list comes from the Nasdaq Trader symbol directory (live funds only) rather than issuer
+  pages; funds that closed before December 2026 are missing. "F above its median" is the day's
+  cross-sectional median among LETF names.</li>
+<li>R3-A and R3-B: "research-book net excess" in the gate is the per-day mean (the README's unit of
+  evidence), reported beside the per-trade mean. For R3-B's multi-day holds it is the daily return of the
+  open book (Newey-West, lag = hold).</li>
+<li>R3-C: parked by Isaac (2026-12-13); no SEC requests were made.</li>
+<li>The round 3 README and design log say about $13.35 was spent before this round; that does not match the ledger: the ledger
+  totals $13.20 <em>including</em> this round's $1.29. Worth reconciling.</li>
+</ul>
+<h2>Spend</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Spend</th>
+<th>Cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task 0 (P0 checks and probes $0.07, development half $1.18)</td>
+<td>$1.26</td>
+<td>$3.00</td>
+</tr>
+<tr>
+<td>R3-A (LETF daily bars)</td>
+<td>$0.03</td>
+<td>$0.30</td>
+</tr>
+<tr>
+<td>R3-B</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>R3-C</td>
+<td>$0</td>
+<td>$1.50</td>
+</tr>
+<tr>
+<td><strong>Round 3</strong></td>
+<td><strong>$1.29</strong></td>
+<td><strong>$5.50</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>All downloads went through <code>experiments/common/dbget.py</code> (free quote first, logged in
+<code>data/spend_ledger.csv</code>).</p></article><article><h1 id="r1">Task 0: the auction-to-auction panel</h1>
+<p><strong>Bottom line.</strong> Yes, there is a cheap one-row-a-day source of true auction prices. Nasdaq's own
+<em>statistics</em> messages (Databento <code>XNAS.ITCH</code>, schema <code>statistics</code>) carry the official opening-cross price,
+and Databento's consolidated end-of-day summary (<code>EQUS.SUMMARY</code> <code>ohlcv-1d</code>) carries the official
+closing-cross price. Against the cross prints R2-C identified by hand, the open agrees on <strong>99.75%</strong> of
+3,600 name-days and the close on <strong>100%</strong>, with nothing missing. The development half of the panel (400
+stocks x 237 days = 94,661 name-days) cost <strong>$1.18</strong> in total, most of it the two one-minute quote
+snapshots; the prices themselves cost about $0.36 for eleven months of 400 names. The weak spot is the
+pre-open quote: on Nasdaq's own book at 09:27 the median spread is <strong>211 bp</strong> (35 bp in the 50 most traded
+names, 400 bp in the bottom half), and the 09:27 mid misses the opening price by a median of <strong>36 bp</strong>.
+The test half was <strong>not bought</strong>: both experiments that need it stopped at their development gates (see
+"Test half").</p>
+<p><strong>Terms.</strong> <em>Opening / closing cross</em>: Nasdaq's auctions at 09:30 and 16:00 ET; their prices are the
+official open and close of a Nasdaq-listed stock. <em>Name-day</em>: one stock on one day. <em>bbo-1m</em>: Databento's
+one-record-a-minute best bid and ask on Nasdaq's book. <em>Spread</em>: ask minus bid, here in basis points of the
+mid (1 bp = 0.01%). <em>bp</em>: basis point.</p>
+<h2>P0: which source gives the official open and close?</h2>
+<p>Checked on R2-C's 90 names x 40 days (3,600 closing crosses and 3,600 next-morning opening crosses).
+Price equality only; no return was computed from R2-C's files (they are in the round 3 test period).
+"Agree" = within $0.005 of the cross print R2-C identified from the trades feed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Open: agree</th>
+<th>Open: missing / ambiguous</th>
+<th>Close: agree</th>
+<th>Close: missing / ambiguous</th>
+<th>Dev-half quote (400 names)</th>
+<th>Test-half quote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1 <code>EQUS.SUMMARY</code> <code>ohlcv-1d</code></td>
+<td>80.9% (worst mismatch 461 bp)</td>
+<td>0 / 0</td>
+<td><strong>100%</strong></td>
+<td>0 / 0</td>
+<td>$0.150</td>
+<td>$0.118</td>
+</tr>
+<tr>
+<td>S2 <code>XNAS.ITCH</code> <code>ohlcv-1s</code>, busiest second with O=H=L=C</td>
+<td>33.8% (99.75% of the unambiguous ones)</td>
+<td>0 / 66.1%</td>
+<td>79.4% (100% of the unambiguous)</td>
+<td>0 / 20.6%</td>
+<td>$0.113 open, $0.065 close</td>
+<td>$0.101, $0.055</td>
+</tr>
+<tr>
+<td>S3 <code>XNAS.ITCH</code> <code>trades</code>, R2-C's rule</td>
+<td>the reference itself</td>
+<td>0</td>
+<td>the reference</td>
+<td>0</td>
+<td>far above cap (R2-C: $0.02 a day for 90 names)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>S4 <code>XNAS.ITCH</code> <code>statistics</code></strong> (stat 1 = opening price, 11 = closing price)</td>
+<td><strong>99.75%</strong></td>
+<td>0 / 0</td>
+<td><strong>100%</strong></td>
+<td>0 / 0</td>
+<td>$0.206 (both prices)</td>
+<td>$0.166</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>S1's <code>open</code> is not the cross: it is often the first consolidated trade of the session.</li>
+<li>S2 fails because the opening second usually contains continuous trades as well as the cross print.</li>
+<li><strong>S4 was not in the spec's list.</strong> The spec said to look at S1's <code>statistics</code> schema if S1 failed; doing
+  that I found that <code>EQUS.SUMMARY</code> <code>statistics</code> is expensive ($0.04 for two names and one day, because it
+  carries tick-level volume updates) but <code>XNAS.ITCH</code> <code>statistics</code> holds exactly two messages a day per
+  name, the opening and closing cross prices, and costs almost nothing. The nine open mismatches (0.25%)
+  are thin names (DCBO five times, ESQ, FMBH, CGNX) where R2-C's "largest print with side N" rule
+  probably picked a different print; they are within the 0.5% tolerance.</li>
+</ul>
+<p><strong>Choice</strong> (cheapest qualifying source for each side, as the spec asks): <strong>open from S4, close from S1</strong>
+(S1 also supplies the consolidated daily volume). S4's close is kept in the panel as <code>C_s4</code> and agrees
+with S1's close on 99.99% of development name-days.</p>
+<h2>P1: the development half</h2>
+<ul>
+<li>Universe: 400 Nasdaq-listed common stocks with price at least $10, ranked by March 2025 Nasdaq dollar
+  volume (<code>universe.csv</code>; the 400th has $13.5M a day, as the spec says).</li>
+<li>Dates: 2025-03-17 to 2026-02-27, 237 trading days. <strong>Half days skipped:</strong> 2025-07-03, 2025-11-28,
+  2025-12-24 (13:00 closes). The overnight return of the day after a half day still uses the half day's
+  close.</li>
+<li>No field had to be dropped: the quote was $1.19 against the $1.70 cap
+  (S1 + S4 $0.37, 09:24-09:28 quotes $0.16, 15:49-15:51 quotes $0.56, pre-market hour bars $0.09).</li>
+<li><code>bbo-1m</code> convention: a record's <code>ts_recv</code> is the minute boundary and holds the book in force at that
+  instant. A record is only emitted for a minute with book activity, so "the quote at 09:27" is the latest
+  record at or before 09:27:00 in the requested window. Pre-market books are quiet: without this rule a
+  third of 09:27 quotes would have been missing.</li>
+<li>Columns: <code>panel_schema.md</code>. File: <code>data/r3/panel/panel_dev.parquet</code> (local).</li>
+</ul>
+<h2>Checks</h2>
+<ol>
+<li><strong>Coverage.</strong> 93,986 of 94,800 possible name-days (99.1%) have both an official open and close. Names
+   with data each month: 397 to 400 (figure). Three names stop before the end: PARA (last 2025-08-06; the
+   Skydance merger), GM (2025-09-24) and HLT (2025-12-01). GM and HLT are NYSE companies the March 2025
+   prefilter tagged as Nasdaq-listed; they stay in the sample until their data stop, as the spec asks.</li>
+<li><strong>Returns add up.</strong> For each stock-month with no missing day, the sum of overnight and intraday
+   log returns equals the month's close-to-close log return to 1e-15 (3,980 stock-months). The 798
+   stock-months with a gap (a missing day or a skipped half day) are expected not to telescope.</li>
+<li><strong>Breaks</strong> (|overnight return| above 25% or a missing price): 45 moves above 25% and 676 name-days with a
+   missing price (<code>results/breaks_dev.csv</code>). Spot checks, against public news I recall (not re-verified
+   online): SEZL 2025-03-31 (6-for-1 split), IBKR 2025-06-18 (4-for-1 split), PEGA 2025-06-23 (2-for-1
+   split), FAST 2025-05-22 (2-for-1 split), NBIS 2025-09-09 (+41% on the Microsoft contract). The splits
+   confirm that prices are not split-adjusted and that the break flag is needed.</li>
+<li><strong>Sanity numbers</strong> (non-break name-days): overnight return mean +0.7 bp, sd 173 bp; intraday mean
+   +4.6 bp, sd 269 bp. Universe mean per day: +0.65 bp overnight, +4.6 bp intraday. Pooled correlation
+   of a stock's overnight and same-day intraday return: −0.05.</li>
+<li><strong>Pre-open quote quality.</strong> 93.0% of name-days have a 09:27 quote; median 09:27 spread 211 bp (top 50
+   names 35 bp, 51-100: 102 bp, 101-200: 238 bp, 201-400: 412 bp). Because the spread was above 100 bp,
+   <strong>53%</strong> of 09:27 "mids" are the last pre-market trade price instead (flagged). Median
+   |log(open / mid 09:27)| = <strong>36 bp</strong>. At 15:50 the book is normal: 99.99% have a quote, median spread
+   6.2 bp.</li>
+</ol>
+<p><img alt="coverage" src="r3_task0_panel/figs/P_coverage.png" /></p>
+<p><img alt="overnight returns" src="r3_task0_panel/figs/P_gap_hist.png" /></p>
+<h2>Test half</h2>
+<p>README rule 3 lets the test half be bought only once both R3-A and R3-B have committed <code>PREREG.md</code> or
+stopped. <strong>Both stopped at their development gates</strong>, so no experiment this round would read the test
+half. I did not buy it, to keep $1.0 of the round's budget for round 4; it can be bought later in the same
+configuration (quote in <code>results/quote_test_400.json</code>, see the round report). This is a judgment call, not
+a spec rule; say so if you want it bought anyway.</p>
+<h2>Spend</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0: S1 + S2 on R2-C's names</td>
+<td>$0.020</td>
+</tr>
+<tr>
+<td>P0: S4 (two windows) and two probes of the <code>statistics</code> schemas</td>
+<td>$0.048</td>
+</tr>
+<tr>
+<td>Development half (S1 + S4 + two quote snapshots + pre-market hour)</td>
+<td>$1.184</td>
+</tr>
+<tr>
+<td><strong>Task 0 total</strong></td>
+<td><strong>$1.26</strong> (cap $3.00)</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the design thread asked for: (1) a one-row-a-day source of true auction prices exists and is cheap
+(S4 open + S1 close: about $0.03 per month of 400 names), so a multi-year auction panel is affordable if a
+later round needs one; the quote snapshots, not the prices, are the expensive part. (2) The 09:27 Nasdaq
+quote is a poor guide to the open outside the top 50 names (median miss 36 bp, half the "mids" are last
+trades), which limits any rule that must pick names before the 09:28 cutoff.</p></article><article><h1 id="r2">R3-A: the night shift (buy in the closing auction, sell in the opening auction, on chosen nights)</h1>
+<p><strong>Bottom line: STOP at the A2 gate, both families.</strong> None of the 14 rules reached a day-clustered t of 2
+on the development half (March 2025 to February 2026). The closest were the leveraged-ETF rule
+(<em>buy names with leveraged single-stock ETFs that fell at least 3% since yesterday's close, where fund
+volume is above the day's median</em>: +23 bp net excess a day, <strong>t = 1.98</strong>) and the tug-of-war rule
+(<em>buy the top 2% of names by their 60-night overnight habit</em>: +15 bp, <strong>t = 1.90</strong>). Both clear the cost
+test (gross 18 to 22 bp against 4 bp of costs) and both retail books made money, but the gate is binding
+and the test half was not read. The mechanism the spec asked about <strong>is visible</strong>: the closing push and
+the overnight reversal both scale with leveraged-ETF size (coefficients with t of about +3 and −3), it is
+just not large or steady enough per trade to pass on eleven months.</p>
+<p><strong>Terms.</strong> <em>Closing / opening auction (cross)</em>: Nasdaq's 16:00 and 09:30 single-price auctions. <em>LOC</em>:
+limit-on-close order (fills in the closing auction if the auction price is no worse than the limit).
+<em>MOO</em>: market-on-open order. <em>Excess return</em>: the stock's overnight return minus the equal-weight average
+of the 400-name universe that night; it removes market drift (round 2's trap). <em>Plain</em> return: the stock's
+own return, no benchmark. <em>bp</em>: basis point, 0.01%. <em>LETF</em>: a leveraged or inverse single-stock ETF, which
+must trade <span class="arithmatex">\(A(L^2-L)r\)</span> of the stock at the close (assets <span class="arithmatex">\(A\)</span>, leverage <span class="arithmatex">\(L\)</span>, stock return <span class="arithmatex">\(r\)</span>). <em>t</em>: the
+mean divided by its standard error; here the unit is the day (the mean of that day's trades), so
+<span class="arithmatex">\(t = \bar d/(s_d/\sqrt{n})\)</span> over <span class="arithmatex">\(n\)</span> trading days. <em>Research book</em>: every selected name; <em>retail book</em>:
+the two names with the strongest signal, $2,500 each.</p>
+<h2>What was run</h2>
+<ul>
+<li>Panel: Task 0's development half (400 Nasdaq stocks, 237 days, official cross prices).</li>
+<li>LETF list: <code>letf_list.csv</code>, <strong>193 funds on 77 universe stocks</strong>, from the Nasdaq Trader symbol
+  directory (fund names carry the ticker and leverage, e.g. "Direxion Daily AAPL Bull 2X ETF"); 109 of them
+  traded during the development half (the rest launched later). 51 universe stocks had at least one live
+  fund. Fund dollar volume from <code>EQUS.SUMMARY</code> daily bars ($0.034). Deviation: the spec asked for issuer
+  pages; the directory gives the same fields for live funds but <strong>misses funds that closed before December
+  2026</strong>.</li>
+<li><span class="arithmatex">\(F\)</span> (the LETF pressure proxy) = <span class="arithmatex">\(\sum |L^2-L| \times\)</span> fund 20-day median dollar volume / stock 20-day
+  median dollar volume. Median <span class="arithmatex">\(F\)</span> on LETF name-days 0.015, 90th percentile 0.17, 99th 0.59.</li>
+<li>Trade: marketable LOC at the 15:50 ask x 1.02, filled at the official close (fill rate 98 to 100%), MOO
+  sell at the next official open. Costs per the README: commission $0.35 minimum or 0.35 c a share,
+  clearing, 0.16 c closing-cross and 0.15 c opening-cross fees (the 0.15 c MOO/LOO opening fee is in
+  Nasdaq filing SR-NASDAQ-2026-007; the 0.16 c closing fee is R2-C's figure, not re-verified), SEC and CAT
+  fees. At $2,500 the round trip is about <strong>4 bp</strong>, so the 3x cost test needs 12 bp gross.</li>
+</ul>
+<h2>A1: is there forced selling to lean against?</h2>
+<p><img alt="overnight by x" src="r3a_night_shift/figs/A1_overnight_by_x.png" /></p>
+<ul>
+<li><strong>Next night's excess return by today's move</strong> (top row): the decile that fell most since the open,
+  relative to SPY, gains +6.3 bp the next night; deciles 2 to 10 are within ±2.5 bp of zero. The error
+  bars on the extreme deciles are ±7 bp. A reversal of a few bp, concentrated in the extreme decile, and
+  not significant on its own.</li>
+<li><strong>Push into the close</strong> (bottom row, <span class="arithmatex">\(\log(C/\text{mid}_{15:50})\)</span>, the move from 15:50 into the
+  closing auction): the names that fell most since the open drift <em>up</em> into the auction (+1.7 bp) and
+  the names that rose most drift <em>down</em> (−2.2 bp). Across all names that is the opposite of a forced
+  push in the direction of the day's move; it shows up only through the LETF interaction below.</li>
+<li><strong>LETF regression</strong> (pooled, 93,388 name-nights, standard errors clustered by day; <span class="arithmatex">\(y\)</span> in percent, left
+  side in bp):</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Left side</th>
+<th><span class="arithmatex">\(b\)</span> (slope on <span class="arithmatex">\(y\)</span>)</th>
+<th><span class="arithmatex">\(c\)</span> (slope on <span class="arithmatex">\(y \times F\)</span>)</th>
+<th>What the mechanism predicts for <span class="arithmatex">\(c\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>next night excess <span class="arithmatex">\(e^N_{t+1}\)</span></td>
+<td>−0.35 (se 0.65)</td>
+<td><strong>−15.1 (se 5.1)</strong></td>
+<td>negative: more reversal where funds are large. <strong>Yes.</strong></td>
+</tr>
+<tr>
+<td>push <span class="arithmatex">\(\log(C/\text{mid}_{15:50})\)</span></td>
+<td>−0.94 (se 0.45)</td>
+<td><strong>+4.4 (se 1.5)</strong></td>
+<td>positive: funds push the close the way the stock moved. <strong>Yes.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading it: at the 90th percentile of <span class="arithmatex">\(F\)</span> (0.17), a −5% day predicts a push of about −4 bp into the close
+  and a reversal of about +13 bp the next night beyond the plain effect. That is the Barbon et al.
+  mechanism, alive in 2025-26 single-stock LETFs. But it is confined to the 51 LETF names on big-move
+  days.</p>
+<p><img alt="LETF" src="r3a_night_shift/figs/A1_letf.png" /></p>
+<ul>
+<li>In the top 100 names, LETF names that fell most today gained <strong>+11.8 bp</strong> (se 6.1) the next night against
+  +1.8 bp (se 2.9) for other names.</li>
+</ul>
+<p><img alt="tug of war" src="r3a_night_shift/figs/A1_tug.png" /></p>
+<ul>
+<li><strong>Tug of war.</strong> The top decile of the past-20-night overnight habit earns +10.1 bp the next night and
+  −0.4 bp the next day; the bottom decile +1.9 / +1.2. Top-minus-bottom: <strong>+8.2 bp a night</strong> (the paper's
+  "about 10 bp"), but the day side is flat (−1.6 bp), not the paper's mirror image, and the curve is
+  flat from decile 1 to 8: the effect lives in the top decile.</li>
+<li><strong>Market drift</strong> (universe mean per day, bp): overnight averaged +0.65 bp, intraday +4.6 bp over the
+  half, with big months: March 2025 −33 overnight, April 2025 −55 overnight / +52 intraday (the tariff
+  crash and rebound), October 2025 +24 overnight / −21 intraday. Long-only overnight numbers would mostly
+  measure these.</li>
+</ul>
+<h2>A2: the 14 rules</h2>
+<p><img alt="rules" src="r3a_night_shift/figs/A2_rules.png" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Trades/day</th>
+<th>Gross excess bp</th>
+<th>Plain gross bp</th>
+<th>Market bp</th>
+<th>Cost bp</th>
+<th>Net excess bp (per trade)</th>
+<th>Net, research book per day</th>
+<th>t</th>
+<th>Positive days</th>
+<th>Retail plain net $</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P: x ≤ −3%</td>
+<td>26.8</td>
+<td>2.9</td>
+<td>−0.8</td>
+<td>−3.6</td>
+<td>4.2</td>
+<td>−1.3</td>
+<td>3.9</td>
+<td>0.92</td>
+<td>52%</td>
+<td>+1,768</td>
+</tr>
+<tr>
+<td>P: x ≤ −5%</td>
+<td>9.1</td>
+<td>5.6</td>
+<td>−5.7</td>
+<td>−11.2</td>
+<td>4.3</td>
+<td>1.3</td>
+<td>8.4</td>
+<td>1.20</td>
+<td>56%</td>
+<td>+1,432</td>
+</tr>
+<tr>
+<td>P: z ≤ −2</td>
+<td>11.6</td>
+<td>3.0</td>
+<td>−3.7</td>
+<td>−6.8</td>
+<td>3.9</td>
+<td>−0.9</td>
+<td>4.4</td>
+<td>0.81</td>
+<td>45%</td>
+<td>+1,397</td>
+</tr>
+<tr>
+<td>P: LETF, y ≤ −3%</td>
+<td>5.5</td>
+<td>12.1</td>
+<td>6.1</td>
+<td>−6.1</td>
+<td>4.2</td>
+<td>8.0</td>
+<td>13.0</td>
+<td>1.30</td>
+<td>56%</td>
+<td>+2,339</td>
+</tr>
+<tr>
+<td>P: LETF, y ≤ −5%</td>
+<td>2.5</td>
+<td>8.5</td>
+<td>−10.0</td>
+<td>−18.5</td>
+<td>4.2</td>
+<td>4.3</td>
+<td>23.3</td>
+<td>1.88</td>
+<td>63%</td>
+<td>+1,713</td>
+</tr>
+<tr>
+<td><strong>P: LETF, y ≤ −3%, F &gt; median</strong></td>
+<td>3.1</td>
+<td>17.5</td>
+<td>14.5</td>
+<td>−3.1</td>
+<td>4.1</td>
+<td>13.4</td>
+<td><strong>23.1</strong></td>
+<td><strong>1.98</strong></td>
+<td>60%</td>
+<td>+3,040</td>
+</tr>
+<tr>
+<td>T: S20 top 10% raw</td>
+<td>36.6</td>
+<td>10.2</td>
+<td>19.0</td>
+<td>8.8</td>
+<td>3.9</td>
+<td>6.3</td>
+<td>6.3</td>
+<td>1.30</td>
+<td>55%</td>
+<td>+2,095</td>
+</tr>
+<tr>
+<td>T: S20 top 10% t-form</td>
+<td>36.6</td>
+<td>7.3</td>
+<td>16.1</td>
+<td>8.8</td>
+<td>3.8</td>
+<td>3.5</td>
+<td>3.5</td>
+<td>0.90</td>
+<td>55%</td>
+<td>+721</td>
+</tr>
+<tr>
+<td>T: S20 top 2% raw</td>
+<td>7.3</td>
+<td>14.1</td>
+<td>22.9</td>
+<td>8.8</td>
+<td>3.9</td>
+<td>10.2</td>
+<td>10.2</td>
+<td>1.36</td>
+<td>56%</td>
+<td>+2,095</td>
+</tr>
+<tr>
+<td>T: S20 top 2% t-form</td>
+<td>7.3</td>
+<td>6.5</td>
+<td>15.4</td>
+<td>8.9</td>
+<td>3.8</td>
+<td>2.8</td>
+<td>2.8</td>
+<td>0.45</td>
+<td>55%</td>
+<td>+721</td>
+</tr>
+<tr>
+<td>T: S60 top 10% raw</td>
+<td>29.8</td>
+<td>10.8</td>
+<td>17.1</td>
+<td>6.3</td>
+<td>3.8</td>
+<td>6.9</td>
+<td>7.0</td>
+<td>1.23</td>
+<td>58%</td>
+<td>+4,931</td>
+</tr>
+<tr>
+<td>T: S60 top 10% t-form</td>
+<td>29.8</td>
+<td>9.5</td>
+<td>15.9</td>
+<td>6.3</td>
+<td>3.7</td>
+<td>5.8</td>
+<td>5.8</td>
+<td>1.22</td>
+<td>59%</td>
+<td>+2,325</td>
+</tr>
+<tr>
+<td>T: S60 top 2% raw</td>
+<td>6.0</td>
+<td>21.9</td>
+<td>28.2</td>
+<td>6.3</td>
+<td>3.6</td>
+<td>18.2</td>
+<td>18.4</td>
+<td>1.80</td>
+<td>59%</td>
+<td>+4,931</td>
+</tr>
+<tr>
+<td><strong>T: S60 top 2% t-form</strong></td>
+<td>6.0</td>
+<td>18.3</td>
+<td>24.6</td>
+<td>6.3</td>
+<td>3.6</td>
+<td>14.7</td>
+<td><strong>14.7</strong></td>
+<td><strong>1.90</strong></td>
+<td>60%</td>
+<td>+2,325</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Per trade" weights every trade equally; "research book per day" first averages each day's trades, then
+averages days (the gate's unit). They differ for the P rules because crash days (April 2025) have many
+trades. The worst research-book day was −199 to −701 bp for the P rules and −245 to −478 bp for the T rules.
+Retail books for rules that differ only in "top 10%" and "top 2%" are identical (the retail book always
+takes the top two names).</p>
+<p><strong>Gate (per family): research-book net excess &gt; 0 and t ≥ 2; gross ≥ 2x cost; retail plain net &gt; 0.</strong>
+P family: best t = 1.98 → <strong>STOP</strong>. T family: best t = 1.90 → <strong>STOP</strong>. No <code>PREREG.md</code>, no test half.</p>
+<p>Closest rule in each family, checked anyway so the design thread can judge how close it was:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>P: LETF y ≤ −3%, F &gt; median</th>
+<th>T: S60 top 2% t-form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fill rate of the marketable LOC</td>
+<td>99%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Net at $1,000 / $5,000 positions (bp per trade)</td>
+<td>9.1 / 14.6</td>
+<td>9.8 / 16.0</td>
+</tr>
+<tr>
+<td>Net with auction fees doubled</td>
+<td>12.8</td>
+<td>14.3</td>
+</tr>
+<tr>
+<td>Without the 1% most extreme nights (</td>
+<td>r^N</td>
+<td>largest)</td>
+</tr>
+<tr>
+<td>Top 100 names only (fits 100 data lines)</td>
+<td>26.8 a day, <strong>t 2.08</strong></td>
+<td>21.1, <strong>t 2.04</strong></td>
+</tr>
+<tr>
+<td>SPY-hedged net (in place of universe-excess)</td>
+<td>8.2</td>
+<td>13.5</td>
+</tr>
+<tr>
+<td>By SPY volatility tercile (low / mid / high), net bp</td>
+<td>+53 / −7 / +24</td>
+<td>+23 / +7 / +5</td>
+</tr>
+<tr>
+<td>Months with positive net</td>
+<td>7 of 12</td>
+<td>6 of 9</td>
+</tr>
+<tr>
+<td>Retail book, $5,000 margin account (2 x $2,500 every night)</td>
+<td>+<span class="arithmatex">\(3,040 (+61%), 72% positive weeks, worst week −\)</span>627</td>
+<td>+<span class="arithmatex">\(2,325 (+46%), 58%, −\)</span>395</td>
+</tr>
+<tr>
+<td>Retail book, cash account (one $2,500 sleeve a night)</td>
+<td>+$1,316</td>
+<td>+$2,778</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="components" src="r3a_night_shift/figs/A2_components.png" /></p>
+<p><img alt="by month" src="r3a_night_shift/figs/A2_by_month.png" /></p>
+<p>The month figure shows why the t stays below 2: the LETF rule's monthly means swing between −57 and
++85 bp, and its −53 bp November 2025 had 115 trades.</p>
+<p><strong>Short side (information only).</strong> Shorting the stocks that rose 3% or more since the open (x ≥ 3%)
+lost: −12.3 bp a day net, t −2.9. Big up days kept going overnight in this period.</p>
+<h2>IBKR feasibility (section 7)</h2>
+<ul>
+<li>Orders: LOC at the close and MOO (<code>tif="OPG"</code>) at the open, two orders per position, no cancels.
+  Nasdaq accepts MOO/LOO until 09:28 ET (IBKR's MOO page and Nasdaq's opening-cross FAQ agree); R2-C found
+  15:58 ET for Nasdaq LOC (Nasdaq's own closing-cross rules). I did not find an IBKR page stating its own
+  LOC cutoff or whether it accepts a LOC priced 2% through the market: <strong>[UNCONFIRMED; test on paper]</strong>.</li>
+<li>Latency: decision at 15:50, cutoff 15:58: eight minutes of slack.</li>
+<li>Data: family T needs only official opens and closes (IBKR daily bars, or the Task 0 sources); the
+  morning's open is known by 15:50. Family P needs a 15:50 quote for each candidate: the LETF rule only
+  needs the 51 LETF names (within 100 streaming lines); top 100 names: t 2.08 above. Alternatives for 400
+  names: four rotating batches of 100 between 15:44 and 15:50, a Quote Booster pack ($30 a month), or
+  snapshots at $0.01 each (400 a day is about $80 a month).</li>
+<li>Account: overnight holds only, no day trades. In a cash account the morning sale settles T+1, so the same
+  dollars cannot be reused that evening; with two alternating $2,500 sleeves only one position a night
+  is possible (cash-account rows above).</li>
+</ul>
+<h2>Six context tests (closest P and T rules)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency: survives a 0.5 to 2 s delay</td>
+<td>pass</td>
+<td>decision 15:50, cutoff 15:58</td>
+</tr>
+<tr>
+<td>Cost: gross edge ≥ 3x round-trip cost</td>
+<td>pass on the mean</td>
+<td>17.5 and 18.3 bp gross vs 4.1 and 3.6 bp cost</td>
+</tr>
+<tr>
+<td>Exit: explicit exit</td>
+<td>pass</td>
+<td>official opening-cross price, MOO</td>
+</tr>
+<tr>
+<td>Robustness: holds across months / regimes</td>
+<td><strong>fail</strong></td>
+<td>7 of 12 and 6 of 9 positive months; t 1.98 and 1.90</td>
+</tr>
+<tr>
+<td>Executable through the IBKR API</td>
+<td>pass with caveats</td>
+<td>LOC + MOO; IBKR LOC cutoff unconfirmed</td>
+</tr>
+<tr>
+<td>Account: no leverage, few thousand USD</td>
+<td>pass</td>
+<td>cash account works at one position a night</td>
+</tr>
+</tbody>
+</table></div>
+<h2>For the design thread</h2>
+<ol>
+<li><strong>Gate hit:</strong> A2 gate, both families. Deciding numbers: t = 1.98 (P, LETF F &gt; median) and t = 1.90 (T,
+   S60 top 2% t-form) against the required 2.0.</li>
+<li><strong>Most surprising:</strong> the LETF mechanism is clearly there in the regression (<span class="arithmatex">\(c\)</span> = −15 with t ≈ −3 for
+   the reversal, +4.4 with t ≈ 3 for the push) even though the trading rule built on it falls just short;
+   and the tug-of-war's day side has disappeared while its night side (8 bp) survives.</li>
+<li><strong>If it were my money:</strong> I would not trade either. I would extend the LETF rule's history (single-stock
+   LETFs grew through 2025, so a test half in 2026 is the natural out-of-sample check) and replace the
+   volume proxy for fund assets with real daily fund assets (issuers publish shares outstanding), since
+   <span class="arithmatex">\(F\)</span> is the variable that carries the effect.</li>
+</ol>
+<p>Spend: <strong>$0.034</strong> (LETF daily bars; cap $0.30). Dividends ignored; prices not split-adjusted (break flag).
+Configurations examined: 14.</p></article><article><h1 id="r3">R3-B: the morning gap (buy in the opening auction what fell overnight, sell at a close 0 to 5 days later)</h1>
+<p><strong>Bottom line: STOP at the B2 gate.</strong> With true auction prices the famous overnight-reversal number
+almost disappears: the paper's long-short (buy the stocks that fell most overnight, short those that rose
+most, open to close) earns <strong>7.5 bp a day (t 0.65)</strong> here against the paper's 168 bp, i.e. about <strong>4%</strong> of
+it. None of the 24 rules reaches t = 2; the best is t = <strong>1.24</strong> (B1, all volumes, hold 5 days). Per trade
+the 5-day rules look large (+50 bp net excess) but that average comes from a few very volatile stocks and
+the day-to-day noise swamps it. Pre-market volume does not separate reverting gaps from continuing ones.</p>
+<p><strong>Terms.</strong> <em>Gap</em>: the overnight move relative to the market (SPY). <em>Indicated gap</em> <span class="arithmatex">\(g\)</span>: from the Nasdaq
+quote at 09:27, before the 09:28 order cutoff: <span class="arithmatex">\(g = \log(\text{mid}_{09:27}/C_{t-1}) -
+\log(\text{SPY}_{09:27}/\text{SPY}_{16:00,t-1})\)</span>. <em>Realised gap</em> <span class="arithmatex">\(g^*\)</span>: from the official open (known only
+after the auction). <em>Quiet / loud</em>: pre-market volume (08:00 to 09:00) at most / above 3 times its 20-day
+median. <em>MOO / MOC</em>: market-on-open / market-on-close orders, filled in the auctions. <em>H0, H1, H3, H5</em>:
+exit at the closing auction 0, 1, 3, 5 trading days later. <em>Excess return</em>: the trade's log return minus
+the 400-name equal-weight average over the same span. <em>bp</em>: 0.01%. <em>t</em>: mean over its standard error; for
+H0 the unit is the day; for H1 to H5 it is the daily return of the book of open positions, with Newey-West
+standard errors (lag = hold), which allow for the overlap of positions held several days.</p>
+<h2>B1: what do gaps do with auction prices?</h2>
+<p><img alt="intraday by gap" src="r3b_morning_gap/figs/B1_intraday_by_gap.png" /></p>
+<ul>
+<li><strong>Same-day open-to-close excess return by decile of the realised gap</strong> (left): the two most-fallen
+  deciles gain +5.0 and +4.8 bp (se 6.6 and 3.7), the most-risen decile −2.5 bp (se 7.0). The shape is
+  reverting, but every decile is within 2 se of zero. <strong>By the indicated (09:27) gap</strong> (right): flat
+  (−1.0 bp for the most-fallen decile).</li>
+<li><strong>The paper's long-short with real prices:</strong> 7.5 bp a day, t 0.65 (long leg +5.0, short leg +2.5).
+  Della Corte, Kosowski and Wang report 168 bp a day for 1993 to 2014 with first-trade opens. <strong>About 4% of
+  it survives</strong> when the open is an auction price in liquid stocks (and in a different decade); the rest
+  is consistent with bid-ask bounce in first-trade prices plus decay.</li>
+</ul>
+<p><img alt="event path" src="r3b_morning_gap/figs/B1_event_path.png" /></p>
+<ul>
+<li><strong>Days 0 to 5.</strong> Gap-down names (solid) drift up relative to the market over five days and gap-up names
+  (dashed) drift down, in both quiet and loud gaps: B1 quiet +17 bp on day 0 → +52 bp by day 5 (1,109
+  events); B1 loud +20 → +73 (795); mirror B1 quiet −11 → −8, loud −28 → −20. That is a reversal shape that
+  builds over the week, as Bahcivan, Dam and Gonenc suggest, but the standard errors per point are 15 to
+  60 bp and the B3 quiet line has only 31 events. <strong>Quiet and loud gaps behave the same</strong>: pre-market volume
+  is not the separator the design hoped for.</li>
+</ul>
+<p><strong>How good is the 09:27 indication?</strong></p>
+<p>| Band | Names a day (quiet / loud) | Realised gap in the same band | Median |g − g*| | Mean log(open / mid 09:27) |
+|---|---|---|---|---|
+| B1: −4% &lt; g ≤ −2% | 8.6 (4.9 / 3.5) | 55% | 64 bp | <strong>+40 bp</strong> |
+| B2: −7% &lt; g ≤ −4% | 2.4 (0.9 / 1.5) | 56% | 85 bp | <strong>+59 bp</strong> |
+| B3: g ≤ −7% | 1.3 (0.1 / 1.1) | 85% | 91 bp | <strong>+31 bp</strong> |</p>
+<p>All names: median |g − g*| = 36 bp. The selected names open <strong>higher</strong> than their 09:27 mid by 30 to 60 bp
+on average: part of the gap has already closed before we can buy. The Nasdaq-only pre-market quote is wide
+(median 211 bp, Task 0), so about half the 09:27 "mids" are last trades; this is a data limit as much as a
+market fact.</p>
+<h2>B2: the 24 rules</h2>
+<p><img alt="rules" src="r3b_morning_gap/figs/B2_rules.png" /></p>
+<p>Research-book mean (H0: per day; H1 to H5: per day of the open book), its t, the per-trade means, and the
+retail book (2 slots of $2,500, most negative <span class="arithmatex">\(g\)</span> first). Cost is 4.2 to 4.5 bp a round trip.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Trades/day</th>
+<th>Book bp/day</th>
+<th>t</th>
+<th>Gross excess / trade</th>
+<th>Plain gross / trade</th>
+<th>Net excess / trade</th>
+<th>Worst trade</th>
+<th>Retail plain net $</th>
+<th>Pos. weeks</th>
+<th>Worst week $</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1 all H0</td>
+<td>8.6</td>
+<td>−3.5</td>
+<td>−0.22</td>
+<td>15.6</td>
+<td>12.5</td>
+<td>11.4</td>
+<td>−2,042</td>
+<td>+1,374</td>
+<td>54%</td>
+<td>−871</td>
+</tr>
+<tr>
+<td>B1 all H1</td>
+<td>8.5</td>
+<td>4.6</td>
+<td>0.50</td>
+<td>13.4</td>
+<td>34.5</td>
+<td>9.2</td>
+<td>−3,161</td>
+<td>+2,205</td>
+<td>58%</td>
+<td>−743</td>
+</tr>
+<tr>
+<td>B1 all H3</td>
+<td>8.4</td>
+<td>4.0</td>
+<td>0.56</td>
+<td>28.4</td>
+<td>64.2</td>
+<td>24.2</td>
+<td>−4,023</td>
+<td>+941</td>
+<td>42%</td>
+<td>−531</td>
+</tr>
+<tr>
+<td><strong>B1 all H5</strong></td>
+<td>8.3</td>
+<td>8.3</td>
+<td><strong>1.24</strong></td>
+<td>56.8</td>
+<td>108.1</td>
+<td>52.7</td>
+<td>−6,566</td>
+<td>+3,940</td>
+<td>60%</td>
+<td>−656</td>
+</tr>
+<tr>
+<td>B1 quiet H0</td>
+<td>4.9</td>
+<td>11.3</td>
+<td>0.62</td>
+<td>21.1</td>
+<td>24.6</td>
+<td>16.9</td>
+<td>−1,901</td>
+<td>+2,987</td>
+<td>54%</td>
+<td>−720</td>
+</tr>
+<tr>
+<td>B1 quiet H1</td>
+<td>4.8</td>
+<td>6.7</td>
+<td>0.56</td>
+<td>17.2</td>
+<td>54.8</td>
+<td>12.9</td>
+<td>−3,161</td>
+<td>+3,606</td>
+<td>52%</td>
+<td>−429</td>
+</tr>
+<tr>
+<td>B1 quiet H3</td>
+<td>4.8</td>
+<td>12.4</td>
+<td>1.23</td>
+<td>22.6</td>
+<td>60.2</td>
+<td>18.4</td>
+<td>−4,023</td>
+<td>+4,704</td>
+<td>58%</td>
+<td>−778</td>
+</tr>
+<tr>
+<td>B1 quiet H5</td>
+<td>4.7</td>
+<td>10.7</td>
+<td>1.18</td>
+<td>55.0</td>
+<td>129.8</td>
+<td>50.8</td>
+<td>−6,566</td>
+<td>+6,630</td>
+<td>62%</td>
+<td>−543</td>
+</tr>
+<tr>
+<td>B2 all H0</td>
+<td>2.4</td>
+<td>2.4</td>
+<td>0.08</td>
+<td>46.0</td>
+<td>51.4</td>
+<td>41.7</td>
+<td>−3,933</td>
+<td>+3,184</td>
+<td>61%</td>
+<td>−679</td>
+</tr>
+<tr>
+<td>B2 all H1</td>
+<td>2.4</td>
+<td>0.2</td>
+<td>0.01</td>
+<td>49.1</td>
+<td>41.9</td>
+<td>44.8</td>
+<td>−3,682</td>
+<td>+3,170</td>
+<td>60%</td>
+<td>−620</td>
+</tr>
+<tr>
+<td>B2 all H3</td>
+<td>2.4</td>
+<td>−5.6</td>
+<td>−0.50</td>
+<td>39.1</td>
+<td>67.9</td>
+<td>34.8</td>
+<td>−3,713</td>
+<td>+38</td>
+<td>54%</td>
+<td>−1,054</td>
+</tr>
+<tr>
+<td>B2 all H5</td>
+<td>2.3</td>
+<td>5.1</td>
+<td>0.62</td>
+<td>101.4</td>
+<td>156.1</td>
+<td>97.2</td>
+<td>−3,088</td>
+<td>+1,986</td>
+<td>50%</td>
+<td>−400</td>
+</tr>
+<tr>
+<td>B2 quiet H0</td>
+<td>0.9</td>
+<td>0.1</td>
+<td>0.00</td>
+<td>80.9</td>
+<td>102.7</td>
+<td>76.4</td>
+<td>−1,588</td>
+<td>+1,045</td>
+<td>56%</td>
+<td>−449</td>
+</tr>
+<tr>
+<td>B2 quiet H1</td>
+<td>0.9</td>
+<td>−31.4</td>
+<td>−1.00</td>
+<td>69.2</td>
+<td>63.8</td>
+<td>64.7</td>
+<td>−1,772</td>
+<td>+1,488</td>
+<td>53%</td>
+<td>−620</td>
+</tr>
+<tr>
+<td>B2 quiet H3</td>
+<td>0.9</td>
+<td>−10.2</td>
+<td>−0.47</td>
+<td>52.0</td>
+<td>61.1</td>
+<td>47.5</td>
+<td>−3,276</td>
+<td>+1,971</td>
+<td>65%</td>
+<td>−1,054</td>
+</tr>
+<tr>
+<td>B2 quiet H5</td>
+<td>0.9</td>
+<td>4.1</td>
+<td>0.25</td>
+<td>125.4</td>
+<td>163.6</td>
+<td>120.9</td>
+<td>−3,088</td>
+<td>+1,617</td>
+<td>58%</td>
+<td>−745</td>
+</tr>
+<tr>
+<td>B3 all H0</td>
+<td>1.3</td>
+<td>20.7</td>
+<td>0.55</td>
+<td>37.6</td>
+<td>29.7</td>
+<td>33.3</td>
+<td>−1,873</td>
+<td>+1,427</td>
+<td>52%</td>
+<td>−623</td>
+</tr>
+<tr>
+<td>B3 all H1</td>
+<td>1.3</td>
+<td>10.2</td>
+<td>0.34</td>
+<td>35.7</td>
+<td>−17.3</td>
+<td>31.4</td>
+<td>−2,637</td>
+<td>+808</td>
+<td>49%</td>
+<td>−1,074</td>
+</tr>
+<tr>
+<td>B3 all H3</td>
+<td>1.2</td>
+<td>6.2</td>
+<td>0.29</td>
+<td>28.6</td>
+<td>13.2</td>
+<td>24.4</td>
+<td>−3,741</td>
+<td>+895</td>
+<td>49%</td>
+<td>−470</td>
+</tr>
+<tr>
+<td>B3 all H5</td>
+<td>1.2</td>
+<td>17.4</td>
+<td>1.02</td>
+<td>70.6</td>
+<td>100.2</td>
+<td>66.3</td>
+<td>−5,610</td>
+<td>+648</td>
+<td>49%</td>
+<td>−513</td>
+</tr>
+<tr>
+<td>B3 quiet H0</td>
+<td>0.1</td>
+<td>−176.9</td>
+<td>−1.74</td>
+<td>−81.3</td>
+<td>−53.6</td>
+<td>−85.7</td>
+<td>−1,210</td>
+<td>−411</td>
+<td>40%</td>
+<td>−283</td>
+</tr>
+<tr>
+<td>B3 quiet H1</td>
+<td>0.1</td>
+<td>−153.6</td>
+<td>−1.50</td>
+<td>−176.2</td>
+<td>−246.5</td>
+<td>−180.5</td>
+<td>−2,637</td>
+<td>−364</td>
+<td>43%</td>
+<td>−691</td>
+</tr>
+<tr>
+<td>B3 quiet H3</td>
+<td>0.1</td>
+<td>−38.7</td>
+<td>−0.67</td>
+<td>−38.2</td>
+<td>−68.2</td>
+<td>−42.5</td>
+<td>−2,385</td>
+<td>+65</td>
+<td>64%</td>
+<td>−843</td>
+</tr>
+<tr>
+<td>B3 quiet H5</td>
+<td>0.1</td>
+<td>25.2</td>
+<td>0.75</td>
+<td>159.3</td>
+<td>332.3</td>
+<td>155.0</td>
+<td>−1,812</td>
+<td>+1,616</td>
+<td>57%</td>
+<td>−385</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Loud only" rows (for information) are in <code>report/summary.json</code>; none has t above 1.11.</p>
+<p><strong>Why per-trade means of +50 bp come with t near 1.</strong> The per-trade averages are pulled up by a handful of
+volatile 2025 names (crypto miners and AI momentum stocks such as HUT, BTDR, NBIS, RKLB, each +10% to +30%
+in five days). Removing the best 1% of B1-all-H5 trades cuts its net from +53 to +24 bp a trade; removing
+the worst 1% raises it to +85. The retail books' large dollar gains (+79% for B1-all-H5, +133% for
+B1-quiet-H5 over eleven months) come from the same few names in a strong year for them; the share of
+positive weeks is only 54 to 62%.</p>
+<p><strong>Gate: research-book net excess &gt; 0 and t ≥ 2; gross ≥ 2x cost; retail plain net &gt; 0.</strong> No rule passes
+(best t 1.24) → <strong>STOP</strong>. No <code>PREREG.md</code>, no test half.</p>
+<p>Checks on the best rule (B1 all H5), for the design thread:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection at 09:25 in place of 09:27 (latency)</td>
+<td>1,495 trades, +71 bp net excess per trade, t 1.15</td>
+</tr>
+<tr>
+<td>Positions $1,000 / $5,000 (net per trade)</td>
+<td>+48.4 / +53.8 bp</td>
+</tr>
+<tr>
+<td>Auction fees doubled</td>
+<td>+52.0 bp</td>
+</tr>
+<tr>
+<td>Top 100 names only</td>
+<td>633 trades, +76.0 bp a trade</td>
+</tr>
+<tr>
+<td>By SPY volatility tercile (low / mid / high)</td>
+<td>+133 / −49 / +62 bp a trade</td>
+</tr>
+<tr>
+<td>Limit-on-open at the 09:27 mid in place of MOO</td>
+<td>fills 38%; filled trades +37 bp, <strong>missed trades +62 bp</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The limit-on-open row says the fills we would miss (stocks that opened above the 09:27 mid) are the
+<em>better</em> ones: names already bouncing before the open keep bouncing.</p>
+<p><img alt="components" src="r3b_morning_gap/figs/B2_components.png" /></p>
+<p><img alt="by month" src="r3b_morning_gap/figs/B2_by_month.png" /></p>
+<h2>IBKR feasibility (section 6)</h2>
+<ul>
+<li>Orders: MOO (<code>tif="OPG"</code>) entry, MOC or marketable LOC exit; two orders per position. Nasdaq accepts
+  MOO and LOO orders until 09:28 ET (Nasdaq's opening-cross FAQ: new MOO and LOO orders accepted 09:25 to
+  09:28; IBKR's MOO page: Nasdaq MOO must be submitted before 09:28). Whether an API MOO sent at 09:27:30
+  is reliably accepted: <strong>[UNCONFIRMED; test on paper]</strong>.</li>
+<li>Latency: decide on the 09:27:00 quote, order in by 09:28:00. The 09:25 selection gives the same picture
+  (t 1.15 vs 1.24).</li>
+<li>Data: pre-market quotes for Nasdaq-listed stocks through the API need a Nasdaq real-time subscription
+  (Nasdaq TotalView $16.50 a month non-professional per the context file; whether the cheaper US bundle
+  carries pre-market Nasdaq quotes via API is <strong>[UNCONFIRMED]</strong>). 400 names exceed 100 lines; top 100 only
+  is in the table above; rotating batches between 09:20 and 09:27 is the alternative. SPY needs one line.</li>
+<li>Account: H0 is a day trade every day (margin account and the day-trading question, context file
+  section 5). H1, H3, H5 are not day trades and work in a cash account: with two $2,500 slots and a 5-day
+  hold, the slots turn over about twice a week (1.95 trades a week in the retail book); T+1 settlement does
+  not bind because sale proceeds settle the next day and a slot is reused at the earliest the morning after
+  the exit.</li>
+<li>Long-only throughout.</li>
+</ul>
+<h2>Six context tests (best rule, B1 all H5)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>pass</td>
+<td>09:25 selection: t 1.15 vs 1.24</td>
+</tr>
+<tr>
+<td>Cost: gross ≥ 3x cost</td>
+<td>pass on the mean</td>
+<td>56.8 bp gross vs 4.2 bp cost per trade</td>
+</tr>
+<tr>
+<td>Exit: explicit exit</td>
+<td>pass</td>
+<td>official closing-cross price, MOC</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td><strong>fail</strong></td>
+<td>t 1.24; driven by a few volatile names; low/mid/high-volatility terciles +133 / −49 / +62 bp</td>
+</tr>
+<tr>
+<td>Executable through IBKR</td>
+<td>pass with caveats</td>
+<td>MOO by 09:28; pre-market data subscription unconfirmed</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>pass</td>
+<td>cash account, 5-day hold, about 2 trades a week</td>
+</tr>
+</tbody>
+</table></div>
+<h2>For the design thread</h2>
+<ol>
+<li><strong>Gate hit:</strong> B2 gate. Deciding number: best t = 1.24 (B1 all H5) against 2.0; mirror and test half not
+   reached.</li>
+<li><strong>Most surprising:</strong> how little of the published 168 bp a day survives true auction prices: 7.5 bp
+   (4%), not significant. The selected names also open 30 to 60 bp above their 09:27 mid, so part of the
+   reversal happens before an MOO order can be in.</li>
+<li><strong>If it were my money:</strong> not this. The one shape worth a second look is the slow five-day drift after
+   gaps in both directions (event path), which would need a much longer panel (several years, cheap with
+   the Task 0 sources at about $0.03 a month for prices) and a proper earnings-date filter, rather than
+   pre-market volume, to separate news from noise.</li>
+</ol>
+<p>Spend: <strong>$0</strong> beyond the panel. Dividends ignored. Configurations examined: 24 (plus 12 "loud only" for
+information, and the 09:25 and limit-on-open rows on the best rule).</p></article><article><h1 id="r4">R3-C: insider clusters — PARKED (not run, not dead)</h1>
+<p><strong>Status: parked on Isaac's instruction (2026-12-13, Pacific).</strong> Isaac asked to put this experiment on the
+back burner until he has time for the SEC download question. Nothing was downloaded from the SEC and no
+Databento money was spent on R3-C. This is not a negative result: the hypothesis has not been tested.</p>
+<h2>What is ready</h2>
+<ul>
+<li><code>get_sec.py</code>: downloads the SEC "Insider Transactions Data Sets" (one zip per quarter, 2018 Q1 onward,
+  URL pattern <code>https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{YYYY}q{Q}_form345.zip</code>)
+  into <code>data/r3/insider/sec/</code>, one request at a time with a 1.5 s pause. It reads the SEC contact string
+  from the <code>SEC_USER_AGENT</code> environment variable (never printed or logged). Isaac approved using his own
+  contact for this; the variable was not set when the experiment was parked.</li>
+<li>As of the SEC's page (last reviewed 2026-03-31), quarterly files run to 2026 Q1. The spec's test window
+  runs to 2026-08-31, so the 2026 Q2 and Q3 files may not be posted yet; check before resuming.</li>
+</ul>
+<h2>To resume</h2>
+<ol>
+<li>Set <code>SEC_USER_AGENT</code> (or download the zips by hand into <code>data/r3/insider/sec/</code>).</li>
+<li>Run <code>get_sec.py</code>, then implement the event builder and C1/C2 exactly as
+   <code>experiments/round3/specs/03_r3c_insider_clusters.md</code> describes. Budget $1.50 is unspent.</li>
+</ol>
+<h2>Spend</h2>
+<p>$0.00 (Databento), no SEC requests made.</p></article>
+</body></html>

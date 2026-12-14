@@ -46,7 +46,7 @@ def day_stats(tr, col):
                 "t": np.nan}
     se = dm.std(ddof=1) / np.sqrt(n)
     return {"days": n, "trades": int(len(tr)), "trades_per_day": len(tr) / n, "mean_trade": float(tr[col].mean()),
-            "mean": float(dm.mean()), "t": float(dm.mean() / se) if se > 0 else np.nan,
+            "mean": float(dm.mean()), "t": float(dm.mean() / se) if se > 0 else np.nan, "se": float(se),
             "median_trade": float(tr[col].median()), "share_pos_days": float((dm > 0).mean()),
             "worst_day": float(dm.min()), "worst_trade": float(tr[col].min())}
 
@@ -56,7 +56,7 @@ def newey_west_t(series, lag):
     x = x[np.isfinite(x)]
     n = len(x)
     if n < lag + 5:
-        return np.nan, np.nan
+        return np.nan, np.nan, np.nan
     m = x.mean()
     e = x - m
     s = e @ e / n
@@ -64,7 +64,7 @@ def newey_west_t(series, lag):
         w = 1 - k / (lag + 1)
         s += 2 * w * (e[k:] @ e[:-k]) / n
     se = np.sqrt(s / n)
-    return float(m), float(m / se) if se > 0 else np.nan
+    return float(m), (float(m / se) if se > 0 else np.nan), float(se)
 
 
 def retail_book(tr, rank_col, ascending, slots=2, hold=0, cap=5000.0, sleeves=False):

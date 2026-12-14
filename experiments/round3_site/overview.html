@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 3 results</title>
+<meta name="claude:search" content="Results page for a round of stock-trading research on opening and closing auctions of 400 Nasdaq stocks. Shows every rule tested against its significance bar, how the leveraged-ETF effect works, what each experiment found, and a glossary, with links to the full reports and figures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#aaa);--mint:#b8f5d0;--field:light-dark(#b8f5d0,#0b0b0b);--fink:light-dark(#0b0b0b,#b8f5d0);--rule:light-dark(#e2e2e2,#2a2a2a);--bar:light-dark(#0b0b0b,#e8e8e8);--neg:light-dark(#9a9a9a,#666)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 14px}
+h3{font-size:20px;margin:0 0 8px}
+p{max-width:70ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:72vh}
+.hero .l{background:var(--field);color:var(--fink);padding:40px clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center}
+.hero .r{padding:32px clamp(16px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(56px,9vw,120px);font-family:"Space Grotesk",sans-serif;font-weight:700;line-height:.95;margin:6px 0 4px}
+.lede{font-size:18px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.figs div{border-top:2px solid currentColor;padding-top:8px}
+.figs .num{font-size:30px}
+.figs span{display:block;font-size:14px}
+.chart{font-size:13px}
+.chart .row{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;align-items:center;gap:8px;height:19px}
+.chart .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.chart .track{position:relative;height:13px}
+.chart .zero{position:absolute;left:30%;top:-3px;bottom:-3px;border-left:1px solid var(--mut)}
+.chart .bar{position:absolute;top:0;height:13px;background:var(--bar)}
+.chart .bar.neg{background:var(--neg)}
+.chart .bar.close{background:#1fbf6a}
+.chart .thr{position:absolute;left:70%;top:-4px;bottom:-4px;border-left:2px dashed #1fbf6a}
+.chart .grp{font-weight:600;margin:12px 0 4px;color:var(--ink)}
+.chart .val{text-align:right;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:8px;font-size:12px;color:var(--mut);margin-top:4px}
+.axis div:nth-child(2){position:relative;height:16px}
+.axis i{position:absolute;font-style:normal;transform:translateX(-50%)}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{border:1px solid var(--rule);padding:20px}
+.card .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;background:var(--ink);color:var(--bg);margin-bottom:10px}
+.card .tag.park{background:var(--mint);color:#0b0b0b}
+.mech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:20px 0}
+.mech div{padding:16px;border-left:3px solid var(--ink)}
+.mech div:nth-child(odd){background:light-dark(#f4f4f4,#161616)}
+.mech b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+img{max-width:100%;height:auto;background:#fff;display:block}
+dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 20px;margin:0}
+dt{font-weight:600}dd{margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+.cta{display:inline-block;margin-top:18px;padding:12px 18px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.mech{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:8px}}
+@media(max-width:600px){table{font-size:13px}.chart .row,.axis{grid-template-columns:8.5em minmax(0,1fr) 2.6em}}
+</style></head><body>
+
+<div class="hero">
+  <div class="l">
+    <div>Round 3 · auctions on 400 Nasdaq stocks · Mar 2025 to Feb 2026</div>
+    <div class="big">0 of 38</div>
+    <h1>rules cleared the bar. The closest missed by 0.02.</h1>
+    <p class="lede">Buying stocks with leveraged ETFs after a fall, in the closing auction, and selling at the next open earned 23 bp a day after costs with t = 1.98. The rule needed t ≥ 2, so it stops here.</p>
+    <div class="figs">
+      <div><span class="num">1.98</span><span>best t (needed 2.0)</span></div>
+      <div><span class="num">4%</span><span>of a famous 1.68%/day effect left with real auction prices</span></div>
+      <div><span class="num">$1.29</span><span>spent of $5.50</span></div>
+    </div>
+  </div>
+  <div class="r">
+    <h3>Every rule tested, by its t-statistic</h3>
+    <p style="margin:0 0 10px;color:var(--mut);font-size:14px">t = average net excess return ÷ its standard error, with days as the unit. The dashed line is the pre-set bar of 2. Green: the two near misses.</p>
+    <div class="chart" id="chart"></div>
+    <div class="axis"><div></div><div id="ax"></div><div></div></div>
+  </div>
+</div>
+
+<section><div class="wrap split">
+  <div>
+    <h2>The one real mechanism: leveraged ETFs must sell into the close</h2>
+    <p>A fund that promises twice a stock's daily return has to rebalance every day at the close. If the stock fell, the fund now holds too much of it and must sell; the amount is public arithmetic: <b>A(L²−L)r</b>, for fund assets A, leverage L and the stock's return r. Inverse funds (L = −1) must sell too. The data show the footprint clearly:</p>
+    <div class="mech">
+      <div><b>1. Stock falls</b>by 15:50, say −5% since yesterday's close.</div>
+      <div><b>2. Funds sell</b>at the close, more where fund volume is large next to the stock's.</div>
+      <div><b>3. Close is pushed down</b>slope +4.4 on y·F, t ≈ 3.</div>
+      <div><b>4. It bounces overnight</b>slope −15 on y·F, t ≈ −3.</div>
+    </div>
+    <p>The trade that leans against it (buy in the closing auction, sell in the opening auction) averaged 17.5 bp gross per trade against about 4 bp of costs, positive in 7 of 12 months, on 3 trades a day. Real, but not steady enough on eleven months to clear the bar.</p>
+  </div>
+  <div><img src="r3a_night_shift/figs/A1_letf.png" alt="Next-night excess return for names with leveraged ETFs vs others, by tercile of today's move"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What each experiment found</h2>
+  <div class="cards">
+    <div class="card"><span class="tag">Done</span><h3>Task 0: the auction panel</h3><p>Nasdaq's own statistics messages give the official opening price (matches hand-checked auction prints 99.75% of the time) and Databento's end-of-day summary the official close (100%). Prices cost about $0.03 a month for 400 stocks. Weak spot: the pre-open quote at 09:27 has a median spread of 2.1% and misses the open by 0.36%.</p></div>
+    <div class="card"><span class="tag">Stopped at gate</span><h3>R3-A: the night shift</h3><p>In at the close, out at the open, on chosen nights. Leveraged-ETF rule t 1.98; "tug of war" (stocks that habitually rise overnight keep doing it) t 1.90, about 8 bp a night spread. Both clear costs; neither clears t ≥ 2.</p></div>
+    <div class="card"><span class="tag">Stopped at gate</span><h3>R3-B: the morning gap</h3><p>Buy at the open what fell overnight. A paper reports 1.68% a day; with true auction prices it is 0.075% (t 0.65). Best rule t 1.24. The stocks we would buy open 0.3 to 0.6% above their 09:27 quote: part of the bounce happens before we can get in.</p></div>
+    <div class="card"><span class="tag park">Parked</span><h3>R3-C: insider clusters</h3><p>Not run, on Isaac's instruction: waiting for time for the SEC downloads. The downloader is ready; the $1.50 budget is unspent. Not a negative result.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><img src="r3b_morning_gap/figs/B1_event_path.png" alt="Cumulative excess return over five days after gap-downs and gap-ups"></div>
+  <div>
+    <h2>Gaps drift back over a week, but too noisily to trade</h2>
+    <p>Stocks that opened 2 to 7% lower than the market drifted up relative to it over the next five days, and gap-ups drifted down: the right shape for a reversal. But the per-trade averages lean on a handful of very volatile 2025 names (crypto miners, AI momentum stocks); dropping the best 1% of trades halves the five-day result, and t never exceeds 1.24. Pre-market volume, meant to separate news from panic, did not separate anything.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Against the six standing tests</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Test</th><th>R3-A (closest rules)</th><th>R3-B (best rule)</th></tr></thead>
+    <tbody>
+      <tr><td>Latency (0.5 to 2 s late)</td><td>Pass: decide 15:50, cutoff 15:58</td><td>Pass: 09:25 selection gives t 1.15 vs 1.24</td></tr>
+      <tr><td>Cost (gross ≥ 3x cost)</td><td>Pass on average: 17.5 and 18.3 bp vs 4 bp</td><td>Pass on average: 57 bp vs 4 bp</td></tr>
+      <tr><td>Explicit exit</td><td>Pass: official opening auction</td><td>Pass: official closing auction</td></tr>
+      <tr><td>Robust across months</td><td><b>Fail</b>: t 1.98 / 1.90, 7 of 12 months positive</td><td><b>Fail</b>: t 1.24, a few names drive it</td></tr>
+      <tr><td>Executable at IBKR</td><td>Yes, with caveats: LOC + MOO; IBKR's own LOC cutoff unconfirmed</td><td>Yes, with caveats: MOO by 09:28; pre-market data subscription unconfirmed</td></tr>
+      <tr><td>Account (no leverage, a few thousand USD)</td><td>Pass: cash account, one $2,500 position a night</td><td>Pass for 1 to 5 day holds in a cash account</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div>
+    <h2>Terms used</h2>
+    <dl>
+      <dt>Opening / closing auction</dt><dd>Nasdaq's single-price auctions at 09:30 and 16:00 ET. Everyone trades at one price, so there is no spread to pay and no speed race. Their prices are the official open and close.</dd>
+      <dt>MOO / LOC</dt><dd>Market-on-open order (fills in the opening auction); limit-on-close order (fills in the closing auction if the price is no worse than the limit).</dd>
+      <dt>Basis point (bp)</dt><dd>0.01%. 100 bp = 1%.</dd>
+      <dt>Excess return</dt><dd>The stock's return minus the average of all 400 stocks over the same span. It removes market drift, which fooled round 2.</dd>
+      <dt>Spread</dt><dd>Ask minus bid: what you pay to trade immediately outside an auction.</dd>
+      <dt>Leveraged ETF</dt><dd>A fund promising a multiple (2x, or −1x) of one stock's daily return; it must rebalance at each close.</dd>
+      <dt>t-statistic</dt><dd>Mean ÷ standard error. Above 2 means a result this large would be rare (about 1 in 40, one-sided) if the true mean were zero. Days are the unit, because trades on the same day move together.</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>What I'd do next</h2>
+    <p><b>Test the leveraged-ETF rule, frozen as it is, on March to November 2026.</b> That half of the panel costs about $0.95 and was not bought because both experiments stopped. Use real fund assets (issuers publish shares outstanding) in place of the volume proxy, since the fund-size variable is what carries the effect.</p>
+    <p><b>Run R3-C</b> when there is time for the SEC files: it is the first design that needs nothing but a cash account.</p>
+    <a class="cta" href="reports.html">Read the full reports and figures</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Data: Databento (XNAS.ITCH, EQUS.SUMMARY), development half only (2025-03-17 to 2026-02-27, 237 days). Dividends ignored. Costs at a $2,500 position: IBKR Pro tiered commission, clearing, auction fees, SEC and CAT fees, about 4 bp a round trip.</div></footer>
+
+<script>
+{
+const R=[["A","P:x<=-3",0.92],["A","P:x<=-5",1.2],["A","P:z<=-2",0.81],["A","P:letf y<=-3",1.3],["A","P:letf y<=-5",1.88],["A","P:letf y<=-3 F>med",1.98],["A","T:S20 top10 raw",1.3],["A","T:S20 top10 tstat",0.9],["A","T:S20 top2 raw",1.36],["A","T:S20 top2 tstat",0.45],["A","T:S60 top10 raw",1.23],["A","T:S60 top10 tstat",1.22],["A","T:S60 top2 raw",1.8],["A","T:S60 top2 tstat",1.9],["B","B1-all-H0",-0.22],["B","B1-all-H1",0.5],["B","B1-all-H3",0.56],["B","B1-all-H5",1.24],["B","B1-quiet-H0",0.62],["B","B1-quiet-H1",0.56],["B","B1-quiet-H3",1.23],["B","B1-quiet-H5",1.18],["B","B2-all-H0",0.08],["B","B2-all-H1",0.01],["B","B2-all-H3",-0.5],["B","B2-all-H5",0.62],["B","B2-quiet-H0",0],["B","B2-quiet-H1",-1],["B","B2-quiet-H3",-0.47],["B","B2-quiet-H5",0.25],["B","B3-all-H0",0.55],["B","B3-all-H1",0.34],["B","B3-all-H3",0.29],["B","B3-all-H5",1.02],["B","B3-quiet-H0",-1.74],["B","B3-quiet-H1",-1.5],["B","B3-quiet-H3",-0.67],["B","B3-quiet-H5",0.75]];
+const lo=-3,hi=4.333,pct=v=>(v-lo)/(hi-lo)*100;
+const nm={A:"R3-A: close → next open (14 rules)",B:"R3-B: open → close 0 to 5 days later (24 rules)"};
+let h="",g="";
+for(const [e,r,t] of R){
+  if(e!==g){h+=`<div class="grp">${nm[e]}</div>`;g=e}
+  const a=pct(Math.min(0,t)),w=Math.abs(pct(t)-pct(0)),c=t<0?"neg":(t>=1.9?"close":"");
+  h+=`<div class="row"><div class="lab" title="${r}">${r}</div><div class="track"><div class="zero" style="left:${pct(0)}%"></div><div class="thr" style="left:${pct(2)}%"></div><div class="bar ${c}" style="left:${a}%;width:${w}%"></div></div><div class="val">${t.toFixed(2)}</div></div>`;
+}
+document.getElementById("chart").innerHTML=h;
+document.getElementById("ax").innerHTML=[-2,-1,0,1,2,3,4].map(v=>`<i style="left:${pct(v)}%">${v}</i>`).join("");
+}
+</script>
+</body></html>

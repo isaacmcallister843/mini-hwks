@@ -1,0 +1,84 @@
+20:27:16 MainProcess panel dev: 94661 rows, 237 days; LETF names 51
+20:27:21 MainProcess A1 regs {'eN_n': {'a': np.float64(0.003170043642704949), 'b': np.float64(-0.3529869145832982), 'c': np.float64(-15.061604315596943), 'se_a': np.float64(0.07620389423099752), 'se_b': np.float64(0.6501021792337517), 'se_c': np.float64(5.079218616119311), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}, 'push': {'a': np.float64(0.21746724988745667), 'b': np.float64(-0.9419243911899539), 'c': np.float64(4.389760422480267), 'se_a': np.float64(1.2410550638185964), 'se_b': np.float64(0.45127729824506063), 'se_c': np.float64(1.4849634398554936), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}}; tug night 8.2 day -1.6
+20:27:23 MainProcess P:x<=-3: n=6359 net -1.3 t 0.92 gross 2.9
+20:27:25 MainProcess P:x<=-5: n=2165 net 1.3 t 1.20 gross 5.6
+20:27:27 MainProcess P:z<=-2: n=2746 net -0.9 t 0.81 gross 3.0
+20:27:29 MainProcess P:letf y<=-3: n=1294 net 8.0 t 1.30 gross 12.1
+20:27:30 MainProcess P:letf y<=-5: n=602 net 4.3 t 1.88 gross 8.5
+20:27:31 MainProcess P:letf y<=-3 F>med: n=737 net 13.4 t 1.98 gross 17.5
+20:27:33 MainProcess T:S20 top10 raw: n=8668 net 6.3 t 1.30 gross 10.2
+20:27:35 MainProcess T:S20 top10 tstat: n=8672 net 3.5 t 0.90 gross 7.3
+20:27:37 MainProcess T:S20 top2 raw: n=1734 net 10.2 t 1.36 gross 14.1
+20:27:39 MainProcess T:S20 top2 tstat: n=1736 net 2.8 t 0.45 gross 6.5
+20:27:41 MainProcess T:S60 top10 raw: n=7068 net 6.9 t 1.23 gross 10.8
+20:27:42 MainProcess T:S60 top10 tstat: n=7070 net 5.8 t 1.22 gross 9.5
+20:27:44 MainProcess T:S60 top2 raw: n=1414 net 18.2 t 1.80 gross 21.9
+20:27:45 MainProcess T:S60 top2 tstat: n=1414 net 14.7 t 1.90 gross 18.3
+20:27:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:46 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:27:46 MainProcess done dev
+20:28:26 MainProcess panel dev: 94661 rows, 237 days; LETF names 51
+20:28:31 MainProcess A1 regs {'eN_n': {'a': np.float64(0.003170043642704949), 'b': np.float64(-0.3529869145832982), 'c': np.float64(-15.061604315596943), 'se_a': np.float64(0.07620389423099752), 'se_b': np.float64(0.6501021792337517), 'se_c': np.float64(5.079218616119311), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}, 'push': {'a': np.float64(0.21746724988745667), 'b': np.float64(-0.9419243911899539), 'c': np.float64(4.389760422480267), 'se_a': np.float64(1.2410550638185964), 'se_b': np.float64(0.45127729824506063), 'se_c': np.float64(1.4849634398554936), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}}; tug night 8.2 day -1.6
+20:28:33 MainProcess P:x<=-3: n=6359 net -1.3 t 0.92 gross 2.9
+20:28:35 MainProcess P:x<=-5: n=2165 net 1.3 t 1.20 gross 5.6
+20:28:36 MainProcess P:z<=-2: n=2746 net -0.9 t 0.81 gross 3.0
+20:28:38 MainProcess P:letf y<=-3: n=1294 net 8.0 t 1.30 gross 12.1
+20:28:39 MainProcess P:letf y<=-5: n=602 net 4.3 t 1.88 gross 8.5
+20:28:41 MainProcess P:letf y<=-3 F>med: n=737 net 13.4 t 1.98 gross 17.5
+20:28:43 MainProcess T:S20 top10 raw: n=8668 net 6.3 t 1.30 gross 10.2
+20:28:45 MainProcess T:S20 top10 tstat: n=8672 net 3.5 t 0.90 gross 7.3
+20:28:47 MainProcess T:S20 top2 raw: n=1734 net 10.2 t 1.36 gross 14.1
+20:28:48 MainProcess T:S20 top2 tstat: n=1736 net 2.8 t 0.45 gross 6.5
+20:28:50 MainProcess T:S60 top10 raw: n=7068 net 6.9 t 1.23 gross 10.8
+20:28:52 MainProcess T:S60 top10 tstat: n=7070 net 5.8 t 1.22 gross 9.5
+20:28:53 MainProcess T:S60 top2 raw: n=1414 net 18.2 t 1.80 gross 21.9
+20:28:55 MainProcess T:S60 top2 tstat: n=1414 net 14.7 t 1.90 gross 18.3
+20:28:55 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:55 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:55 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:55 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:28:56 MainProcess done dev
+20:29:13 MainProcess panel dev: 94661 rows, 237 days; LETF names 51
+20:29:18 MainProcess A1 regs {'eN_n': {'a': np.float64(0.003170043642704949), 'b': np.float64(-0.3529869145832982), 'c': np.float64(-15.061604315596943), 'se_a': np.float64(0.07620389423099752), 'se_b': np.float64(0.6501021792337517), 'se_c': np.float64(5.079218616119311), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}, 'push': {'a': np.float64(0.21746724988745667), 'b': np.float64(-0.9419243911899539), 'c': np.float64(4.389760422480267), 'se_a': np.float64(1.2410550638185964), 'se_b': np.float64(0.45127729824506063), 'se_c': np.float64(1.4849634398554936), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}}; tug night 8.2 day -1.6
+20:29:20 MainProcess P:x<=-3: n=6359 net -1.3 t 0.92 gross 2.9
+20:29:22 MainProcess P:x<=-5: n=2165 net 1.3 t 1.20 gross 5.6
+20:29:23 MainProcess P:z<=-2: n=2746 net -0.9 t 0.81 gross 3.0
+20:29:25 MainProcess P:letf y<=-3: n=1294 net 8.0 t 1.30 gross 12.1
+20:29:26 MainProcess P:letf y<=-5: n=602 net 4.3 t 1.88 gross 8.5
+20:29:28 MainProcess P:letf y<=-3 F>med: n=737 net 13.4 t 1.98 gross 17.5
+20:29:30 MainProcess T:S20 top10 raw: n=8668 net 6.3 t 1.30 gross 10.2
+20:29:32 MainProcess T:S20 top10 tstat: n=8672 net 3.5 t 0.90 gross 7.3
+20:29:34 MainProcess T:S20 top2 raw: n=1734 net 10.2 t 1.36 gross 14.1
+20:29:35 MainProcess T:S20 top2 tstat: n=1736 net 2.8 t 0.45 gross 6.5
+20:29:37 MainProcess T:S60 top10 raw: n=7068 net 6.9 t 1.23 gross 10.8
+20:29:39 MainProcess T:S60 top10 tstat: n=7070 net 5.8 t 1.22 gross 9.5
+20:29:40 MainProcess T:S60 top2 raw: n=1414 net 18.2 t 1.80 gross 21.9
+20:29:42 MainProcess T:S60 top2 tstat: n=1414 net 14.7 t 1.90 gross 18.3
+20:29:42 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:29:42 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:29:42 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:29:42 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:29:43 MainProcess done dev
+20:30:26 MainProcess panel dev: 94661 rows, 237 days; LETF names 51
+20:30:31 MainProcess A1 regs {'eN_n': {'a': np.float64(0.003170043642704949), 'b': np.float64(-0.3529869145832982), 'c': np.float64(-15.061604315596943), 'se_a': np.float64(0.07620389423099752), 'se_b': np.float64(0.6501021792337517), 'se_c': np.float64(5.079218616119311), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}, 'push': {'a': np.float64(0.21746724988745667), 'b': np.float64(-0.9419243911899539), 'c': np.float64(4.389760422480267), 'se_a': np.float64(1.2410550638185964), 'se_b': np.float64(0.45127729824506063), 'se_c': np.float64(1.4849634398554936), 'n': 93388, 'units': 'left side in bp; y in percent; F dimensionless'}}; tug night 8.2 day -1.6
+20:30:33 MainProcess P:x<=-3: n=6359 net -1.3 t 0.92 gross 2.9
+20:30:34 MainProcess P:x<=-5: n=2165 net 1.3 t 1.20 gross 5.6
+20:30:36 MainProcess P:z<=-2: n=2746 net -0.9 t 0.81 gross 3.0
+20:30:38 MainProcess P:letf y<=-3: n=1294 net 8.0 t 1.30 gross 12.1
+20:30:39 MainProcess P:letf y<=-5: n=602 net 4.3 t 1.88 gross 8.5
+20:30:41 MainProcess P:letf y<=-3 F>med: n=737 net 13.4 t 1.98 gross 17.5
+20:30:43 MainProcess T:S20 top10 raw: n=8668 net 6.3 t 1.30 gross 10.2
+20:30:45 MainProcess T:S20 top10 tstat: n=8672 net 3.5 t 0.90 gross 7.3
+20:30:46 MainProcess T:S20 top2 raw: n=1734 net 10.2 t 1.36 gross 14.1
+20:30:48 MainProcess T:S20 top2 tstat: n=1736 net 2.8 t 0.45 gross 6.5
+20:30:50 MainProcess T:S60 top10 raw: n=7068 net 6.9 t 1.23 gross 10.8
+20:30:52 MainProcess T:S60 top10 tstat: n=7070 net 5.8 t 1.22 gross 9.5
+20:30:53 MainProcess T:S60 top2 raw: n=1414 net 18.2 t 1.80 gross 21.9
+20:30:55 MainProcess T:S60 top2 tstat: n=1414 net 14.7 t 1.90 gross 18.3
+20:30:56 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:56 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:56 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:56 MainProcess Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+20:30:56 MainProcess done dev

@@ -61,20 +61,20 @@ def prepare(x):
         x[f"{c}_n"] = g[c].shift(-1).where(nxt_ok)
     x["brk_n"] = x.brk_n.fillna(True).astype(bool)
     x["brk_prev"] = g.brk.shift(1).fillna(False).astype(bool)
-    x["xs"] = np.log(x.mid1550 / x.O) - np.log(x.spy1550 / x.spy0930)
-    x["z"] = x.xs / x.sdD20
+    x["xm"] = np.log(x.mid1550 / x.O) - np.log(x.spy1550 / x.spy0930)
+    x["z"] = x["xm"] / x.sdD20
     x["y"] = np.log(x.mid1550 / x.C_prev)
     x["push"] = np.log(x.C / x.mid1550)
+    eNv = x.eN.where(~x.brk)
     for n in (20, 60):
-        def roll(s, n=n):
-            v = s.dropna()
+        S, St = pd.Series(np.nan, index=x.index), pd.Series(np.nan, index=x.index)
+        for _, s in eNv.groupby(x.symbol):
+            v = s.dropna()          # the last n VALID nights, up to and including this morning's
             m = v.rolling(n, min_periods=n).mean()
             sd = v.rolling(n, min_periods=n).std()
-            return m.reindex(s.index).ffill(), (m * np.sqrt(n) / sd).reindex(s.index).ffill()
-        eNv = x.eN.where(~x.brk)
-        res = eNv.groupby(x.symbol).apply(lambda s: pd.concat(roll(s), axis=1))
-        res.index = res.index.droplevel(0)
-        x[f"S{n}"], x[f"St{n}"] = res.reindex(x.index)[0], res.reindex(x.index)[1]
+            S.loc[s.index] = m.reindex(s.index).ffill().values
+            St.loc[s.index] = (m * np.sqrt(n) / sd).reindex(s.index).ffill().values
+        x[f"S{n}"], x[f"St{n}"] = S, St
     F, lst, nf = letf_F(x)
     x["F"], x["nfunds"] = F, nf
     x["letf"] = x.nfunds > 0
@@ -92,9 +92,9 @@ def prepare(x):
 def rule_mask(x, rule):
     fam, name = rule.split(":")
     if name == "x<=-3":
-        return x.xs <= -0.03, x.xs, True
+        return x["xm"] <= -0.03, x["xm"], True
     if name == "x<=-5":
-        return x.xs <= -0.05, x.xs, True
+        return x["xm"] <= -0.05, x["xm"], True
     if name == "z<=-2":
         return x.z <= -2, x.z, True
     if name == "letf y<=-3":
@@ -151,7 +151,7 @@ def summarize(c, x):
             "auction_fee_bp": float(c.auction_fee.mean()), "regulatory_bp": float(c.regulatory.mean()),
             "cost_bp": float(c.cost_bp.mean()), "net_excess_bp": float(c.net_bp.mean()),
             "net_plain_bp": float(c.plain_net_bp.mean()), "median_net_bp": float(c.net_bp.median()),
-            "day_mean_net_bp": d.get("mean"), "t": d.get("t"), "share_pos_days": d.get("share_pos_days"),
+            "day_mean_net_bp": d.get("mean"), "t": d.get("t"), "se": d.get("se"), "share_pos_days": d.get("share_pos_days"),
             "worst_day_bp": d.get("worst_day"), "worst_trade_bp": float(c.net_bp.min())}
 
 
@@ -213,7 +213,7 @@ def a1(x, half):
     v = x[x.tradable]
     fig, axes = plt.subplots(2, 2, figsize=(11, 7))
     for i, ycol in enumerate(("eN_n", "push")):
-        for j, col in enumerate(("xs", "z")):
+        for j, col in enumerate(("xm", "z")):
             t = deciles(v, col, ycol)
             out[f"dec_{col}_{ycol}"] = t.reset_index().to_dict("records")
             ax = axes[i, j]
@@ -221,9 +221,10 @@ def a1(x, half):
             ax.errorbar(t.index + 1, t.mean_bp, yerr=2 * t.se_bp, fmt="none", color=INK2)
             ax.axhline(0, color=INK2, lw=.8)
             ax.set_title(f"{'next night excess e^N(t+1)' if ycol == 'eN_n' else 'push into close log(C/mid15:50)'} by decile of {col if col == 'z' else 'x'}", fontsize=9)
-            ax.set_xlabel(f"decile of {'x (move since open vs SPY)' if col == 'xs' else 'z = x / 20-day sd'}; 1 = fell most")
+            ax.set_xlabel(f"decile of {'x (move since open vs SPY)' if col == 'xm' else 'z = x / 20-day sd'}; 1 = fell most")
     axes[0, 0].set_ylabel("bp, ±2 se (day-clustered)")
     axes[1, 0].set_ylabel("bp, ±2 se")
+    fig.subplots_adjust(hspace=0.5)
     save(fig, FIG, f"A1_overnight_by_x{'' if half == 'dev' else '_' + half}")
     # LETF regressions
     regs = {}
@@ -279,8 +280,8 @@ def a1(x, half):
 def fig_rules(tab):
     fig, ax = plt.subplots(figsize=(12, 4.2))
     xs = np.arange(len(tab))
-    se = (tab.day_mean_net_bp / tab.t).abs()
-    ax.bar(xs - .2, tab.net_excess_bp, width=.4, color=[BLUE if r.startswith("P") else VIOLET for r in tab.rule], label="net excess")
+    se = tab.se
+    ax.bar(xs - .2, tab.day_mean_net_bp, width=.4, color=[BLUE if r.startswith("P") else VIOLET for r in tab.rule], label="net excess (research book, per day)")
     ax.errorbar(xs - .2, tab.day_mean_net_bp, yerr=2 * se, fmt="none", color=INK2)
     ax.bar(xs + .2, tab.net_plain_bp, width=.4, color="#bbbbbb", label="plain long-only net")
     ax.set_xticks(xs, tab.rule, rotation=55, ha="right", fontsize=8)
@@ -346,7 +347,7 @@ def main():
             log.info("%s: n=%d net %.1f t %.2f gross %.1f", rule, s.get("trades", 0), s.get("net_excess_bp", np.nan), s.get("t", np.nan), s.get("gross_excess_bp", np.nan))
         tab = pd.DataFrame(rows)
         tab.to_csv(RES / "dev_rules.csv", index=False)
-        tab["passes"] = (tab.net_excess_bp > 0) & (tab.t >= 2) & (tab.gross_excess_bp >= 2 * tab.cost_bp) & (tab.retail_pnl_net_usd > 0)
+        tab["passes"] = (tab.day_mean_net_bp > 0) & (tab.t >= 2) & (tab.gross_excess_bp >= 2 * tab.cost_bp) & (tab.retail_pnl_net_usd > 0)
         frozen = {}
         for fam in ("P", "T"):
             p = tab[(tab.family == fam) & tab.passes].sort_values(["t", "trades_per_day"], ascending=[False, True])

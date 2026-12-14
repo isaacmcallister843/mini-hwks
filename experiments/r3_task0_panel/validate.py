@@ -42,8 +42,13 @@ def main(half):
     s = v.groupby(["symbol", "month"]).agg(sumr=("rN", "sum"), sumd=("rD", "sum"), c_last=("C", "last"),
                                            cp_first=("C_prev", "first"))
     s["err"] = (s.sumr + s.sumd) - np.log(s.c_last / s.cp_first)
-    out["monthly_identity_max_abs_err"] = float(s.err.abs().max())
-    out["monthly_identity_share_within_1e-6"] = float((s.err.abs() < 1e-6).mean())
+    # the sum telescopes only if every row's C_prev is the previous row's C (no missing day, no dropped half day)
+    v["chain"] = v.C_prev.values == v.groupby("symbol").C.shift(1).values
+    first = v.groupby(["symbol", "month"]).cumcount() == 0
+    unbroken = (v.chain | first).groupby([v.symbol, v.month]).all()
+    out["monthly_identity_unbroken_symbol_months"] = int(unbroken.sum())
+    out["monthly_identity_max_abs_err_unbroken"] = float(s.err[unbroken].abs().max())
+    out["monthly_identity_symbol_months_with_gap"] = int((~unbroken).sum())
     # 3 breaks
     b = x[(x.rN.abs() > 0.25)][["date", "symbol", "rN", "C_prev", "O"]].sort_values("rN")
     b.to_csv(RES / f"breaks_{half}.csv", index=False)

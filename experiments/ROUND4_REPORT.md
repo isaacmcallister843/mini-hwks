@@ -59,10 +59,10 @@ Numbers: [`round4_results.json`](round4_results.json).
 
 | Experiment | Gate | Required | Achieved |
 |---|---|---|---|
-| R4-A LETF rule | pre-registered pass rule on fresh nights | net > 0, t ≥ 2 (all seven items) | −14.7 bp/day, t −0.92; mechanism c −8.06 (t −1.24) |
+| R4-A LETF rule | pre-registered pass rule on fresh nights | net > 0, t ≥ 2.5 on fresh nights alone (and six more items) | −14.7 bp/day, t −0.92; mechanism c −8.06 (t −1.24) |
 | R4-A tug of war | same | same | −3.4 bp/day, t −0.41 |
-| R4-B | B1: alpha t ≥ 2, Sharpe > SPY, drawdown < 35% | all three | best alpha t 0.25; Sharpe 0.36 vs 0.47; drawdown −38% |
-| R4-C into C2 | (a) peer continuation t ≥ 2 or (b) peers help OOS and asymmetry stable | either | (a) t −0.73; (b) 4/6 months and 5/6 refits, exactly at threshold |
+| R4-B | B1: alpha > 0 with t ≥ 2, Sharpe ≥ SPY's and buy-and-hold's, drawdown ≤ 35%, on-minus-off > 0 | all four | best alpha t 0.25; Sharpe 0.36 vs 0.47; drawdown −38% |
+| R4-C into C2 | (a) peer continuation \|t\| ≥ 2 or (b) peers help OOS and asymmetry stable | either | (a) t −0.73; (b) 4/6 months and 5/6 refits, exactly at threshold |
 | R4-C C2 | net > 0, t ≥ 2, gross ≥ 2x cost, retail > 0 | all | best t 1.27 (peer-return rule, not Hawkes); G − count t −0.23 to −1.22 |
 
 ## Most surprising, per experiment

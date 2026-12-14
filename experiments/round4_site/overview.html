@@ -69,11 +69,11 @@ ul{padding-left:1.2em}li{margin:.3em 0;max-width:72ch}
 <div class="in">
 <p class="mut" style="margin:0 0 6px">Round 4 · December 2026 · backtests on real Nasdaq data, costs included</p>
 <h1>Nothing cleared the bar. The two near misses from round 3 vanished on fresh data</h1>
-<p class="lead">Every idea is scored by a <b>t-statistic</b>: the average daily profit divided by its standard error, so it reads like a z-score. The project only trades a rule if t ≥ 2 on data it was not tuned on. Here is every rule this round against that line.</p>
+<p class="lead">Every idea is scored by a <b>t-statistic</b>: the average daily profit divided by its standard error, so it reads like a z-score. The project only moves a rule forward if t ≥ 2 on its development data; the pre-registered replication of round 3's rules needed t ≥ 2.5 on fresh nights. Here is every rule this round against that line.</p>
 <div class="gate" id="gate">
 <div id="rows"></div>
 <div class="axis"><div></div><div id="ax"></div></div>
-<div class="key"><span><i style="background:var(--yel)"></i>required t = 2</span><span><i style="background:var(--teal)"></i>result this round</span><span><i style="border:2px solid var(--mut);border-radius:50%"></i>round 3, on the data it was found on</span></div>
+<div class="key"><span><i style="background:var(--yel)"></i>required t (2.5 for the replication, 2 otherwise)</span><span><i style="background:var(--teal)"></i>result this round</span><span><i style="border:2px solid var(--mut);border-radius:50%"></i>round 3, on the data it was found on</span></div>
 </div>
 <div class="kpis">
 <div class="kpi bad"><b>None</b><span>of the rules tested passed its gate</span></div>
@@ -180,18 +180,18 @@ ul{padding-left:1.2em}li{margin:.3em 0;max-width:72ch}
 
 <script>{
 const rules=[
- {n:"Night shift: LETF rule",s:"overnight, fresh nights",t:-0.92,was:1.98},
- {n:"Night shift: tug of war",s:"overnight, fresh nights",t:-0.41,was:1.90},
+ {n:"Night shift: LETF rule",s:"overnight, fresh nights",t:-0.92,was:1.98,req:2.5},
+ {n:"Night shift: tug of war",s:"overnight, fresh nights",t:-0.41,was:1.90,req:2.5},
  {n:"Volatility fund (V1)",s:"alpha over S&P exposure",t:0.25},
  {n:"Aftershocks: best rule",s:"peers' return, 1-day hold",t:1.27},
  {n:"Aftershocks: best Hawkes rule",s:"model signal, overnight",t:-0.51}];
-const lo=-1.5,hi=2.5,x=v=>((v-lo)/(hi-lo)*100).toFixed(2)+"%";
+const lo=-1.5,hi=3,x=v=>((v-lo)/(hi-lo)*100).toFixed(2)+"%";
 const f=v=>(v>0?"+":"")+v.toFixed(2);
 document.getElementById("rows").innerHTML=rules.map(r=>{
  const a=Math.min(0,r.t),b=Math.max(0,r.t),col=r.t<0?"var(--red)":"var(--teal)";
  const lab=r.t<0?`right:calc(100% - ${x(a)} + 8px)`:`left:calc(${x(b)} + 8px)`;
- return `<div class="row"><div class="nm"><b>${r.n}</b><span>${r.s}</span></div><div class="trk"><div class="z" style="left:${x(0)}"></div><div class="req" style="left:${x(2)}"></div><div class="bar" style="left:${x(a)};width:calc(${x(b)} - ${x(a)});background:${col}"></div>${r.was!=null?`<div class="dot" style="left:${x(r.was)}" title="round 3: t ${r.was}"></div>`:""}<div class="val" style="${lab}">t ${f(r.t)}</div></div></div>`}).join("");
-document.getElementById("ax").innerHTML=[-1,0,1,2].map(v=>`<span style="left:${x(v)}">${v}</span>`).join("");
+ return `<div class="row"><div class="nm"><b>${r.n}</b><span>${r.s}</span></div><div class="trk"><div class="z" style="left:${x(0)}"></div><div class="req" style="left:${x(r.req||2)}"></div><div class="bar" style="left:${x(a)};width:calc(${x(b)} - ${x(a)});background:${col}"></div>${r.was!=null?`<div class="dot" style="left:${x(r.was)}" title="round 3: t ${r.was}"></div>`:""}<div class="val" style="${lab}">t ${f(r.t)}</div></div></div>`}).join("");
+document.getElementById("ax").innerHTML=[-1,0,1,2,3].map(v=>`<span style="left:${x(v)}">${v}</span>`).join("");
 const src=[["Background","49","53","var(--mut)"],["Own earlier shocks","26","25","var(--blue)"],["Market-wide shocks","12","6","var(--teal)"],["Peers' shocks","13","15","var(--yel)"]];
 const seg=i=>src.map(s=>`<div style="width:${s[i]}%;background:${s[3]};height:30px" title="${s[0]}: ${s[i]}"></div>`).join("");
 document.getElementById("src").innerHTML=`<div style="display:grid;gap:10px">

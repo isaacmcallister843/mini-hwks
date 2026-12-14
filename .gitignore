@@ -18,3 +18,4 @@ dist/
 .venv-x64/
 .venv-arm/
 experiments/round1_site/
+experiments/round2_site/

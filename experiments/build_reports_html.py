@@ -19,17 +19,25 @@ ext = ["tables", "fenced_code", "pymdownx.arithmatex"]
 cfg = {"pymdownx.arithmatex": {"generic": True}}
 parts, nav = [], []
 for i, e in enumerate(exps):
-    rep = HERE / e / "report"
-    md = (rep / "REPORT.md").read_text(encoding="utf-8")
+    rep = HERE / e / "report" if (HERE / e / "report").is_dir() else HERE / e
+    md = (rep / "REPORT.md").read_text(encoding="utf-8") if rep.is_dir() else (HERE / e).read_text(encoding="utf-8")
     h1 = md.split("\n", 1)[0].lstrip("# ").strip()
     html = markdown.markdown(md, extensions=ext, extension_configs=cfg)
     html = re.sub(r'src="figs/', f'src="{e}/figs/', html)
+    html = re.sub(r'(href|src)="([\w./-]+?)/report/', r'\1="\2/', html)   # round-summary links
     html = re.sub(r"<table>", '<div class="scroll"><table>', html).replace("</table>", "</table></div>")
     html = html.replace("<h1>", f'<h1 id="r{i}">', 1)
-    shutil.copytree(rep / "figs", out / e / "figs", dirs_exist_ok=True)
+    if rep.is_dir():
+        shutil.copytree(rep / "figs", out / e / "figs", dirs_exist_ok=True)
     parts.append(f"<article>{html}</article>")
     nav.append(f'<a href="#r{i}">{h1.split(":")[0]}</a>')
 
+import os
+SUB = os.environ.get("REPORT_SUBTITLE", "Simulated on real Nasdaq order-book data, March 2025. Costs and rebates are shown separately throughout.")
+body = "".join(parts)
+for i, e in enumerate(exps):   # links between reports become in-page anchors
+    body = re.sub(rf'href="{re.escape(e.rstrip("/"))}/REPORT\.md"', f'href="#r{i}"', body)
+body = re.sub(r'href="([\w-]+\.(?:md|json))"', r'href="#"', body)
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -66,9 +74,9 @@ html{{scroll-padding-top:60px}}
 <script>window.MathJax={{tex:{{inlineMath:[['\\\\(','\\\\)']],displayMath:[['\\\\[','\\\\]']]}}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head><body>
-<header><h1>{title}</h1><p>Simulated on real Nasdaq order-book data, March 2025. Costs and rebates are shown separately throughout.</p></header>
+<header><h1>{title}</h1><p>{SUB}</p></header>
 <nav>{''.join(nav)}</nav>
-{''.join(parts)}
+{body}
 </body></html>"""
 (out / "index.html").write_text(page, encoding="utf-8")
 print(out / "index.html")

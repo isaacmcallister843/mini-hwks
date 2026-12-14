@@ -1,0 +1,234 @@
+{
+ "round": 2,
+ "date": "2026-12-13",
+ "branch": "claude/project-thread-xacrsa",
+ "spend_usd": {
+  "task0": 0,
+  "R2-A": 0.0,
+  "R2-B": 0.0527,
+  "R2-C": 3.6314,
+  "round_total": 3.6841,
+  "caps": {
+   "R2-A": 2.0,
+   "R2-B": 2.0,
+   "R2-C": 2.5,
+   "round": 6.5
+  },
+  "note": "R2-C over its cap with Isaac's approval"
+ },
+ "experiments": {
+  "task0_engine": {
+   "verdict": "done; engine frozen (tag engine-freeze-r2, v0.4.0)",
+   "report": "experiments/r2_task0_engine/REPORT.md",
+   "summary": {
+    "workloads": [
+     {
+      "workload": "W1",
+      "fits": 50,
+      "events": 240748,
+      "before_s": 64.88446660002228,
+      "after_cold_s": 2.4316237000748515,
+      "after_cache_cold_s": 2.3574056000215933,
+      "after_warm_disk_s": 0.8672907999716699,
+      "after_warm_memory_s": 0.02026969997677952,
+      "before_em_iters": 109405,
+      "before_capped_fits": 16,
+      "after_fevals": 4463,
+      "loglik_before": 29884.93539641221,
+      "loglik_after": 29885.05672151818,
+      "worst_rel_ll_change": 1.3427523548926776e-07,
+      "max_param_diff": 0.011852382779382883,
+      "max_branching_diff": 0.0025334900964417706,
+      "speedup_cold": 26.683596889611238,
+      "speedup_warm_disk": 74.81281549641912,
+      "speedup_warm_memory": 3201.0570790072056
+     },
+     {
+      "workload": "W2",
+      "fits": 10,
+      "events": 159538,
+      "before_s": 82.29812380007934,
+      "after_cold_s": 2.6907322000479326,
+      "after_cache_cold_s": 2.822448900085874,
+      "after_warm_disk_s": 0.18619869998656213,
+      "after_warm_memory_s": 0.0149747000541538,
+      "before_em_iters": 9949,
+      "before_capped_fits": 0,
+      "after_fevals": 1799,
+      "loglik_before": -170304.42560278685,
+      "loglik_after": -170304.36502159282,
+      "worst_rel_ll_change": 1.495238078219772e-07,
+      "max_param_diff": 0.0045741605135338525,
+      "max_branching_diff": 0.00036563428985303403,
+      "speedup_cold": 30.585772823699543,
+      "speedup_warm_disk": 441.9908614078334,
+      "speedup_warm_memory": 5495.81116833461
+     },
+     {
+      "workload": "W3",
+      "fits": 1,
+      "events": 47133,
+      "before_s": 94.55642190005165,
+      "after_cold_s": 0.9019910999340937,
+      "after_cache_cold_s": 0.9603930999292061,
+      "after_warm_disk_s": 0.02018499991390854,
+      "after_warm_memory_s": 0.0019647000590339303,
+      "before_em_iters": 3000,
+      "before_capped_fits": 1,
+      "after_fevals": 301,
+      "loglik_before": -48172.207233075795,
+      "loglik_after": -48172.02021911106,
+      "worst_rel_ll_change": 3.88219630110379e-06,
+      "max_param_diff": 0.025624206781204095,
+      "max_branching_diff": 0.0007045209043039513,
+      "speedup_cold": 104.83077040001909,
+      "speedup_warm_disk": 4684.489586492256,
+      "speedup_warm_memory": 48127.66277746554
+     }
+    ],
+    "e3_refit": {
+     "days": 1641,
+     "capped": 404,
+     "wall_seconds_all_days_lbfgs": 39.05140995979309,
+     "fit_seconds_total_lbfgs": 72.8673844014993,
+     "capped_dll_median": 0.0030243587283393936,
+     "capped_dll_max": 0.09681797911252943,
+     "capped_dn_mean": -0.00012527929783570977,
+     "capped_dn_median": -5.255146419824719e-05,
+     "capped_abs_dn_p90": 0.0008446160231378452,
+     "capped_abs_dn_max": 0.005275504301204825,
+     "capped_share_abs_dn_over_0.02": 0.0,
+     "uncapped_abs_dn_median": 8.765928314602434e-05,
+     "lbfgs_below_em_count": 0,
+     "corr_n_em_lbfgs": 0.9999810127477752
+    }
+   }
+  },
+  "R2A_pond_inventory": {
+   "verdict": "stop at Stage 1 gate",
+   "report": "experiments/r2a_pond_inventory/report/REPORT.md",
+   "reproduction_net120_c": 7.17848389434958,
+   "markout_c": {
+    "2m": 7.18,
+    "30m": 4.13,
+    "close": 4.39,
+    "next_close": 0.6,
+    "cross_close": -1.38,
+    "cross_next_close": -4.06
+   },
+   "best_variant": "s10t25bp_Q3_X3_count",
+   "best": {
+    "mean": -2.277064971950107,
+    "median": 0.0,
+    "t_day": -0.2549663429860832,
+    "mean_rebate0": -2.7014899719501058,
+    "spread_captured": 44.59474999999996,
+    "rebate": 0.4244250000000001,
+    "fees": -1.11061497195,
+    "intraday_move": -54.80925000000009,
+    "overnight_move": 9.70687500000001,
+    "eod_exit_cost": 0.0,
+    "eos_exit_cost": -1.0832499999999843,
+    "fills": 17.9375
+   },
+   "variants_passing": 0,
+   "runs": 96
+  },
+  "R2B_twin_classes": {
+   "verdict": "stop at Stage 0 (0 of 35 pairs; need 4)",
+   "report": "experiments/r2b_twin_classes/report/REPORT.md",
+   "pass_spread_volume_march": [
+    "RUSHA/RUSHB",
+    "LEN/LEN.B",
+    "BF.A/BF.B"
+   ],
+   "pass_premium": [
+    "GOOGL/GOOG (control)"
+   ]
+  },
+  "R2C_close_auction": {
+   "verdict": "fail on pre-registered test (items 1-4)",
+   "report": "experiments/r2c_close_auction/report/REPORT.md",
+   "c1_b": {
+    "dev_0945": {
+     "b": -1.063541804846592,
+     "se": 0.682276890765692,
+     "t_vs_0": -1.558812586562945,
+     "a_bp": 37.11565478493234,
+     "n": 1600
+    },
+    "dev_open": {
+     "b": -0.21112764070544887,
+     "se": 0.7522889794003653,
+     "t_vs_0": -0.2806469940231406,
+     "a_bp": 16.278106129845142,
+     "n": 1600
+    },
+    "test_0945": {
+     "b": -1.5509607637740745,
+     "se": 0.8487074592857503,
+     "t_vs_0": -1.8274385912424076,
+     "a_bp": -2.957880596428982,
+     "n": 1600
+    },
+    "test_open": {
+     "b": -1.078797335536856,
+     "se": 0.8413911236386425,
+     "t_vs_0": -1.2821591590740073,
+     "a_bp": 11.901845973027983,
+     "n": 1600
+    }
+   },
+   "gate": {
+    "best_long_only": "blind k0 a long",
+    "net_bp_mean": 15.104608865434829,
+    "hedged_daily_bp": 3.9959587636435785,
+    "hedged_daily_t": 0.26471677482898837,
+    "passed": true
+   },
+   "frozen": {
+    "rule": "blind",
+    "kappa": 0,
+    "tau": "a",
+    "side": "long"
+   },
+   "test_pass_items": {
+    "1_net_trade_t_ge_3": false,
+    "2_hedged_daily_t_ge_2.5_and_55pct": false,
+    "3_fees_x2_and_2000": false,
+    "4_gross_3x_cost": false,
+    "5_flipped_placebo_not_positive": true
+   },
+   "test_result": {
+    "rule": "blind",
+    "kappa": 0,
+    "tau": "a",
+    "side": "long",
+    "trades": 810,
+    "fills_per_day": 40.5,
+    "net_bp_mean": 5.109313729735648,
+    "net_bp_t": 0.7362417648982654,
+    "gross_bp": 9.034629108274912,
+    "dev_bp": 1.5769882328074123,
+    "overnight_bp": 7.457640875467499,
+    "fees_bp": 3.925315378539268,
+    "hedged_daily_bp": -1.8467530879525462,
+    "hedged_daily_t": -0.2120014756949344,
+    "unhedged_daily_bp": 11.131208586568889,
+    "unhedged_daily_t": 0.9213207069586675,
+    "hedged_daily_usd": -51.67280262057825,
+    "share_days_pos": 0.35,
+    "worst_day_usd": -1866.4847156651015,
+    "days_with_positions": 20,
+    "net_daily_usd": 134.1492615076999,
+    "gross_per_day_usd": 190404.03725
+   },
+   "capacity_usd_per_day": 3759.9373692393756,
+   "ibkr_facts": {
+    "loc_cutoff": "15:58 ET for Nasdaq listings (Nasdaq quick guide; IBKR campus); one older Nasdaq note says 15:55; tau 15:54:30 is before both",
+    "imbalance_only_orders": "Nasdaq offers IO; no IBKR documentation found exposing it; one forum report of rejection; treat as unavailable",
+    "cross_fees": "not confirmed for 2026; README 0.16 c close / 0.15 c open used; fees-doubled check reported"
+   }
+  }
+ }
+}

@@ -1,0 +1,401 @@
+symbol,px,dv,name,rank
+NVDA,114.45,8070155241.2,NVIDIA Corporation - Common Stock,1
+TSLA,278.21,5216589583.349999,"Tesla, Inc.  - Common Stock",2
+AAPL,238.0,3784154202.9500003,Apple Inc. - Common Stock,3
+MSFT,392.62,3389230070.37,Microsoft Corporation - Common Stock,4
+AMZN,205.14,3320405300.9900002,"Amazon.com, Inc. - Common Stock",5
+AVGO,190.49,2390762651.06,Broadcom Inc. - Common Stock,6
+MSTR,286.25,1971864105.12,Strategy Inc - Class A Common Stock,7
+PLTR,84.62,1940742150.12,Palantir Technologies Inc. - Class A Common Stock,8
+GOOGL,172.64,1755123716.8,Alphabet Inc. - Class A Common Stock,9
+GOOG,174.58,1356519979.98,Alphabet Inc. - Class C Capital Stock,10
+AMD,100.13,947212777.9,"Advanced Micro Devices, Inc. - Common Stock",11
+APP,315.0,938369568.48,Applovin Corporation - Class A Common Stock,12
+MRVL,77.3,727865071.1,"Marvell Technology, Inc. - Common Stock",13
+CRWD,356.14,628997215.0,"CrowdStrike Holdings, Inc. - Class A Common Stock",14
+COIN,215.99,597703945.05,"Coinbase Global, Inc. - Class A Common Stock",15
+QCOM,156.27,587331033.4,QUALCOMM Incorporated - Common Stock,16
+INTC,20.7,538688851.1999999,Intel Corporation - Common Stock,17
+LIN,463.5,538383127.75,Linde plc - Ordinary Shares,18
+MU,92.53,535352576.0,"Micron Technology, Inc. - Common Stock",19
+TXN,194.8,531423166.00000006,Texas Instruments Incorporated - Common Stock,20
+PEP,154.36,526386488.58,"PepsiCo, Inc. - Common Stock",21
+HOOD,47.29,513465531.96000004,"Robinhood Markets, Inc. - Class A Common Stock",22
+CSCO,63.7,491938341.51,"Cisco Systems, Inc. - Common Stock",23
+SMCI,37.9,488828484.90000004,"Super Micro Computer, Inc. - Common Stock",24
+TMUS,264.77,467471004.39,"T-Mobile US, Inc. - Common Stock",25
+LRCX,77.49,438703122.95,Lam Research Corporation - Common Stock,26
+AMAT,154.3,436662880.8,"Applied Materials, Inc. - Common Stock",27
+ADBE,447.4,422780804.25,Adobe Inc. - Common Stock,28
+GILD,115.88,420532019.36,"Gilead Sciences, Inc. - Common Stock",29
+SBUX,111.54,410797287.6,Starbucks Corporation - Common Stock,30
+HON,210.96,403124245.78,Honeywell International Inc. - Common Stock,31
+AMGN,316.86,394037330.35,Amgen Inc. - Common Stock,32
+CMCSA,36.0,362590573.2,Comcast Corporation - Class A Common Stock,33
+ADI,227.81,360307502.88,"Analog Devices, Inc. - Common Stock",34
+NXPI,216.81,346290923.55,NXP Semiconductors N.V. - Common Stock,35
+CEG,229.5,339431358.5,Constellation Energy Corporation - Common Stock When-Issued,36
+PYPL,69.39,335358715.84000003,"PayPal Holdings, Inc. - Common Stock",37
+DASH,195.0,323294735.71999997,"DoorDash, Inc. - Common Stock",38
+PANW,183.81,280307052.9,"Palo Alto Networks, Inc. - Common Stock",39
+MDLZ,66.2,279256035.71999997,"Mondelez International, Inc. - Class A Common Stock",40
+MCHP,58.99,276797752.02,Microchip Technology Incorporated - Common Stock,41
+UAL,86.86,255254531.4,"United Airlines Holdings, Inc. - Common Stock",42
+WMT,95.5,245963699.24,Walmart Inc. - Common Stock,43
+ADP,310.9,245624369.76000002,"Automatic Data Processing, Inc. - Common Stock",44
+ABNB,141.27,236037661.2,"Airbnb, Inc. - Class A Common Stock",45
+ADSK,265.99,235496879.76,"Autodesk, Inc. - Common Stock",46
+SNPS,447.89,235271566.0,"Synopsys, Inc. - Common Stock",47
+VRTX,487.22,234098970.0,Vertex Pharmaceuticals Incorporated - Common Stock,48
+FTNT,106.51,224789887.55,"Fortinet, Inc. - Common Stock",49
+MDB,220.66,221282702.52,"MongoDB, Inc. - Class A Common Stock",50
+ROST,137.63,213777513.51,"Ross Stores, Inc. - Common Stock",51
+CDNS,242.8,209385968.99,"Cadence Design Systems, Inc. - Common Stock",52
+ZS,203.43,206877261.14999998,"Zscaler, Inc. - Common Stock",53
+TTD,66.49,200449749.96,"The Trade Desk, Inc. - Class A Common Stock",54
+ENTG,100.94,198995900.33999997,"Entegris, Inc. - Common Stock",55
+CME,254.57,198879589.19,CME Group Inc. - Class A Common Stock,56
+LULU,348.06,197041110.87,lululemon athletica inc. - Common Stock,57
+OKTA,111.5,196502243.5,"Okta, Inc. - Class A Common Stock",58
+TEAM,273.87,184770899.04,Atlassian Corporation  - Class A Common Stock,59
+ON,45.0,183049605.0,ON Semiconductor Corporation - Common Stock,60
+MAR,270.83,182117003.82000002,Marriott International - Class A Common Stock,61
+FANG,142.7,176516760.6,"Diamondback Energy, Inc. - Common Stock",62
+SHOP,104.07,175524998.34,Shopify Inc. - Class A Subordinate Voting Shares,63
+CHTR,378.62,174615379.18,"Charter Communications, Inc. - Class A Common Stock",64
+CSGP,76.8,174060750.56,"CoStar Group, Inc. - Common Stock",65
+CSX,31.2,173838860.16,CSX Corporation - Common Stock,66
+WDAY,255.05,173455924.79999998,"Workday, Inc. - Class A Common Stock",67
+IBKR,197.38,168369763.8,"Interactive Brokers Group, Inc. - Class A Common Stock",68
+ASTS,32.3,167241551.1,"AST SpaceMobile, Inc. - Class A Common Stock",69
+WDC,44.2,165197790.12,Western Digital Corporation - Common Stock,70
+DDOG,113.4,164814131.9,"Datadog, Inc. - Class A Common Stock",71
+AFRM,58.31,161591866.71,"Affirm Holdings, Inc. - Class A Common Stock",72
+TTWO,208.85,159061219.94,"Take-Two Interactive Software, Inc. - Common Stock",73
+AEP,104.55,156991392.0,"American Electric Power Company, Inc. - Common Stock",74
+AAL,13.45,155293753.79999998,"American Airlines Group, Inc. - Common Stock",75
+DKNG,41.8,154124241.0,DraftKings Inc. - Class A Common Stock,76
+CRDO,46.5,153449444.6,Credo Technology Group Holding Ltd - Ordinary Shares,77
+KDP,33.64,151686696.42000002,Keurig Dr Pepper Inc. - Common Stock,78
+CTAS,204.86,146427862.0,Cintas Corporation - Common Stock,79
+EBAY,66.69,145228883.7,eBay Inc. - Common Stock,80
+BKR,42.9,140837758.4,Baker Hughes Company - Common Stock,81
+TEM,50.26,139678872.76,"Tempus AI, Inc. - Class A Common Stock",82
+EXPE,188.51,139305348.8,"Expedia Group, Inc. - Common Stock",83
+MNST,55.35,137199881.6,Monster Beverage Corporation - Common Stock,84
+MARA,15.09,135982597.0,"MARA Holdings, Inc. - Common Stock",85
+FSLR,131.25,132296725.0,"First Solar, Inc. - Common Stock",86
+NBIS,28.16,131658053.12,Nebius Group N.V. - Class A Ordinary Shares,87
+EXE,98.35,131372112.3,Expand Energy Corporation - Common Stock,88
+PAYX,152.06,130997345.58999999,"Paychex, Inc. - Common Stock",89
+TER,108.54,130440534.53999999,"Teradyne, Inc. - Common Stock",90
+CTSH,83.82,130428362.46,Cognizant Technology Solutions Corporation - Class A Common Stock,91
+DXCM,81.89,130007861.64,"DexCom, Inc. - Common Stock",92
+FAST,74.51,128920778.48,Fastenal Company - Common Stock,93
+CPRT,54.33,127385076.6,"Copart, Inc. - Common Stock",94
+MRNA,34.42,124903158.32000001,"Moderna, Inc. - Common Stock",95
+EXC,43.36,124431899.32,Exelon Corporation - Common Stock,96
+PCAR,105.02,124261286.55,PACCAR Inc. - Common Stock,97
+STX,92.4,124048689.0,Seagate Technology Holdings PLC - Ordinary Shares (Ireland),98
+ODFL,177.02,123900192.44000001,"Old Dominion Freight Line, Inc. - Common Stock",99
+DPZ,481.41,122973008.82000001,Domino's Pizza Inc - Common Stock,100
+GEHC,85.79,120808483.75,GE HealthCare Technologies Inc. - Common Stock,101
+XEL,68.73,117642574.5,Xcel Energy Inc. - Common Stock,102
+SOFI,13.38,115331779.67,"SoFi Technologies, Inc.  - Common Stock",103
+DUOL,293.72,114350670.0,"Duolingo, Inc. - Class A Common Stock",104
+DLTR,69.02,111601260.0,"Dollar Tree, Inc. - Common Stock",105
+IDXX,437.15,111008166.05999999,"IDEXX Laboratories, Inc. - Common Stock",106
+ULTA,351.63,110164162.68,"Ulta Beauty, Inc. - Common Stock",107
+CCEP,84.45,109990382.4,Coca-Cola Europacific Partners plc - Ordinary Shares,108
+ENPH,58.51,108894741.12,"Enphase Energy, Inc. - Common Stock",109
+TSCO,55.0,108705402.72,Tractor Supply Company - Common Stock,110
+SWKS,66.76,108509834.72000001,"Skyworks Solutions, Inc. - Common Stock",111
+RKLB,18.75,108259880.13,Rocket Lab Corporation - Common Stock,112
+NDAQ,79.0,107469226.08000001,"Nasdaq, Inc. - Common Stock",113
+LPLA,339.14,106689856.75999999,LPL Financial Holdings Inc. - Common Stock,114
+GM,47.42,96778814.12,General Motors Company - Common Stock,115
+NTNX,75.3,96326696.7,"Nutanix, Inc. - Class A Common Stock",116
+ALAB,67.7,96305890.3,"Astera Labs, Inc. - Common Stock",117
+HBAN,15.38,95290887.48,Huntington Bancshares Incorporated - Common Stock,118
+VRSK,299.54,95040865.03999999,"Verisk Analytics, Inc. - Common Stock",119
+NTAP,94.1,95038210.05,"NetApp, Inc. - Common Stock",120
+STLD,126.55,94624345.64999999,"Steel Dynamics, Inc. - Common Stock",121
+AKAM,82.4,93145414.95,"Akamai Technologies, Inc. - Common Stock",122
+CDW,171.37,92663210.82,CDW Corporation - Common Stock,123
+BIIB,143.99,91094730.75,Biogen Inc. - Common Stock,124
+Z,74.44,90278226.6,"Zillow Group, Inc. - Class C Capital Stock",125
+NTRA,142.44,89881271.62,"Natera, Inc. - Common Stock",126
+ZM,75.62,87819841.94,"Zoom Communications, Inc. - Class A Common Stock",127
+FTAI,113.13,84980346.5,FTAI Aviation Ltd. - Common Stock,128
+GTLB,58.64,82683770.4,GitLab Inc. - Class A Common Stock,129
+TLN,190.0,81649270.0,Talen Energy Corporation - Common Stock,130
+TXRH,181.04,81090462.74,"Texas Roadhouse, Inc. - Common Stock",131
+TROW,101.2,81033572.4,"T. Rowe Price Group, Inc. - Common Stock",132
+CPB,40.4,80571740.0,The Campbell's Company - Common Stock,133
+UPST,59.86,80383136.39999999,"Upstart Holdings, Inc. - Common stock",134
+CHKP,223.75,80264258.33,Check Point Software Technologies Ltd. - Ordinary Shares,135
+MTCH,31.33,79416364.88000001,"Match Group, Inc. - Common Stock",136
+FOXA,56.2,77671210.08,Fox Corporation - Class A Common Stock,137
+ALGN,173.25,77239874.25,"Align Technology, Inc. - Common Stock",138
+SNDK,48.47,76079895.0,Sandisk Corporation - Common Stock When-Issued,139
+ILMN,85.02,75698112.60000001,"Illumina, Inc. - Common Stock",140
+ZBRA,303.59,75180112.0,Zebra Technologies Corporation - Class A Common Stock,141
+CART,38.68,74765022.0,Maplebear Inc. - Common Stock,142
+CZR,30.5,74587903.92,"Caesars Entertainment, Inc. - Common Stock",143
+GRRR,33.25,74347769.7,Gorilla Technology Group Inc. - Ordinary shares,144
+SBAC,220.79,72815483.64,SBA Communications Corporation - Class A Common Stock,145
+VRSN,240.4,72744618.24,"VeriSign, Inc. - Common Stock",146
+PODD,269.51,71609730.0,Insulet Corporation - Common Stock,147
+COO,90.67,71119584.3,"The Cooper Companies, Inc.  - Common Stock",148
+WTW,333.94,70625040.36,Willis Towers Watson Public Limited Company - Ordinary Shares,149
+MNDY,279.98,70389480.0,monday.com Ltd. - Ordinary Shares,150
+MKTX,197.89,68958966.36,"MarketAxess Holdings, Inc. - Common Stock",151
+WING,226.95,68382680.0,Wingstop Inc. - Common Stock,152
+LNT,63.44,68370240.0,Alliant Energy Corporation - Common Stock,153
+RIVN,11.42,67180070.78,"Rivian Automotive, Inc. - Class A Common Stock",154
+SFM,145.74,66566638.14,"Sprouts Farmers Market, Inc. - Common Stock",155
+NTRS,104.37,65646669.07,Northern Trust Corporation - Common Stock,156
+UTHR,311.69,65645333.4,United Therapeutics Corporation - Common Stock,157
+CELH,25.76,65599153.760000005,"Celsius Holdings, Inc. - Common Stock",158
+WYNN,88.72,65321010.15,"Wynn Resorts, Limited - Common Stock",159
+LSCC,62.13,65311647.0,Lattice Semiconductor Corporation - Common Stock,160
+FFIV,280.02,65084618.36999999,"F5, Inc. - Common Stock",161
+HST,16.08,64734906.800000004,"Host Hotels & Resorts, Inc. - Common Stock",162
+EVRG,66.88,64675702.08,"Evergy, Inc. - Common Stock",163
+HSIC,71.46,64307837.260000005,"Henry Schein, Inc. - Common Stock",164
+JKHY,178.0,63644434.0,"Jack Henry & Associates, Inc. - Common Stock",165
+SAIA,388.01,62912491.2,"Saia, Inc. - Common Stock",166
+NBIX,113.11,62280744.480000004,"Neurocrine Biosciences, Inc. - Common Stock",167
+FLEX,35.01,61982872.5,Flex Ltd. - Ordinary Shares,168
+APA,18.74,61800503.13,APA Corporation - Common Stock,169
+ACGL,91.35,61016181.96,Arch Capital Group Ltd. - Common Stock,170
+PTC,159.96,60061662.0,PTC Inc. - Common Stock,171
+LKQ,42.15,59161234.199999996,LKQ Corporation - Common Stock,172
+CROX,101.22,58194215.87,"Crocs, Inc. - Common Stock",173
+MDGL,334.62,57562584.68000001,"Madrigal Pharmaceuticals, Inc. - Common Stock",174
+PFG,87.06,57399136.96,Principal Financial Group Inc - Common Stock,175
+TRMB,69.2,55772854.650000006,Trimble Inc. - Common Stock,176
+LYFT,12.35,55459626.3,"Lyft, Inc. - Class A Common Stock",177
+LITE,64.95,55059086.47,Lumentum Holdings Inc. - Common Stock,178
+ALGM,26.3,54329278.980000004,"Allegro MicroSystems, Inc. - Common Stock",179
+JBHT,160.16,53073820.8,"J.B. Hunt Transport Services, Inc. - Common Stock",180
+MKSI,85.02,52977159.04,MKS Inc. - Common Stock,181
+DOCU,81.7,52935018.620000005,"DocuSign, Inc. - Common Stock",182
+WIX,188.29,52663649.28,Wix.com Ltd. - Ordinary Shares,183
+OLED,150.87,52453626.8,Universal Display Corporation - Common Stock,184
+SSNC,86.29,52309166.669999994,"SS&C Technologies Holdings, Inc. - Common Stock",185
+CINF,142.1,51880809.36,Cincinnati Financial Corporation - Common Stock,186
+FRPT,95.15,51656537.870000005,"Freshpet, Inc. - Common Stock",187
+ALNY,246.0,51282240.12,"Alnylam Pharmaceuticals, Inc. - Common Stock",188
+POOL,344.18,50877769.26,Pool Corporation - Common Stock,189
+OLLI,103.63,50659252.48,"Ollie's Bargain Outlet Holdings, Inc. - Common Stock",190
+MANH,172.01,50444753.76,"Manhattan Associates, Inc. - Common Stock",191
+CHRD,103.63,49665146.0,Chord Energy Corporation - Common Stock,192
+CG,45.97,49388704.949999996,The Carlyle Group Inc. - Common Stock,193
+WAY,41.92,48503435.98,Waystar Holding Corp. - Common Stock,194
+JAZZ,139.22,48361581.0,Jazz Pharmaceuticals plc - Ordinary Shares,195
+AAON,80.55,47374372.0,"AAON, Inc. - Common Stock",196
+HLT,259.49,47230560.0,Hilton Worldwide Holdings Inc. - Common Stock,197
+INCY,70.01,47020956.32,Incyte Corporation - Common Stock,198
+DBX,26.3,45670449.7,"Dropbox, Inc. - Class A Common Stock",199
+TGTX,35.42,45260203.17,"TG Therapeutics, Inc. - Common Stock",200
+HAS,63.51,45048796.65,"Hasbro, Inc. - Common Stock",201
+LUNR,13.5,45047178.0,"Intuitive Machines, Inc. - Class A Common Stock",202
+EWBC,90.3,44985072.0,"East West Bancorp, Inc. - Common Stock",203
+BMRN,71.19,44927012.339999996,BioMarin Pharmaceutical Inc. - Common Stock,204
+ICLR,185.95,44771410.86,ICON plc - Ordinary Shares,205
+URBN,56.77,44477933.01,"Urban Outfitters, Inc. - Common Stock",206
+LNTH,100.31,43519813.68,"Lantheus Holdings, Inc. - Common Stock",207
+TW,134.5,43311873.93,Tradeweb Markets Inc. - Class A Common Stock,208
+FWONK,92.5,43065740.18,Liberty Media Corporation - Series C Common Stock,209
+RPRX,33.32,42899841.22,Royalty Pharma plc - Class A Ordinary Shares,210
+CHRW,98.35,42743197.96,"C.H. Robinson Worldwide, Inc. - Common Stock",211
+INSM,76.29,42355061.730000004,Insmed Incorporated - Common Stock,212
+GEN,27.55,41612335.480000004,Gen Digital Inc. - Common Stock,213
+NXST,172.96,40461962.63,"Nexstar Media Group, Inc. - Common Stock",214
+SIRI,23.77,39999375.72,SiriusXM Holdings Inc. - Common Stock,215
+MEDP,327.0,39823314.64,"Medpace Holdings, Inc. - Common Stock",216
+SRPT,104.94,39162767.15,"Sarepta Therapeutics, Inc. - Common Stock",217
+FIVE,84.9,38942305.92,"Five Below, Inc. - Common Stock",218
+AGNC,10.29,38471849.64,AGNC Investment Corp. - Common Stock,219
+REG,76.45,38328806.25,Regency Centers Corporation - Common Stock,220
+CASY,404.82,37895378.22,"Caseys General Stores, Inc. - Common Stock",221
+NWSA,28.14,37725997.86,News Corporation - Class A Common Stock,222
+PCVX,72.62,37658553.19,"Vaxcyte, Inc. - Common Stock",223
+HQY,102.99,36818822.25,"HealthEquity, Inc. - Common Stock",224
+VNOM,42.88,36556272.0,"Viper Energy, Inc.  - Class A Common Stock",225
+TTEK,29.16,36047471.46,"Tetra Tech, Inc. - Common Stock",226
+EXEL,38.58,35926970.94,"Exelixis, Inc. - Common Stock",227
+SAIC,102.16,35908183.63,Science Applications International Corporation - Common Stock,228
+KMB,142.43,35073978.39,Kimberly-Clark Corporation - Common Stock,229
+PENN,20.02,34900105.24,"PENN Entertainment, Inc. - Common Stock",230
+WSC,30.15,34710533.46,WillScot Holdings Corporation - Class A Common Stock,231
+BRKR,48.41,34697511.22,Bruker Corporation - Common Stock,232
+BBIO,33.18,34549139.52,"BridgeBio Pharma, Inc. - Common Stock",233
+UMBF,103.95,34357034.25,UMB Financial Corporation - Common Stock,234
+NXT,42.38,34224053.760000005,Nextpower Inc. - Common Stock,235
+ERIE,447.07,33933232.5,Erie Indemnity Company - Class A Common Stock,236
+ZION,51.14,33374828.76,Zions Bancorporation N.A. - Common Stock,237
+AVAV,135.33,33296334.5,"AeroVironment, Inc. - Common Stock",238
+IDCC,209.52,33073035.84,"InterDigital, Inc. - Common Stock",239
+SLM,29.22,32909854.380000003,SLM Corporation - Common Stock,240
+MIDD,160.18,32881879.47,The Middleby Corporation - Common Stock,241
+NDSN,209.32,32825350.0,Nordson Corporation - Common Stock,242
+MTSI,111.11,32583809.279999997,"MACOM Technology Solutions Holdings, Inc. - Common Stock",243
+VKTX,28.37,32564254.8,"Viking Therapeutics, Inc. - Common Stock",244
+ROOT,134.75,32281524.27,"Root, Inc. - Common Stock",245
+HALO,59.53,32220781.02,"Halozyme Therapeutics, Inc. - Common Stock",246
+RGEN,154.36,32213533.22,Repligen Corporation - Common Stock,247
+COLM,83.77,31961166.16,Columbia Sportswear Company - Common Stock,248
+MMYT,91.67,31893901.3,MakeMyTrip Limited - Ordinary Shares,249
+ACHC,30.46,31781244.54,"Acadia Healthcare Company, Inc. - Common Stock",250
+STRL,120.11,31743704.919999998,"Sterling Infrastructure, Inc. - Common Stock",251
+WEN,14.95,31647834.080000002,Wendy's Company (The) - Common Stock,252
+FOX,52.66,31221000.200000003,Fox Corporation - Class B Common Stock,253
+WWD,178.28,31067162.53,"Woodward, Inc. - Common Stock",254
+GLNG,35.72,31034078.0,Golar LNG Limited - Common Shares,255
+GH,40.74,30795913.439999998,"Guardant Health, Inc. - Common Stock",256
+PCTY,199.04,30607643.880000003,Paylocity Holding Corporation - Common Stock,257
+CALM,86.01,30534347.1,"Cal-Maine Foods, Inc. - Common Stock",258
+ADMA,17.04,30375424.900000002,ADMA Biologics Inc - Common Stock,259
+SMTC,36.12,30269743.349999998,Semtech Corporation - Common Stock,260
+POWL,158.0,30200727.04,"Powell Industries, Inc. - Common Stock",261
+GLPI,50.03,30088814.759999998,"Gaming and Leisure Properties, Inc. - Common Stock",262
+ASO,48.54,29516057.58,"Academy Sports and Outdoors, Inc. - Common Stock",263
+GFS,38.24,29433209.9,GlobalFoundries Inc. - Ordinary Share,264
+CAKE,50.3,29398287.7,The Cheesecake Factory Incorporated - Common Stock,265
+SEIC,76.28,29168393.3,SEI Investments Company - Common Stock,266
+NSIT,153.72,28925184.96,"Insight Enterprises, Inc. - Common Stock",267
+AAOI,17.97,28717335.700000003,"Applied Optoelectronics, Inc. - Common Stock",268
+WMG,33.36,28446417.999999996,Warner Music Group Corp. - Class A Common Stock,269
+PARA,11.51,28318526.88,"Parabolic Technologies, Inc. - Class A Common Stock",270
+BZ,17.23,28193156.09,KANZHUN LIMITED - American Depository Shares,271
+MAT,20.67,28026890.88,"Mattel, Inc. - Common Stock",272
+LECO,198.47,27802026.45,"Lincoln Electric Holdings, Inc. - Common Shares",273
+HLNE,149.28,27748196.799999997,Hamilton Lane Incorporated - Class A Common Stock,274
+MMSI,101.89,27686900.7,"Merit Medical Systems, Inc. - Common Stock",275
+SITM,174.84,27003513.48,SiTime Corporation - Common Stock,276
+LAMR,124.41,26638827.94,Lamar Advertising Company - Class A Common Stock,277
+BPOP,94.61,26500782.22,"Popular, Inc. - Common Stock",278
+TPG,50.09,26202079.0,TPG Inc. - Class A Common Stock,279
+MORN,297.03,26164730.64,"Morningstar, Inc. - Common Stock",280
+CWST,112.47,25928946.27,"Casella Waste Systems, Inc. - Class A Common Stock",281
+NVMI,226.02,25914838.76,Nova Ltd. - Ordinary Shares,282
+CVLT,164.21,25716583.240000002,"Commvault Systems, Inc. - Common Stock",283
+AMBA,55.35,25655881.65,"Ambarella, Inc. - Ordinary Shares",284
+INOD,50.74,25565083.49,Innodata Inc. - Common Stock,285
+CORT,55.49,25523811.3,Corcept Therapeutics Incorporated - Common Stock,286
+GLBE,40.2,25485285.080000002,Global-E Online Ltd. - ordinary shares,287
+LOGI,97.55,25133618.0,Logitech International S.A. - Registered Shares,288
+ALKS,34.53,24580881.36,Alkermes plc - Ordinary Shares,289
+ONB,22.15,24542626.81,Old National Bancorp - Common Stock,290
+TWST,39.78,24478441.96,Twist Bioscience Corporation - Common Stock,291
+LINE,61.29,24220622.95,"Lineage, Inc. - Common Stock",292
+WFRD,54.78,24034473.400000002,Weatherford International Corp - Common Stock,293
+RELY,22.0,24008033.5,"Remitly Global, Inc. - Common stock",294
+APPF,220.11,23763295.71,"AppFolio, Inc. - Class A Common Stock",295
+KTOS,26.89,23636005.16,"Kratos Defense & Security Solutions, Inc. - Common Stock",296
+ITRI,106.52,23597917.11,"Itron, Inc. - Common Stock",297
+VRNS,41.5,23472342.400000002,"Varonis Systems, Inc. - Common Stock",298
+PI,92.37,23469705.060000002,"Impinj, Inc. - Common Stock",299
+OZK,45.77,23445933.36,Bank OZK - Common Stock,300
+OSIS,184.17,23375593.08,"OSI Systems, Inc. - Common Stock",301
+PEGA,77.0,23142812.0,Pegasystems Inc. - Common Stock,302
+FIVN,33.75,22761685.220000003,"Five9, Inc. - Common Stock",303
+OPCH,34.12,22756907.24,"Option Care Health, Inc. - Common Stock",304
+PPC,53.91,22722094.619999997,Pilgrim's Pride Corporation - Common Stock,305
+CHDN,113.2,22673323.53,"Churchill Downs, Incorporated - Common Stock",306
+WTFC,115.76,22352907.92,Wintrust Financial Corporation - Common Stock,307
+BSY,43.01,22338877.88,"Bentley Systems, Incorporated - Class B Common Stock",308
+RGLD,150.18,22323818.86,"Royal Gold, Inc. - Common Stock",309
+ROIV,10.6,22255049.04,Roivant Sciences Ltd. - Common Shares,310
+EXLS,47.46,22091394.0,"ExlService Holdings, Inc. - Common Stock",311
+VERX,32.6,22038835.0,"Vertex, Inc. - Class A Common Stock",312
+ZG,73.85,21972221.25,"Zillow Group, Inc. - Class A Common Stock",313
+DOX,87.84,21879714.240000002,Amdocs Limited - Ordinary Shares,314
+CAR,74.9,21312492.26,"Avis Budget Group, Inc. - Common Stock",315
+CGNX,32.47,21238073.439999998,Cognex Corporation - Common Stock,316
+GNTX,24.62,21229998.34,Gentex Corporation - Common Stock,317
+FTDR,42.05,21092700.5,"Frontdoor, Inc. - Common Stock",318
+XP,14.35,21089855.43,XP Inc. - Class A Common Stock,319
+LSTR,155.36,21019046.560000002,"Landstar System, Inc. - Common Stock",320
+PTGX,39.02,21015224.86,"Protagonist Therapeutics, Inc. - Common Stock",321
+RVMD,39.21,20870530.8,"Revolution Medicines, Inc. - Common Stock",322
+DAVE,90.0,20727539.0,Dave Inc.  - Class A Common Stock,323
+KRYS,175.22,20722743.74,"Krystal Biotech, Inc. - Common Stock",324
+PRCT,61.75,20604925.25,PROCEPT BioRobotics Corporation - Common Stock,325
+UFPI,106.29,20597088.78,"UFP Industries, Inc. - Common Stock",326
+IONS,33.75,20557588.299999997,"Ionis Pharmaceuticals, Inc. - Common Stock",327
+RDNT,51.74,20167731.299999997,"RadNet, Inc. - Common Stock",328
+TENB,37.65,20140527.419999998,"Tenable Holdings, Inc. - Common Stock",329
+HUT,14.16,20112517.66,Hut 8 Corp. - Common Stock,330
+CRSP,43.97,20108555.76,CRISPR Therapeutics AG - Common Shares,331
+CRUS,103.21,20059379.549999997,"Cirrus Logic, Inc. - Common Stock",332
+CYTK,43.43,19941470.39,"Cytokinetics, Incorporated - Common Stock",333
+PZZA,45.54,19636371.12,"Papa John's International, Inc. - Common Stock",334
+TMDX,67.5,19579320.0,"TransMedics Group, Inc. - Common Stock",335
+PGNY,21.52,19438165.89,"Progyny, Inc. - Common Stock",336
+AMKR,20.4,19222223.35,"Amkor Technology, Inc. - Common Stock",337
+XRAY,16.26,18516835.740000002,DENTSPLY SIRONA Inc. - Common Stock,338
+TRI,176.0,18328871.27,Thomson Reuters Corp - Common Shares,339
+BRZE,35.79,18295520.98,"Braze, Inc. - Class A Common Stock",340
+WGS,98.01,18244953.54,GeneDx Holdings Corp. - Class A Common Stock,341
+IPGP,62.58,18024229.02,IPG Photonics Corporation - Common Stock,342
+TBBK,51.58,17917189.86,"The Bancorp, Inc. - Common Stock",343
+AXSM,125.1,17899433.099999998,"Axsome Therapeutics, Inc. - Common Stock",344
+SLAB,136.92,17885448.84,"Silicon Laboratories, Inc. - Common Stock",345
+SEDG,15.6,17819939.97,"SolarEdge Technologies, Inc. - Common Stock",346
+SMMT,19.15,17619447.419999998,Summit Therapeutics Inc.  - Common Stock,347
+ENSG,129.97,17612388.64,"The Ensign Group, Inc. - Common Stock",348
+BHF,54.96,17538858.009999998,"Brighthouse Financial, Inc. - Common Stock",349
+CARG,31.87,17518694.46,"CarGurus, Inc. - Class A Common Stock",350
+IRTC,107.29,16997753.43,"iRhythm Holdings, Inc.  - Common Stock",351
+ACMR,26.64,16990003.830000002,"ACM Research, Inc. - Class A Common Stock",352
+AVT,49.09,16944169.62,"Avnet, Inc. - Common Stock",353
+CBRL,41.7,16857692.05,"Cracker Barrel Old Country Store, Inc. - Common Stock",354
+CBSH,62.75,16582446.859999998,"Commerce Bancshares, Inc. - Common Stock",355
+VCYT,33.13,16579063.17,"Veracyte, Inc. - Common Stock",356
+NCNO,30.35,16517418.96,"nCino, Inc. - Common Stock",357
+SHOO,29.43,16338112.89,"Steven Madden, Ltd. - Common Stock",358
+ALGT,63.01,16337256.21,Allegiant Travel Company - Common Stock,359
+SBRA,16.81,16287297.600000001,"Sabra Health Care REIT, Inc. - Common Stock",360
+RMBS,53.3,16238438.93,"Rambus, Inc. - Common Stock",361
+LFUS,217.68,16115301.44,"Littelfuse, Inc. - Common Stock",362
+ACIW,53.7,16007157.0,"ACI Worldwide, Inc. - Common Stock",363
+ASND,154.35,15842741.31,Ascendis Pharma A/S - Ordinary Share,364
+BTDR,11.6,15835786.260000002,Bitdeer Technologies Group - Ordinary Shares,365
+FRSH,16.36,15770565.559999999,Freshworks Inc. - Class A Common Stock,366
+CACC,480.66,15746838.620000001,Credit Acceptance Corporation - Common Stock,367
+PTCT,52.8,15676870.0,"PTC Therapeutics, Inc. - Common Stock",368
+TRIP,13.97,15672914.36,"TripAdvisor, Inc. - Common Stock",369
+SKYW,91.19,15559314.0,"SkyWest, Inc. - Common Stock",370
+BEAM,26.26,15527059.59,Beam Therapeutics Inc. - Common Stock,371
+HWC,53.69,15405754.91,Hancock Whitney Corporation - Common Stock,372
+GRAL,36.31,15378518.979999999,"GRAIL, Inc. - Common Stock",373
+COLB,25.25,15309906.04,"Columbia Banking System, Inc. - Common Stock",374
+SNEX,118.2,15261327.9,StoneX Group Inc. - Common Stock,375
+QLYS,129.7,15178508.8,"Qualys, Inc. - Common Stock",376
+DJT,22.57,15114409.200000001,Trump Media & Technology Group Corp. - Common Stock,377
+DORM,130.25,14943191.75,"Dorman Products, Inc. - Common Stock",378
+ACLS,58.3,14913588.5,"Axcelis Technologies, Inc. - Common Stock",379
+VITL,31.5,14829192.0,"Vital Farms, Inc. - Common Stock",380
+FCFS,113.76,14662136.14,"FirstCash Holdings, Inc. - Common Stock",381
+NNE,27.39,14649118.26,Nano Nuclear Energy Inc. - common stock,382
+MYRG,120.71,14631877.8,"MYR Group, Inc. - Common Stock",383
+VRRM,21.7,14532191.040000001,Verra Mobility Corporation - Class A Common Stock,384
+ALHC,15.46,14461912.5,"Alignment Healthcare, Inc. - Common Stock",385
+CHEF,61.76,14408481.17,"The Chefs' Warehouse, Inc. - Common Stock",386
+EXPO,83.25,14267836.100000001,"Exponent, Inc. - Common Stock",387
+MBLY,14.85,14250581.89,Mobileye Global Inc. - Class A Common Stock,388
+ROAD,68.95,13988036.22,"Construction Partners, Inc. - Common Stock",389
+CCOI,71.26,13974548.24,"Cogent Communications Holdings, Inc. - Common Stock",390
+INTA,63.24,13856434.4,"Intapp, Inc. - Common Stock",391
+ICUI,143.3,13661648.8,"ICU Medical, Inc. - Common Stock",392
+SRRK,36.14,13646759.28,Scholar Rock Holding Corporation - Common Stock,393
+GO,11.53,13644170.5,Grocery Outlet Holding Corp. - Common Stock,394
+SEZL,260.0,13640999.27,Sezzle Inc. - Common Stock,395
+SYNA,63.61,13587811.2,Synaptics Incorporated - Common Stock,396
+RNA,29.55,13573593.959999999,"Atrium Therapeutics, Inc. - Common Stock",397
+MGNI,14.54,13548376.95,"Magnite, Inc. - Common Stock",398
+STEP,55.26,13543407.0,StepStone Group Inc. - Class A Common Stock,399
+TIGO,27.03,13542618.870000001,Millicom International Cellular S.A. - Common Stock,400

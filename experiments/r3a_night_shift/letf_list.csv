@@ -1,0 +1,194 @@
+ticker,underlying,L,abs_L2_minus_L,listing,name,source,launch_or_first_bar
+AALG,AAL,2.0,2.0,Nasdaq,Leverage Shares 2X Long AAL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-07-11
+AAOG,AAOI,2.0,2.0,Cboe BZX,Leverage Shares 2X Long AAOI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AAOX,AAOI,2.0,2.0,Cboe BZX,Tradr 2X Long AAOI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AAOZ,AAOI,-2.0,6.0,Cboe BZX,Tradr 2X Short AAOI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AAPB,AAPL,2.0,2.0,Nasdaq,GraniteShares 2x Long AAPL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AAPD,AAPL,-1.0,2.0,Nasdaq,Direxion Daily AAPL Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AAPE,AAPL,2.0,2.0,Cboe BZX,Leverage Shares 2X Long AAPL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AAPU,AAPL,2.0,2.0,Nasdaq,Direxion Daily AAPL Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+IOSX,AAPL,2.0,2.0,Cboe BZX,Corgi AAPL 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ACLZ,ACLS,2.0,2.0,Cboe BZX,Corgi ACLS 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ACMM,ACMR,2.0,2.0,Cboe BZX,Corgi ACMR 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ADBG,ADBE,2.0,2.0,Nasdaq,Leverage Shares 2X Long ADBE Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-21
+ADBU,ADBE,2.0,2.0,NYSE Arca,Direxion Daily ADBE Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ADIU,ADI,2.0,2.0,Cboe BZX,Leverage Shares 2X Long ADI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AKAL,AKAM,2.0,2.0,Cboe BZX,T-REX 2X Long AKAM Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ALA,ALAB,2.0,2.0,Cboe BZX,Corgi ALAB 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+LABX,ALAB,2.0,2.0,Cboe BZX,Tradr 2X Long ALAB Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-08-12
+AMA,AMAT,2.0,2.0,Nasdaq,Defiance Daily Target 2X Long AMAT ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMAU,AMAT,2.0,2.0,Cboe BZX,Leverage Shares 2X Long AMAT Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+APMI,AMAT,2.0,2.0,Cboe BZX,Corgi AMAT 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMDC,AMD,2.0,2.0,Cboe BZX,Corgi AMD 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMDD,AMD,-1.0,2.0,Nasdaq,Direxion Daily AMD Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-02-12
+AMDG,AMD,2.0,2.0,Nasdaq,Leverage Shares 2X Long AMD Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AMDL,AMD,2.0,2.0,Nasdaq,GraniteShares 2x Long AMD Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AMUU,AMD,2.0,2.0,Nasdaq,Direxion Daily AMD Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-02-12
+DAMD,AMD,-2.0,6.0,NYSE Arca,Defiance Daily Target 2X Short AMD ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-14
+AMKL,AMKR,2.0,2.0,Cboe BZX,Defiance Daily Target 2X Long AMKR ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMKX,AMKR,2.0,2.0,Cboe BZX,Corgi AMKR 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMAA,AMZN,2.0,2.0,Cboe BZX,Corgi AMZN 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMZD,AMZN,-1.0,2.0,Nasdaq,Direxion Daily AMZN Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AMZG,AMZN,2.0,2.0,Cboe BZX,Leverage Shares 2X Long AMZN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMZO,AMZN,-2.0,6.0,Cboe BZX,Tradr 2X Short AMZN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AMZU,AMZN,2.0,2.0,Nasdaq,Direxion Daily AMZN Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AMZZ,AMZN,2.0,2.0,Nasdaq,GraniteShares 2x Long AMZN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+APPC,APP,2.0,2.0,Cboe BZX,Corgi APP 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+APPX,APP,2.0,2.0,Nasdaq,Tradr 2X Long APP Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-04-25
+ASTG,ASTS,2.0,2.0,Cboe BZX,Leverage Shares 2X Long ASTS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ASTT,ASTS,2.0,2.0,Cboe BZX,Corgi ASTS 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ASTX,ASTS,2.0,2.0,Cboe BZX,Tradr 2X Long ASTS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-07-11
+ASTY,ASTS,2.0,2.0,Cboe BZX,Defiance Daily Target 2X Long ASTS ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AVXX,AVAV,2.0,2.0,Nasdaq,Defiance Daily Target 2x Long AVAV ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-10-24
+AVGC,AVGO,2.0,2.0,Cboe BZX,Corgi AVGO 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+AVGG,AVGO,2.0,2.0,Nasdaq,Leverage Shares 2X Long AVGO Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-05-16
+AVGU,AVGO,2.0,2.0,Nasdaq,GraniteShares 2x Long AVGO Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-07-15
+AVGX,AVGO,2.0,2.0,Nasdaq,Defiance Daily Target 2X Long AVGO ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AVL,AVGO,2.0,2.0,Nasdaq,Direxion Daily AVGO Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+AVS,AVGO,-1.0,2.0,Nasdaq,Direxion Daily AVGO Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+BTDL,BTDR,2.0,2.0,Nasdaq,GraniteShares 2x Long BTDR Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CARX,CART,2.0,2.0,Cboe BZX,Corgi CART 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CDNG,CDNS,2.0,2.0,Cboe BZX,Leverage Shares 2X Long CDNS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CEGX,CEG,2.0,2.0,Cboe BZX,Tradr 2X Long CEG Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-07-11
+COIG,COIN,2.0,2.0,Nasdaq,Leverage Shares 2X Long COIN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-14
+COIX,COIN,2.0,2.0,Cboe BZX,Corgi COIN 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CONI,COIN,-2.0,6.0,Nasdaq,GraniteShares 2x Short COIN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+CONL,COIN,2.0,2.0,Nasdaq,GraniteShares 2x Long COIN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+CONX,COIN,2.0,2.0,Nasdaq,Direxion Daily COIN Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-19
+CRD,CRDO,2.0,2.0,Cboe BZX,Corgi CRDO 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CRDU,CRDO,2.0,2.0,Cboe BZX,Tradr 2X Long CRDO Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-09-16
+CRUC,CRUS,2.0,2.0,Cboe BZX,Corgi CRUS 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CRWC,CRWD,2.0,2.0,Cboe BZX,Corgi CRWD 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+CRWL,CRWD,2.0,2.0,Nasdaq,GraniteShares 2x Long CRWD Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+CSCL,CSCO,2.0,2.0,Nasdaq,Direxion Daily CSCO Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-25
+CSCS,CSCO,-1.0,2.0,Nasdaq,Direxion Daily CSCO Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-25
+DJTU,DJT,2.0,2.0,Cboe BZX,T-REX 2X Long DJT Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-04
+DUOG,DUOL,2.0,2.0,Nasdaq,Leverage Shares 2X Long DUOL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-12-11
+ENTL,ENTG,2.0,2.0,Cboe BZX,Leverage Shares 2X Long ENTG Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+FLEL,FLEX,2.0,2.0,Cboe BZX,Leverage Shares 2X Long FLEX Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+GFSG,GFS,2.0,2.0,Cboe BZX,Leverage Shares 2X Long GFS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+GGLL,GOOGL,2.0,2.0,Nasdaq,Direxion Daily GOOGL Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+GGLS,GOOGL,-1.0,2.0,Nasdaq,Direxion Daily GOOGL Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+GOGL,GOOGL,2.0,2.0,Cboe BZX,Corgi GOOGL 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+GOOL,GOOGL,2.0,2.0,Cboe BZX,Leverage Shares 2X Long GOOGL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+GOU,GOOGL,2.0,2.0,Nasdaq,GraniteShares 2x Long GOOGL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-12-02
+HODU,HOOD,2.0,2.0,Nasdaq,Direxion Daily HOOD Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-19
+HOOC,HOOD,2.0,2.0,Cboe BZX,Corgi HOOD 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+HOOG,HOOD,2.0,2.0,Nasdaq,Leverage Shares 2X Long HOOD Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-21
+HOOX,HOOD,2.0,2.0,Nasdaq,Defiance Daily Target 2X Long HOOD ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-19
+ROBN,HOOD,2.0,2.0,Cboe BZX,T-Rex 2X Long HOOD Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+HUTG,HUT,2.0,2.0,Nasdaq,Leverage Shares 2X Long HUT Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-01-13
+INT,INTC,2.0,2.0,Cboe BZX,Corgi INTC 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+INTW,INTC,2.0,2.0,Nasdaq,GraniteShares 2x Long INTC Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-02-13
+LINT,INTC,2.0,2.0,Nasdaq,Direxion Daily INTC Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-19
+KTUP,KTOS,2.0,2.0,Cboe BZX,T-REX 2X Long KTOS Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-09-16
+LITC,LITE,2.0,2.0,Cboe BZX,Corgi LITE 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+LITG,LITE,2.0,2.0,Cboe BZX,Leverage Shares 2X Long LITE Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+LITU,LITE,2.0,2.0,Cboe BZX,T-REX 2X Long LITE Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+LITX,LITE,2.0,2.0,Cboe BZX,Tradr 2X Long LITE Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-01-27
+LITZ,LITE,-2.0,6.0,Cboe BZX,Tradr 2X Short LITE Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+LRCC,LRCX,2.0,2.0,Cboe BZX,Corgi LRCX 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+LRCU,LRCX,2.0,2.0,Cboe BZX,Tradr 2X Long LRCX Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-08-19
+LULG,LULU,2.0,2.0,Nasdaq,Leverage Shares 2X Long LULU Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-05
+LUNL,LUNR,2.0,2.0,Cboe BZX,Defiance Daily Target 2X Long LUNR ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-01-13
+MHX,MARA,2.0,2.0,Cboe BZX,Corgi MARA 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MRAL,MARA,2.0,2.0,Nasdaq,GraniteShares 2x Long MARA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-07
+MCHG,MCHP,2.0,2.0,Cboe BZX,Leverage Shares 2X Long MCHP Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MCHU,MCHP,2.0,2.0,Cboe BZX,Tradr 2X Long MCHP Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MNSX,MNST,2.0,2.0,Cboe BZX,Corgi MNST 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MRNX,MRNA,2.0,2.0,NYSE Arca,Defiance Daily Target 2X Long MRNA ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-02-04
+MRVQ,MRVL,-2.0,6.0,Cboe BZX,Tradr 2X Short MRVL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MRVU,MRVL,2.0,2.0,Nasdaq,Direxion Daily MRVL Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-02-11
+MRVX,MRVL,2.0,2.0,Cboe BZX,Corgi MRVL 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MVLL,MRVL,2.0,2.0,Nasdaq,GraniteShares 2x Long MRVL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-07
+MSFC,MSFT,2.0,2.0,Cboe BZX,Corgi MSFT 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MSFD,MSFT,-1.0,2.0,Nasdaq,Direxion Daily MSFT Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MSFL,MSFT,2.0,2.0,Nasdaq,GraniteShares 2x Long MSFT Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MSFU,MSFT,2.0,2.0,Nasdaq,Direxion Daily MSFT Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MSTC,MSTR,2.0,2.0,Cboe BZX,Corgi MSTR 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MSTP,MSTR,2.0,2.0,Nasdaq,GraniteShares 2x Long MSTR Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-10
+MSTU,MSTR,2.0,2.0,Cboe BZX,T-Rex 2X Long MSTR Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MSTX,MSTR,2.0,2.0,Nasdaq,Defiance Daily Target 2x Long MSTR ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MSTZ,MSTR,-2.0,6.0,Cboe BZX,T-Rex 2X Inverse MSTR Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+SMST,MSTR,-2.0,6.0,Nasdaq,Defiance Daily Target 2x Short MSTR ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MTSG,MTSI,2.0,2.0,Cboe BZX,Leverage Shares 2X Long MTSI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MIC,MU,2.0,2.0,Cboe BZX,Corgi MU 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MUD,MU,-1.0,2.0,Nasdaq,Direxion Daily MU Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MUG,MU,2.0,2.0,Cboe BZX,Leverage Shares 2X Long MU Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+MULL,MU,2.0,2.0,Nasdaq,GraniteShares 2x Long MU Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MUU,MU,2.0,2.0,Nasdaq,Direxion Daily MU Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+MUZ,MU,-2.0,6.0,NYSE Arca,Defiance Daily Target 2X Short MU ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+NBIC,NBIS,2.0,2.0,Cboe BZX,Corgi NBIS 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+NBIG,NBIS,2.0,2.0,Nasdaq,Leverage Shares 2X Long NBIS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-10-27
+NBIL,NBIS,2.0,2.0,Nasdaq,GraniteShares 2x Long NBIS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-10-07
+NBIZ,NBIS,-2.0,6.0,Cboe BZX,Tradr 2X Short NBIS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-01-22
+NEBX,NBIS,2.0,2.0,Cboe BZX,Tradr 2X Long NBIS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-09-09
+NTAL,NTAP,2.0,2.0,Nasdaq,GraniteShares 2x Long NTAP Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+NVC,NVDA,2.0,2.0,Cboe BZX,Corgi NVDA 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+NVD,NVDA,-2.0,6.0,Nasdaq,GraniteShares 2x Short NVDA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+NVDD,NVDA,-1.0,2.0,Nasdaq,Direxion Daily NVDA Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+NVDG,NVDA,2.0,2.0,Nasdaq,Leverage Shares 2X Long NVDA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+NVDL,NVDA,2.0,2.0,Nasdaq,GraniteShares 2x Long NVDA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+NVDS,NVDA,-1.5,3.75,Nasdaq,Tradr 1.5X Short NVDA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+NVDU,NVDA,2.0,2.0,Nasdaq,Direxion Daily NVDA Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+NXPG,NXPI,2.0,2.0,Cboe BZX,Leverage Shares 2X Long NXPI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+OKTG,OKTA,2.0,2.0,Nasdaq,Leverage Shares 2X Long OKTA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-17
+ONG,ON,2.0,2.0,Cboe BZX,Leverage Shares 2X Long ON Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+ONX,ON,2.0,2.0,Cboe BZX,Tradr 2X Long ON Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+PALD,PANW,-1.0,2.0,Nasdaq,Direxion Daily PANW Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-26
+PALU,PANW,2.0,2.0,Nasdaq,Direxion Daily PANW Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-26
+PANG,PANW,2.0,2.0,Nasdaq,Leverage Shares 2X Long PANW Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-21
+PLTD,PLTR,-1.0,2.0,Nasdaq,Direxion Daily PLTR Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+PLTG,PLTR,2.0,2.0,Nasdaq,Leverage Shares 2X Long PLTR Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-04-25
+PLTL,PLTR,2.0,2.0,Cboe BZX,Corgi PLTR 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+PLTU,PLTR,2.0,2.0,Nasdaq,Direxion Daily PLTR Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+PLTZ,PLTR,-2.0,6.0,Nasdaq,Defiance Daily Target 2x Short PLTR ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-06
+PTIR,PLTR,2.0,2.0,Nasdaq,GraniteShares 2x Long PLTR Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+PYPG,PYPL,2.0,2.0,Nasdaq,Leverage Shares 2X Long PYPL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-04-04
+PYPU,PYPL,2.0,2.0,NYSE Arca,Direxion Daily PYPL Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+QCMD,QCOM,-1.0,2.0,Nasdaq,Direxion Daily QCOM Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-25
+QCML,QCOM,2.0,2.0,Nasdaq,GraniteShares 2x Long QCOM Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-02-13
+QCMU,QCOM,2.0,2.0,Nasdaq,Direxion Daily QCOM Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-25
+RIVC,RIVN,2.0,2.0,Cboe BZX,Corgi RIVN 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+RVNL,RIVN,2.0,2.0,Nasdaq,GraniteShares 2x Long RIVN Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-04-22
+RKLX,RKLB,2.0,2.0,Nasdaq,Defiance Daily Target 2X Long RKLB ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-03-13
+RKX,RKLB,2.0,2.0,Cboe BZX,Corgi RKLB 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+RMBC,RMBS,2.0,2.0,Cboe BZX,Corgi RMBS 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+RMBX,RMBS,2.0,2.0,Cboe BZX,Tradr 2X Long RMBS Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SHPU,SHOP,2.0,2.0,Nasdaq,Direxion Daily SHOP Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-08-06
+SITX,SITM,2.0,2.0,Cboe BZX,Tradr 2X Long SITM Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SMCC,SMCI,2.0,2.0,Cboe BZX,Corgi SMCI 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-08-20
+SMCL,SMCI,2.0,2.0,Nasdaq,GraniteShares 2x Long SMCI Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+SMCX,SMCI,2.0,2.0,Nasdaq,Defiance Daily Target 2X Long SMCI ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+SMCZ,SMCI,-2.0,6.0,Nasdaq,Defiance Daily Target 2X Short SMCI ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-04-01
+SMTG,SMTC,2.0,2.0,Cboe BZX,Leverage Shares 2X Long SMTC Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SNDC,SNDK,2.0,2.0,Cboe BZX,Corgi SNDK 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SNDG,SNDK,2.0,2.0,Cboe BZX,Leverage Shares 2X Long SNDK Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SNDQ,SNDK,-2.0,6.0,Cboe BZX,Tradr 2X Short SNDK Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SNDU,SNDK,2.0,2.0,Cboe BZX,T-REX 2X Long SNDK Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SNXX,SNDK,2.0,2.0,Cboe BZX,Tradr 2X Long SNDK Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-01-27
+SOFA,SOFI,2.0,2.0,Nasdaq,Direxion Daily SOFI Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-02-11
+SOFC,SOFI,2.0,2.0,Cboe BZX,Corgi SOFI 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+SOFX,SOFI,2.0,2.0,Nasdaq,Defiance Daily Target 2X Long SOFI ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+STLL,STRL,2.0,2.0,Cboe BZX,Leverage Shares 2X Long STRL Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+STXL,STX,2.0,2.0,Cboe BZX,Defiance Daily Target 2x Long STX ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+STXU,STX,2.0,2.0,Cboe BZX,Leverage Shares 2X Long STX Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+STXX,STX,2.0,2.0,Cboe BZX,Tradr 2X Long STX Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+TEMC,TEM,2.0,2.0,Cboe BZX,Corgi TEM 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+TEMT,TEM,2.0,2.0,Cboe BZX,Tradr 2X Long TEM Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-05-13
+TERC,TER,2.0,2.0,Cboe BZX,Corgi TER 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+TERG,TER,2.0,2.0,Nasdaq,Leverage Shares 2X Long TER Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-11-17
+TESC,TSLA,2.0,2.0,Cboe BZX,Corgi TSLA 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+TSDD,TSLA,-2.0,6.0,Nasdaq,GraniteShares 2x Short TSLA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TSL,TSLA,1.25,0.3125,Nasdaq,GraniteShares 1.25x Long TSLA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TSLG,TSLA,2.0,2.0,Nasdaq,Leverage Shares 2X Long TSLA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TSLL,TSLA,2.0,2.0,Nasdaq,Direxion Daily TSLA Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TSLQ,TSLA,-2.0,6.0,Nasdaq,Tradr 2X Short TSLA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TSLR,TSLA,2.0,2.0,Nasdaq,GraniteShares 2x Long TSLA Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TSLS,TSLA,-1.0,2.0,Nasdaq,Direxion Daily TSLA Bear 1X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-01-31
+TTDU,TTD,2.0,2.0,Cboe BZX,T-REX 2X Long TTD Daily Target ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-09-17
+TXNU,TXN,2.0,2.0,NYSE Arca,Direxion Daily TXN Bull 2X ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+UPSC,UPST,2.0,2.0,Cboe BZX,Corgi UPST 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+UPSX,UPST,2.0,2.0,Cboe BZX,Tradr 2X Long UPST Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2025-06-10
+WDCC,WDC,2.0,2.0,Cboe BZX,Corgi WDC 2x Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",
+WDCX,WDC,2.0,2.0,Cboe BZX,Tradr 2X Long WDC Daily ETF,"nasdaqtrader.com symbol directory (nasdaqlisted.txt / otherlisted.txt), 2026-12-13",2026-01-27

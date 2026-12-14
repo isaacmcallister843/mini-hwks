@@ -31,7 +31,7 @@ from .hawkes import LogSizeMarks, MultiScaleHawkes, UnitMarks
 from .toxicity import (CostModel, DayData, HawkesFlowScorer, InsideSpreadQuoter,
                        TradeImbalanceScorer, WalkForwardStudy, add_markouts, prepare_day)
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     # modules

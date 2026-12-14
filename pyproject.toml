@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minihawks"
-version = "0.3.0"
+version = "0.4.0"
 description = "Hawkes-process tools for limit order book research"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,6 +27,8 @@ notebooks = ["minihawks[ml,viz]", "jupyterlab>=4"]
 # Not required: the loaders read the .csv.zst files Databento's portal delivers.
 databento = ["databento>=0.60"]
 dev = ["minihawks[ml]", "pytest>=7"]
+# Compiles the per-event Hawkes recursions (falls back to numpy without it).
+speed = ["numba>=0.60"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

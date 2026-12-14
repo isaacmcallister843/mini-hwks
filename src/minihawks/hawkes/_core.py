@@ -15,10 +15,15 @@ from __future__ import annotations
 
 import numpy as np
 from scipy.linalg import expm
+from scipy.optimize import minimize
+
+from . import _kernels
 
 __all__ = ["validate_events", "excitation_sums", "states_at", "intensity",
-           "compensator_tail", "log_likelihood", "em_fit", "forecast_operator",
+           "compensator_tail", "log_likelihood", "em_fit", "mle_fit", "forecast_operator",
            "expected_counts", "simulate", "forgetting_em_pass", "discounted_em_fit"]
+
+HAVE_NUMBA = _kernels.HAVE_NUMBA
 
 TINY = 1e-300
 
@@ -41,7 +46,21 @@ def validate_events(t, c, marks=None, n_types=None):
 
 def excitation_sums(t, c, w, betas, n_types):
     """S just *before* each event: array (N, D, K). One linear pass (the recursion
-    S(t_n-) = exp(-beta dt) (S(t_{n-1}-) + w_{n-1} e_{c_{n-1}}))."""
+    S(t_n-) = exp(-beta dt) (S(t_{n-1}-) + w_{n-1} e_{c_{n-1}})).
+
+    Compiled with Numba when available, else block-vectorised numpy
+    (:func:`minihawks.hawkes._kernels.excitation_sums_blocked`)."""
+    t = np.ascontiguousarray(t, dtype=float)
+    c = np.ascontiguousarray(c, dtype=np.int64)
+    w = np.ascontiguousarray(w, dtype=float)
+    betas = np.ascontiguousarray(betas, dtype=float)
+    if HAVE_NUMBA:
+        return _kernels.excitation_sums_nb(t, c, w, betas, int(n_types))
+    return _kernels.excitation_sums_blocked(t, c, w, betas, int(n_types))
+
+
+def _excitation_sums_py(t, c, w, betas, n_types):
+    """Reference implementation (the original per-event Python loop)."""
     betas = np.asarray(betas, float)
     N, K = len(t), len(betas)
     R = np.zeros((N, n_types, K))
@@ -62,6 +81,19 @@ def states_at(t, c, w, betas, n_types, query_times, include_equal=False):
     knew just before ``q``). ``include_equal=True`` also counts events at
     exactly ``q`` (the state just after them).
     """
+    if HAVE_NUMBA:
+        q = np.ascontiguousarray(query_times, dtype=float).reshape(-1)
+        order = np.argsort(q, kind="stable").astype(np.int64)
+        return _kernels.states_at_nb(np.ascontiguousarray(t, dtype=float),
+                                     np.ascontiguousarray(c, dtype=np.int64),
+                                     np.ascontiguousarray(w, dtype=float),
+                                     np.ascontiguousarray(betas, dtype=float), int(n_types),
+                                     q, order, bool(include_equal))
+    return _states_at_py(t, c, w, betas, n_types, query_times, include_equal)
+
+
+def _states_at_py(t, c, w, betas, n_types, query_times, include_equal=False):
+    """Reference implementation of :func:`states_at` (per-event Python loop)."""
     betas = np.asarray(betas, float)
     q = np.asarray(query_times, float)
     order = np.argsort(q, kind="stable")
@@ -118,7 +150,7 @@ def log_likelihood(mu, alpha, betas, t, c, w, T, R=None, s_ev=None, s_int=None):
 
 
 def em_fit(t, c, w, betas, n_types, T, mu0=None, alpha0=None, max_iter=3000, tol=1e-9,
-           verbose=False, s_ev=None, s_int=None):
+           verbose=False, s_ev=None, s_int=None, R=None, tail=None):
     """Maximum-likelihood mu and alpha by EM with the decays fixed.
 
     The excitation sums do not depend on parameters, so they are computed once;
@@ -131,12 +163,15 @@ def em_fit(t, c, w, betas, n_types, T, mu0=None, alpha0=None, max_iter=3000, tol
     ``s_ev`` / ``s_int``: a seasonal baseline held fixed (see
     :func:`log_likelihood`). Only the background responsibility and the ``mu``
     update change; the ``alpha`` update is the same.
+
+    ``R`` / ``tail``: precomputed :func:`excitation_sums` and
+    :func:`compensator_tail` (e.g. from the disk cache).
     """
     betas = np.asarray(betas, float)
     D, K = n_types, len(betas)
     s_ev, s_int = _baseline_terms(c, T, D, s_ev, s_int)
-    Rb = excitation_sums(t, c, w, betas, D) * betas
-    tail = compensator_tail(t, c, w, betas, D, T)
+    Rb = (excitation_sums(t, c, w, betas, D) if R is None else R) * betas
+    tail = compensator_tail(t, c, w, betas, D, T) if tail is None else tail
     type_idx = [np.flatnonzero(c == i) for i in range(D)]
     counts = np.array([len(ix) for ix in type_idx], float)
     mu = np.maximum(counts / s_int * 0.5, 1e-10) if mu0 is None else np.array(mu0, float)
@@ -158,6 +193,85 @@ def em_fit(t, c, w, betas, n_types, T, mu0=None, alpha0=None, max_iter=3000, tol
             break
         ll_old = ll
     return mu, alpha, float(ll), it
+
+
+def mle_fit(t, c, w, betas, n_types, T, mu0=None, alpha0=None, max_iter=5000, tol=1e-9,
+            verbose=False, s_ev=None, s_int=None, R=None, tail=None, em_warmup=20,
+            pgtol=1e-9):
+    r"""Maximum-likelihood ``mu`` and ``alpha`` by L-BFGS-B with the decays fixed.
+
+    With the decays fixed the log-likelihood is concave in :math:`(\mu, \alpha)`
+    and separates by target type: :math:`\ell = \sum_i \ell_i(\mu_i, \alpha_{i\cdot\cdot})`
+    with
+
+    .. math::
+        \ell_i = \sum_{n: c_n = i} \log\big(\mu_i s_n + \sum_{jk}\alpha_{ijk}\beta_k R_{njk}\big)
+                 - \mu_i \bar s_i - \sum_{jk}\alpha_{ijk}\,\mathrm{tail}_{jk}.
+
+    Each of the ``D`` problems (``1 + D K`` unknowns) is solved by
+    ``scipy.optimize.minimize(method="L-BFGS-B")`` with the analytic gradient
+    and bounds :math:`\mu \ge 10^{-12}`, :math:`\alpha \ge 0`.
+
+    Start: ``(mu0, alpha0)`` if given, else ``em_warmup`` EM iterations from
+    the default EM start. Same arguments and returns as :func:`em_fit`:
+    ``(mu, alpha, loglik, n_iter)``, where ``n_iter`` counts L-BFGS function
+    evaluations (summed over types) plus EM warm-up iterations. ``max_iter``
+    caps L-BFGS iterations per type; ``tol`` is the relative function tolerance.
+    """
+    betas = np.asarray(betas, float)
+    D, K = n_types, len(betas)
+    s_ev, s_int = _baseline_terms(c, T, D, s_ev, s_int)
+    R = excitation_sums(t, c, w, betas, D) if R is None else R
+    tail = compensator_tail(t, c, w, betas, D, T) if tail is None else tail
+    n_em = 0
+    if mu0 is None or alpha0 is None:
+        mu0, alpha0, _, n_em = em_fit(t, c, w, betas, D, T, max_iter=em_warmup, tol=0.0,
+                                      s_ev=s_ev, s_int=s_int, R=R, tail=tail)
+    mu = np.maximum(np.array(mu0, float), 1e-12)
+    alpha = np.maximum(np.array(alpha0, float), 0.0)
+    Rb = (R * betas).reshape(len(t), D * K)
+    tl = tail.reshape(D * K)
+    nfev = 0
+    for i in range(D):
+        ix = np.flatnonzero(c == i)
+        if len(ix) == 0:
+            mu[i], alpha[i] = 1e-12, 0.0
+            continue
+        X = np.column_stack([s_ev[ix], Rb[ix]])           # (N_i, 1 + D K): design for (mu_i, alpha_i)
+        lin = np.concatenate([[float(s_int[i])], tl])     # compensator coefficients
+        fixed0 = np.concatenate([[False], tl <= 0])       # alpha with no exposure stays 0
+        lo = np.concatenate([[1e-12], np.zeros(D * K)])
+        x = np.maximum(np.concatenate([[mu[i]], alpha[i].reshape(-1)]), lo)
+        x[fixed0] = 0.0
+        prev = None
+        for _ in range(6):                                # restarts reset the L-BFGS memory
+            lam = np.maximum(X @ x, TINY)
+            # diagonal preconditioner: sqrt of the Hessian diagonal at the current point
+            sc = np.sqrt((X ** 2).T @ (1.0 / lam ** 2))
+            sc = np.where(sc > 0, sc, 1.0)
+
+            def f(u, X=X, sc=sc, lin=lin):
+                xx = u / sc
+                lam = np.maximum(X @ xx, TINY)
+                val = np.log(lam).sum() - lin @ xx
+                g = (X.T @ (1.0 / lam) - lin) / sc
+                return -val, -g
+
+            bounds = [(lo[m] * sc[m], 0.0 if fixed0[m] else None) for m in range(len(x))]
+            res = minimize(f, x * sc, jac=True, method="L-BFGS-B", bounds=bounds,
+                           options={"maxiter": max_iter, "ftol": 1e-15, "gtol": pgtol, "maxcor": 30})
+            nfev += int(res.nfev)
+            x = np.maximum(res.x / sc, lo)
+            x[fixed0] = 0.0
+            if prev is not None and prev - res.fun <= tol * 1e-3 * max(abs(res.fun), 1.0):
+                break
+            prev = res.fun
+        mu[i] = x[0]
+        alpha[i] = x[1:].reshape(D, K)
+        if verbose:
+            print(f"type {i}: {nfev} evaluations so far, {res.message}")
+    ll = log_likelihood(mu, alpha, betas, t, c, w, T, R=R, s_ev=s_ev, s_int=s_int)
+    return mu, alpha, float(ll), nfev + n_em
 
 
 def forecast_operator(mu, alpha, betas, mean_mark, horizon):
@@ -256,6 +370,43 @@ def forgetting_em_pass(t, c, w, betas, gamma, state, s_ev=None, update_every=1,
     are reported with the parameters in force just before each of them.
     Returns a list of ``(time, mu, alpha)`` records.
     """
+    if HAVE_NUMBA:
+        return _forgetting_em_pass_nb(t, c, w, betas, gamma, state, s_ev, update_every,
+                                      burn_until, record_times)
+    return _forgetting_em_pass_py(t, c, w, betas, gamma, state, s_ev, update_every,
+                                  burn_until, record_times)
+
+
+def _forgetting_em_pass_nb(t, c, w, betas, gamma, state, s_ev, update_every, burn_until,
+                           record_times):
+    betas = np.ascontiguousarray(betas, dtype=float)
+    if np.any(np.isclose(betas, gamma)):
+        raise ValueError("gamma must differ from every beta")
+    for key in ("mu", "alpha", "S", "A", "Z", "B", "G"):
+        a = state[key]
+        if not (isinstance(a, np.ndarray) and a.dtype == np.float64 and a.flags.c_contiguous):
+            state[key] = np.ascontiguousarray(a, dtype=float)
+    mu, alpha = state["mu"], state["alpha"]
+    D, K = len(mu), len(betas)
+    rec = np.ascontiguousarray(record_times, dtype=float).reshape(-1)
+    rec_mu = np.zeros((len(rec), D))
+    rec_alpha = np.zeros((len(rec), D, D, K))
+    has_s = s_ev is not None
+    sev = np.ascontiguousarray(s_ev, dtype=float) if has_s else np.ones((1, D))
+    s_last = np.array(state["s_last"], dtype=float).reshape(D)
+    t_last, count, _ = _kernels.forgetting_pass_nb(
+        np.ascontiguousarray(t, dtype=float), np.ascontiguousarray(c, dtype=np.int64),
+        np.ascontiguousarray(w, dtype=float), betas, float(gamma), mu, alpha, state["S"],
+        state["A"], state["Z"], state["B"], state["G"], float(state["t_last"]), s_last,
+        int(state["count"]), sev, has_s, int(update_every), float(burn_until), rec,
+        rec_mu, rec_alpha)
+    state["t_last"], state["s_last"], state["count"] = float(t_last), s_last, int(count)
+    return [(rec[r], rec_mu[r], rec_alpha[r]) for r in range(len(rec))]
+
+
+def _forgetting_em_pass_py(t, c, w, betas, gamma, state, s_ev=None, update_every=1,
+                           burn_until=-np.inf, record_times=()):
+    """Reference implementation of :func:`forgetting_em_pass` (per-event Python loop)."""
     betas = np.asarray(betas, float)
     mu, alpha, S = state["mu"], state["alpha"], state["S"]
     A, Z, B, G = state["A"], state["Z"], state["B"], state["G"]

@@ -18,14 +18,17 @@ class MultiScaleHawkes(BaseEstimator):
                        \sum_{m: c_m = j, t_m < t} w_m e^{-\beta_k (t - t_m)}
 
     The decay rates ``betas`` are fixed (default: 1 s, 10 s and 100 s
-    memories); ``fit`` learns ``mu_`` (D,) and ``alpha_`` (D, D, K) by EM.
+    memories); ``fit`` learns ``mu_`` (D,) and ``alpha_`` (D, D, K) by maximum
+    likelihood: L-BFGS-B on the concave fixed-decay likelihood (default) or EM.
     With one beta and unit marks this is the phase 1 fixed-theta model.
 
     Parameters
     ----------
     n_types : number of event types D.
     betas : decay rates in 1/second.
-    max_iter, tol : EM stopping rule (relative log-likelihood change).
+    max_iter, tol : stopping rule. EM: iteration cap and relative log-likelihood
+        change. L-BFGS: iteration cap per type and relative function tolerance.
+    solver : ``"lbfgs"`` (default since 0.4) or ``"em"``.
     baseline : ``None`` (constant ``mu``, ``s = 1``) or a
         :class:`~minihawks.hawkes.SeasonalBaseline`, fitted on the same data
         before EM and then held fixed. Methods that need the time of day take
@@ -33,12 +36,13 @@ class MultiScaleHawkes(BaseEstimator):
     """
 
     def __init__(self, n_types: int = 6, betas=(1.0, 0.1, 0.01), max_iter: int = 3000,
-                 tol: float = 1e-9, baseline=None):
+                 tol: float = 1e-9, baseline=None, solver: str = "lbfgs"):
         self.n_types = n_types
         self.betas = betas
         self.max_iter = max_iter
         self.tol = tol
         self.baseline = baseline
+        self.solver = solver
 
     # ------------------------------------------------------------- fitting
     def _season_terms(self, t, c, T, day_starts):
@@ -49,12 +53,19 @@ class MultiScaleHawkes(BaseEstimator):
         s_int = self.baseline_.integral(day_lengths(starts, T, self.baseline_.session))
         return s_ev, s_int
 
-    def fit(self, t, c, T=None, marks=None, verbose=False, day_starts=None):
+    def fit(self, t, c, T=None, marks=None, verbose=False, day_starts=None, init=None,
+            R=None, tail=None):
         """Fit on events at times ``t`` (seconds, sorted) of types ``c``.
 
         ``T`` is the window length (default: last event time). ``day_starts``
         (only used with a seasonal baseline) gives each day's open on the same
-        clock, so ``tau`` restarts every day. Returns self."""
+        clock, so ``tau`` restarts every day.
+
+        ``init=(mu0, alpha0)``: warm start (e.g. the previous day's fit). If the
+        warm start's log-likelihood is below that of the default start, the
+        default start is used instead (``warm_used_`` records which).
+        ``R`` / ``tail``: precomputed excitation sums and compensator tails
+        (see :mod:`minihawks.hawkes.cache`). Returns self."""
         t, c, w = _core.validate_events(t, c, marks, self.n_types)
         T = float(t[-1]) if T is None else float(T)
         self.baseline_ = None
@@ -62,9 +73,33 @@ class MultiScaleHawkes(BaseEstimator):
             self.baseline_ = clone(self.baseline).fit(t, c, day_starts=day_starts,
                                                       n_types=self.n_types, T=T)
         s_ev, s_int = self._season_terms(t, c, T, day_starts)
-        self.mu_, self.alpha_, self.loglik_, self.n_iter_ = _core.em_fit(
-            t, c, w, self.betas, self.n_types, T, max_iter=self.max_iter, tol=self.tol,
-            verbose=verbose, s_ev=s_ev, s_int=s_int)
+        betas = np.asarray(self.betas, float)
+        R = _core.excitation_sums(t, c, w, betas, self.n_types) if R is None else R
+        tail = _core.compensator_tail(t, c, w, betas, self.n_types, T) if tail is None else tail
+        mu0 = alpha0 = None
+        self.warm_used_ = False
+        if init is not None:
+            mu0, alpha0 = np.maximum(np.asarray(init[0], float), 1e-12), np.maximum(np.asarray(init[1], float), 0)
+            ll_warm = _core.log_likelihood(mu0, alpha0, betas, t, c, w, T, R=R, s_ev=s_ev, s_int=s_int)
+            D, K = self.n_types, len(betas)
+            s_e, s_i = _core._baseline_terms(c, T, D, s_ev, s_int)
+            counts = np.bincount(c, minlength=D).astype(float)
+            mu_d = np.maximum(counts / s_i * 0.5, 1e-10)
+            al_d = np.full((D, D, K), 0.5 / (D * K))
+            ll_def = _core.log_likelihood(mu_d, al_d, betas, t, c, w, T, R=R, s_ev=s_ev, s_int=s_int)
+            if ll_warm >= ll_def:
+                self.warm_used_ = True
+            else:
+                mu0 = alpha0 = None
+        if self.solver == "em":
+            fitter = _core.em_fit
+        elif self.solver == "lbfgs":
+            fitter = _core.mle_fit
+        else:
+            raise ValueError(f"unknown solver {self.solver!r}")
+        self.mu_, self.alpha_, self.loglik_, self.n_iter_ = fitter(
+            t, c, w, betas, self.n_types, T, mu0=mu0, alpha0=alpha0, max_iter=self.max_iter,
+            tol=self.tol, verbose=verbose, s_ev=s_ev, s_int=s_int, R=R, tail=tail)
         self.mean_mark_ = float(w.mean())
         if self.baseline_ is None:
             exposure = T

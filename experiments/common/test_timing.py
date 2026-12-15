@@ -48,3 +48,12 @@ def test_on_minus_off_and_placebo():
 def test_nw_mean():
     m, t = T.nw_mean(ret.values)
     assert np.isclose(m, ret.mean())
+
+
+def test_never_invested_with_idle_at_bill_rate():
+    """Round 6 yardstick: a rule that is never invested, with idle cash at the bill rate, has alpha 0 and beta 0."""
+    rf = pd.Series(np.abs(rng.normal(1.5e-4, 2e-5, len(idx))), index=idx)
+    df = T.run(pd.Series(0.0, index=idx), ret, costs=T.research_cost(idx), rf=rf, idle=rf)
+    st = T.stats(df)
+    assert abs(st["alpha_ann"]) < 1e-12 and abs(st["beta"]) < 1e-12
+    assert np.isclose(st["growth_of_1"], float((1 + rf).prod()))  # day 0 is idle too

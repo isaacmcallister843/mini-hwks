@@ -20,7 +20,7 @@ R3-C (insider clusters) did not run: `SEC_USER_AGENT` is not set.
 
 Reports: [Task 0](r5_task0_daily/report/REPORT.md) · [R5-A](r5a_index_reversal/report/REPORT.md) ·
 [R5-B](r5b_month_end_treasuries/report/REPORT.md) · [R5-C](r5c_rebalancing_pressure/report/REPORT.md).
-Numbers: [`round5_results.json`](round5_results.json).
+Numbers: [`round5_results.json`](round5_results.json). HTML version: https://claude.ai/artifact/9YWMVPkPrMraYRnjaCBRnr
 
 **Terms used throughout.** *Basis point (bp)*: 0.01%. *ETF*: a fund that trades like a stock (SPY: S&P 500;
 QQQ: Nasdaq-100; IEF: 7-10 year Treasuries). *Excess return*: return minus what a Treasury bill paid.

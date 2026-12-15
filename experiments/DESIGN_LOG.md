@@ -120,7 +120,7 @@ those days than on others (t 2.78), yet its alpha was t 0.52.
 | SPY end-of-day momentum (E3) | Faded after 2023; gate has the wrong sign. |
 | Close → open, open → close and gap trades in single stocks (R2-C, R3-A, R3-B, R4-A) | Published effects shrink to a few bp with true auction prices; the two best rules of 14 failed a pre-registered replication. |
 | Short-volatility fund with a curve switch (R4-B) | Beta 0.8, alpha t 0.25, drawdown −38%. |
-| Buying the index after a fall (R5-A) | Reversal is real and still there after 2018, but it is pay for holding stocks on their riskiest days: alpha t 0.52 (1.75 with the fair cash rule), negative in the test years. −$435 on a $2,500 sleeve on 19 October 1987. |
+| Buying the index after a fall (R5-A) | The bounce is real and is the fall itself, not pay for risk (round 6 Task 0: 32 bp, t 2.81 with recent variance controlled; an earlier version of this row said "pay for risk" and was wrong). It still fails as a strategy: alpha t 1.75 on development with the fair cash rule, 0.72 in the test years. −$435 on a $2,500 sleeve on 19 October 1987. |
 | Front-running 60/40 rebalancing (R5-C) | The threshold signal reproduces at half size (t −2.13, needed −2.5); both signals are zero in the 3.7 years after the paper's sample. |
 | Mid-price markouts as a score; long-only numbers without a benchmark; the best of many rules read without a replication; idle cash scored at zero | E2, R2-C, R3-A → R4-A, R5-A. |
 
@@ -245,3 +245,4 @@ those days than on others (t 2.78), yet its alpha was t 0.52.
   (pooled t 1.78, US-adjusted t −0.40: R5-B is a US-only effect; kit delivered); R6-B stopped at B1(b)
   (2006-18 t −0.04); R6-C stopped at C0 (12 funds of 30). `experiments/ROUND6_REPORT.md`. Spend $0.05; ledger
   $16.99.
+* 2026-12-14: **final report** written: `experiments/FINAL_REPORT.md`, page https://claude.ai/artifact/4krNUJctfEbPMpt7sGzMtu. One pass in 19 experiments (R5-B, US only, about $41 a year over bills on $5,000); next step is the paper account from the kit, first window 2026-12-23 to 2026-12-31. Correction recorded: R5-A's bounce is the fall, not pay for risk (round 6 Task 0); it still fails on alpha.

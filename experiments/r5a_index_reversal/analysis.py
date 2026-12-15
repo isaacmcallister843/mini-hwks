@@ -435,6 +435,14 @@ def main():
         summ["decision"] = "PASS" if out["passed"] else "FAIL at A2"
         figs_test(d_all, float(frozen), out, runs, pl)
         summ["stage_done"] = "test"
+    elif stage == "info":
+        # after the A1 stop, and after every round 5 PREREG is committed: the test years for information only,
+        # threshold chosen by the spec's freeze rule (highest alpha t) among all three; no decision changes
+        th = max(summ["A1"]["thresholds"], key=lambda k: summ["A1"]["thresholds"][k]["L0"]["alpha_t"])
+        out, runs, pl = test(d_all, th)
+        out["note"] = "information only, after the A1 stop; not a test"
+        summ["info_after_stop"] = out
+        figs_test(d_all, float(th), out, runs, pl)
     sp.parent.mkdir(parents=True, exist_ok=True)
     sp.write_text(json.dumps(summ, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 

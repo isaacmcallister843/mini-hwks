@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 5: index-level flows on a daily clock</title>
+<meta name="claude:search" content="Research reports on simulated passive quoting experiments with US stock order-book data. Long-form article pages with charts, tables and formulas, each opening with its bottom line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e8e8ee);--mut:light-dark(#5c6070,#a3a7b8);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e5ea,#262838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:28px 16px}
+header h1{font:600 clamp(30px,5vw,46px)/1.08 Spectral,Georgia,serif;margin:0 auto;max-width:980px}
+header p{max-width:980px;margin:10px auto 0;opacity:.9}
+nav{display:flex;gap:18px;flex-wrap:wrap;max-width:980px;margin:0 auto;padding:12px 16px;border-bottom:1px solid var(--rule)}
+nav a{color:var(--acc);font-weight:600;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+article{max-width:980px;margin:0 auto;padding:24px 16px 48px;border-bottom:6px solid var(--acc)}
+article h1{font:600 clamp(28px,4vw,40px)/1.1 Spectral,Georgia,serif;margin:.6em 0 .4em}
+h2{font:600 26px/1.2 Spectral,Georgia,serif;margin:1.8em 0 .5em}
+h3{font-size:18px}
+p,li{max-width:72ch}
+img{max-width:100%;height:auto;display:block;margin:18px 0;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+strong{color:var(--acc)}
+code{font-size:.9em;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+html{scroll-padding-top:60px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body>
+<header><h1>Round 5: index-level flows on a daily clock</h1><p>Round 5: once-a-day rules in index and Treasury ETFs, scored on free official data and official closing prices.</p></header>
+<nav><a href="#r0">Round 5</a><a href="#r1">Task 0 (round 5)</a><a href="#r2">R5-A</a><a href="#r3">R5-B</a><a href="#r4">R5-C</a></nav>
+<article><h1 id="r0">Round 5: index-level flows on a daily clock (the first pass)</h1>
+<p><strong>Bottom line. One idea passed its pre-registered test, the first in five rounds.</strong> R5-B holds the Treasury
+ETF IEF only over the last five trading days of each month. On 94 month-ends nobody had scored (January 2019
+to October 2026) it earned <strong>+19.0 bp a month over bills after costs (t 2.39)</strong> and passed all eight items of
+its pass rule. On a <span class="arithmatex">\(2,500 sleeve that is about **\)</span>71 a year**, using the money 5 days a month. It is now a
+candidate for paper trading in round 6, not a proven edge. The other two stopped in development. R5-A (buy the
+index after a week-weighted fall) found the reversal alive and large, but its gain is not <em>alpha</em> (return
+beyond the stock exposure). R5-C (front-run 60/40 rebalancing funds) could not reproduce half of its paper.
+Task 0 built a 65-year daily library from free official data for <strong><span class="arithmatex">\(1.29**. Round spend **\)</span>1.29</strong> (cap $3.00).
+R3-C (insider clusters) did not run: <code>SEC_USER_AGENT</code> is not set.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Task 0: daily library</th>
+<th>R5-A: rubber band</th>
+<th>R5-B: month-end Treasuries</th>
+<th>R5-C: rebalancing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Can free official data plus cheap ETF bars score once-a-day rules?</td>
+<td>Does buying after a weekly fall beat holding the index?</td>
+<td>Do Treasuries earn their return in the last days of the month, in ETF prices?</td>
+<td>Can we trade ahead of 60/40 funds' rebalancing?</td>
+</tr>
+<tr>
+<td>Headline</td>
+<td>16,473 days, 1961-2026; 6 of 7 checks pass (Stooq blocked)</td>
+<td>on − off +30 bp (t 2.78) but alpha t 0.52</td>
+<td>IEF last 5 days: +19.0 bp/month net, t 2.39; days in window beat the rest by 7 bp/day (t 3.67)</td>
+<td>calendar part reproduces (t −3.94), threshold part half size (t −2.13)</td>
+</tr>
+<tr>
+<td>Decided by</td>
+<td></td>
+<td>A1 gate (c): alpha t ≥ 2</td>
+<td>pre-registered pass rule, all 8 items</td>
+<td>C0 gate: <span class="arithmatex">\(b_1\)</span> t ≤ −2.5</td>
+</tr>
+<tr>
+<td>Spend / cap</td>
+<td>$1.29 / $1.90</td>
+<td>$0 / $0.10</td>
+<td>$0 / $0.10</td>
+<td>$0 / $0.10</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>done</strong></td>
+<td><strong>stopped</strong></td>
+<td><strong>PASS: paper-trade in round 6</strong></td>
+<td><strong>stopped</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reports: <a href="#r1">Task 0</a> · <a href="#r2">R5-A</a> ·
+<a href="#r3">R5-B</a> · <a href="#r4">R5-C</a>.
+Numbers: <a href="#"><code>round5_results.json</code></a>.</p>
+<p><strong>Terms used throughout.</strong> <em>Basis point (bp)</em>: 0.01%. <em>ETF</em>: a fund that trades like a stock (SPY: S&amp;P 500;
+QQQ: Nasdaq-100; IEF: 7-10 year Treasuries). <em>Excess return</em>: return minus what a Treasury bill paid.
+<em>Market-on-close (MOC)</em>: an order filled at the official closing price. <em>t</em>: estimate divided by its standard
+error; about 2 means "unlikely to be luck alone". <em>Alpha</em>: what a rule earns beyond its average exposure to
+the market. <em>Pre-registration</em>: the rule and its pass criteria committed to git before the test data is read.</p>
+<hr />
+<h2>Ranked by what survived</h2>
+<ol>
+<li><strong>R5-B: a calendar effect in Treasuries, out of sample.</strong> The development data (Federal Reserve zero-coupon
+   yields, 1990 to 2018) reproduced the paper almost exactly: the last three days earn 0.26% a month (paper
+   0.25%), t 4.90, and before 1990 there is nothing. The test used IEF's real closing prices and monthly
+   distributions. The window beat the rest of the month (item 2) and beat 19 of 20 windows shifted earlier
+   (item 5, at the limit), so it is the calendar, not a good bond market. Two warnings: the effect sat in
+   non-quarter months (+37.5 bp) while quarter-ends averaged −6.7 bp, and the window ending 19 days before
+   month-end did slightly better than the real one.
+   <img alt="R5-B profile" src="r5b_month_end_treasuries/figs/B_profile.png" />
+   <img alt="R5-B equity" src="r5b_month_end_treasuries/figs/B_equity.png" /></li>
+<li><strong>R5-A: the effect is real; the metric that judged it charged it for being idle.</strong> Since 1999 index falls
+   are partly given back the next day, on the US market and the Nasdaq-100, as the paper says, and it
+   reversed sign versus 1962-1999 (MAC(5) +0.14). The 1% rule holds the market 5% of days and earns 30 bp
+   more on them. But it holds on violent days (beta 0.20, four times its time invested) and idle cash earns
+   nothing in the scored version, so its alpha is +0.7% a year (t 0.52). An information-only run on 2019-2026
+   (after all pre-registrations) looks the same: +49% total, beats all 200 placebos, alpha negative.
+   <img alt="R5-A profile" src="r5a_index_reversal/figs/A_profile.png" /></li>
+<li><strong>R5-C: half a paper.</strong> The month-end rebalancing signal reproduces at full size; the threshold signal at
+   half. In the information-only test years both coefficients are zero.
+   <img alt="R5-C coefficients" src="r5c_rebalancing_pressure/figs/C_coef.png" /></li>
+<li><strong>Task 0.</strong> French market returns from 1926, Fed zero-coupon yields from 1961, issuer distribution tables,
+   and official closes. The surprise: Databento's <code>XNAS.ITCH</code> daily bar is not a close (after-hours prints,
+   9 to 13 bp off); Nasdaq's closing cross in <code>statistics</code> is, for $0.012.
+   <img alt="bridges" src="r5_task0_daily/figs/T_bridges.png" /></li>
+</ol>
+<h2>Gates and the numbers that decided them</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Gate</th>
+<th>Required</th>
+<th>Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R5-A A0</td>
+<td>MAC(5) &lt; 0, t ≤ −2, research Sharpe ≥ 0.3</td>
+<td>one series</td>
+<td>market t −2.98, Sharpe 0.53; Nasdaq-100 t −4.44, 0.86: pass</td>
+</tr>
+<tr>
+<td>R5-A A1</td>
+<td>seven items, one threshold</td>
+<td>alpha t ≥ 2.0 among them</td>
+<td>1%: all but alpha (t 0.52; 1.75 even with idle cash in bills)</td>
+</tr>
+<tr>
+<td>R5-B B0</td>
+<td>last 3 days ≥ 0.12% a month, t ≥ 3</td>
+<td></td>
+<td>0.26%, t 4.90: pass</td>
+</tr>
+<tr>
+<td>R5-B B1</td>
+<td>four items per configuration</td>
+<td></td>
+<td>all four configurations pass; frozen IEF k=5 (2009-18 t 3.84)</td>
+</tr>
+<tr>
+<td>R5-B test</td>
+<td>eight pre-registered items</td>
+<td>all</td>
+<td>all pass (item 5 at the limit)</td>
+</tr>
+<tr>
+<td>R5-C C0</td>
+<td><span class="arithmatex">\(b_1\)</span> and <span class="arithmatex">\(b_4\)</span> t ≤ −2.5, Sharpe ≥ 0.6</td>
+<td>all</td>
+<td><span class="arithmatex">\(b_1\)</span> t <strong>−2.13</strong>; <span class="arithmatex">\(b_4\)</span> t −3.94; Sharpe 0.91</td>
+</tr>
+</tbody>
+</table></div>
+<p>Configurations examined: R5-A 12, R5-B 4 (+10 replication rows), R5-C 7. Pre-registration: R5-B <code>572659e</code>.</p>
+<h2>Most surprising, per experiment</h2>
+<ul>
+<li><strong>Task 0:</strong> a "daily bar" from a market-data vendor is not a closing price.</li>
+<li><strong>R5-A:</strong> a strong timing effect (37 bp on − off after 2018, top of every placebo) with negative alpha.</li>
+<li><strong>R5-B:</strong> the month-end bid left the quarter-ends in the test years.</li>
+<li><strong>R5-C:</strong> the calendar half matches the paper to two decimals; the other half is half size.</li>
+</ul>
+<h2>What this round closes and opens</h2>
+<ul>
+<li>Closed: R5-C (60/40 front-running) at reproduction. R5-A as specified.</li>
+<li>Open for the designer: <strong>how to score a rule that is in the market a few days a year.</strong> Alpha with idle cash
+  at zero mostly measures the bill rate; on − off and placebo rank say the R5-A timing is real. A fresh
+  pre-registration with a different yardstick is a design choice for round 6, not a rescue of this one.</li>
+<li>Next for R5-B: paper trading through IBKR (24 MOC orders a year in IEF; Nasdaq takes MOC until 15:55 ET,
+  IBKR asks for them about 15 minutes before the close, so enter in the morning).</li>
+<li>Still parked: R3-C (insider clusters) and odd-lot tenders, until <code>SEC_USER_AGENT</code> is set.</li>
+</ul>
+<p><strong>Spend.</strong> Task 0 $1.2868 (daily bars $0.029, QQQ minutes $1.027, IEF minutes $0.218, Nasdaq closing cross
+$0.012), R5-A/B/C <span class="arithmatex">\(0: **\)</span>1.29** of a <span class="arithmatex">\(3.00 cap. Ledger over all rounds: **\)</span>16.94**.</p></article><article><h1 id="r1">Task 0 (round 5): daily-data library and the once-a-day harness</h1>
+<p><strong>Bottom line.</strong> <code>data/r5/daily.parquet</code> holds 16,473 NYSE trading days, 1961-06-14 to 2026-11-25, and all seven
+checks that apply pass (T7 was skipped: Stooq served a browser check instead of a file). Spend <strong>$1.29</strong> against a
+$1.90 cap. One surprise changed the build: Databento's <code>XNAS.ITCH</code> daily bar is not a closing price. It is the last
+Nasdaq print of the UTC day, after-hours trades included, and sits a median 9 to 13 bp away from the official close
+for SPY, QQQ and IWM. That is as large as the effects round 5 is looking for, so it is not used for any traded ETF.</p>
+<h2>Sources (fetched 2026-12-15, generic client name, no personal details)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Source</th>
+<th>Fetched (UTC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market return <code>mkt</code>, bill <code>rf</code> (1926-07-01 to 2026-10-30)</td>
+<td>Kenneth French data library, <code>F-F_Research_Data_Factors_daily_CSV.zip</code></td>
+<td>01:00:03</td>
+</tr>
+<tr>
+<td>Zero-coupon yields 1961-06-14 to 2026-12-04</td>
+<td>Federal Reserve, <code>feds200628.csv</code> (Gürkaynak-Sack-Wright)</td>
+<td>01:00:06</td>
+</tr>
+<tr>
+<td><code>NASDAQ100</code> (from 1986), <code>DTB3</code>, <code>VIXCLS</code>, <code>DGS5/10/20</code></td>
+<td>FRED <code>fredgraph.csv</code></td>
+<td>01:00:08 to 01:00:18</td>
+</tr>
+<tr>
+<td>SPY and BIL distributions</td>
+<td>State Street, <code>spdr-etf-historical-distributions.xlsx</code> (linked from the SPY page, "ETF Historical Distributions")</td>
+<td>01:01:18</td>
+</tr>
+<tr>
+<td>IEF and TLT distributions</td>
+<td>iShares product pages 239456 (IEF) and 239454 (TLT); the distribution table is embedded in the page</td>
+<td>01:00:55</td>
+</tr>
+<tr>
+<td>QQQ distributions</td>
+<td><strong>not obtained</strong>: Invesco's table is loaded by a script; fallback flags used (below)</td>
+<td></td>
+</tr>
+<tr>
+<td>Stooq ETF closes</td>
+<td><strong>not obtained</strong>: JavaScript browser check</td>
+<td>01:00:21</td>
+</tr>
+</tbody>
+</table></div>
+<p>All URLs and times are in <code>data/r5/free/fetched_utc.txt</code>.</p>
+<h2>Databento spend</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Quote</th>
+<th>Cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XNAS.ITCH</code> <code>ohlcv-1d</code>, 7 ETFs, 2018-05-01 to 2026-11-28</td>
+<td>$0.0236</td>
+<td>$0.15</td>
+</tr>
+<tr>
+<td><code>EQUS.SUMMARY</code> <code>ohlcv-1d</code>, 6 ETFs, 2024-07-02 to 2026-11-28</td>
+<td>$0.0057</td>
+<td>$0.05</td>
+</tr>
+<tr>
+<td><code>XNAS.ITCH</code> <code>ohlcv-1m</code> QQQ 2019-01-02 to 2026-11-28</td>
+<td>$1.0272</td>
+<td>$1.10</td>
+</tr>
+<tr>
+<td><code>XNAS.ITCH</code> <code>ohlcv-1m</code> IEF 2023-03-01 to 2026-11-28</td>
+<td>$0.2180</td>
+<td>$0.50</td>
+</tr>
+<tr>
+<td>added: <code>XNAS.ITCH</code> <code>statistics</code> QQQ, IEF, TLT, 2018-05-01 to 2026-11-28 (Nasdaq closing cross)</td>
+<td>$0.0124</td>
+<td>(inside the Task 0 cap)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$1.2868</strong></td>
+<td>$1.90</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How each closing price was built</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ETF</th>
+<th>2024-07-02 on</th>
+<th>before</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QQQ, IEF, TLT (Nasdaq-listed)</td>
+<td>official close (<code>EQUS.SUMMARY</code>)</td>
+<td>Nasdaq closing cross, <code>XNAS.ITCH statistics</code> stat_type 11; identical to the official close on all 605 overlap days</td>
+</tr>
+<tr>
+<td>SPY (NYSE Arca-listed)</td>
+<td>official close</td>
+<td>close of the last 1-minute bar before 16:00 (2019 on), last hourly bar (2018); median gap to official 0.7 bp</td>
+</tr>
+<tr>
+<td>IWM, SGOV, BIL</td>
+<td>official close</td>
+<td><code>XNAS.ITCH</code> daily close (after-hours included); not used for any scored return</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total returns add each distribution on its ex-date. QQQ is price-only, and <code>qqq_exflag</code> marks the day before each
+third Friday of March, June, September and December to two trading days after: 137 days since May 2018. R5-A drops
+those QQQ returns from its signal and P&amp;L, as its spec says.</p>
+<h2>Checks</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 coverage</td>
+<td><code>tsy10</code> on every trading day 1990-01-02 to 2026-11-25 (96 bond-market holidays carry the previous curve); <code>mkt</code> to 2026-10-30 with no gaps; ETF closes on every day from 2018-05-01 for SPY, QQQ, IWM, IEF, TLT (BIL misses 2018-06-28 and 2018-07-26; SGOV misses 211 days of thin early trading)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T2 close source</td>
+<td><code>XNAS.ITCH</code> daily close vs official, median absolute gap: SPY 9.0, QQQ 12.8, IWM 11.9, IEF 4.5, TLT 8.0 bp (<strong>fails</strong> the expected 2 to 5 bp). Replacements: Nasdaq cross 0.0 bp (QQQ, IEF, TLT), SPY 1-minute close 0.7 bp</td>
+<td>yes, after the replacement</td>
+</tr>
+<tr>
+<td>T3 15:50 bar</td>
+<td>a bar at 15:49 on 100% of days for SPY and QQQ, 89.8% for IEF (else the last earlier bar, flagged); median absolute move 15:50 to close: SPY 9.4, QQQ 10.9, IEF 1.6 bp</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T4 bond bridge (May-Dec 2018, 168 days)</td>
+<td>IEF vs <code>tsy10</code>: correlation 0.956, slope 0.70; TLT vs <code>tsy20</code>: 0.960, slope 0.81 (spec expected 0.7 and 0.85)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T5 stock bridge</td>
+<td>SPY vs <code>mkt</code>: correlation 0.996</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T6 harness</td>
+<td><code>pos</code>=1 reproduces the instrument, <code>pos</code>=0 gives zero; R4-B's buy-and-hold SPY Sharpe 0.474 reproduced exactly (0.474)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>T7 Stooq</td>
+<td>not fetched</td>
+<td>skipped</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="coverage" src="r5_task0_daily/figs/T_coverage.png" /></p>
+<p><img alt="bridges" src="r5_task0_daily/figs/T_bridges.png" /></p>
+<h2>Early closes (13:00) inside the table's ETF years</h2>
+<p>2018-07-03, 2018-11-23, 2018-12-24, 2019-07-03, 2019-11-29, 2019-12-24, 2020-11-27, 2020-12-24, 2021-11-26,
+2022-11-25, 2023-07-03, 2023-11-24, 2024-07-03, 2024-11-29, 2024-12-24, 2025-07-03, 2025-11-28, 2025-12-24.
+On these the "15:50" price is the 12:49 bar.</p>
+<h2>The harness</h2>
+<p><code>experiments/common/timing.py</code> (tests in <code>experiments/common/test_timing.py</code>, 5 pass): <code>run</code>, <code>stats</code>, <code>placebo</code>,
+<code>blocks</code>, <code>components</code>, <code>research_cost</code>, <code>retail_cost</code>, <code>ols_nw</code>, <code>nw_mean</code>, <code>round_trips</code>,
+<code>next_day_after_exit</code>. Position decided at close <span class="arithmatex">\(t\)</span> applies to day <span class="arithmatex">\(t+1\)</span>; the cost of a change at close <span class="arithmatex">\(t\)</span> is
+booked on day <span class="arithmatex">\(t+1\)</span>. The SEC fee is $27.80 per million of sales.</p>
+<h2>For the next round</h2>
+<ul>
+<li>Never use an <code>XNAS.ITCH</code> <code>ohlcv-1d</code> close as a closing price. For Nasdaq-listed names the closing cross in
+  <code>statistics</code> costs about $0.0015 per symbol-year and equals the official close.</li>
+<li><code>XNAS.ITCH</code> daily bars also exist on many Saturdays (2018 to 2026); build calendars from official data.</li>
+<li>State Street publishes one spreadsheet with every SPDR distribution; iShares embeds the table in each product
+  page. Invesco and Stooq need a script-driven browser and were skipped.</li>
+<li>The French daily file currently ends on 2026-10-30 (CRSP's monthly update).</li>
+</ul></article><article><h1 id="r2">R5-A: the rubber band (hold the index for a day after a week-weighted fall)</h1>
+<p><strong>Bottom line: STOP at development gate A1(c).</strong> The published fact reproduces from free data: since 1999 a fall
+in the stock index is partly given back over the next days (MAC(5) −0.069, t −2.98 on the US market; −0.100,
+t −4.44 on the Nasdaq-100). The long-only rule finds it too: on the days it holds the market, the market
+returns <strong>30 bp more</strong> than on other days (t 2.78, at the 1% threshold). But gate (c) asks for <strong>alpha</strong>
+(return beyond the market exposure) with t ≥ 2, and the best threshold has t 0.52. Without a pre-registration
+there is no test. An information-only look at 2019 to 2026 (not a test, after every round 5 pre-registration
+was committed) shows the same picture: the reversal is still there, the alpha is not.</p>
+<p><strong>Terms.</strong> <em>Index</em>: the whole US stock market (CRSP, via the French data library) or the Nasdaq-100.
+<em>Reversal</em>: tomorrow's return tends to have the opposite sign of the last few days'. <em>Signal</em> <span class="arithmatex">\(S_t\)</span> =
+<span class="arithmatex">\(-(4r_t+3r_{t-1}+2r_{t-2}+r_{t-3})/10\)</span>, a "week-weighted fall" (positive after falls). <em>MAC(5)</em>: the spec's
+weekly autocorrelation measure, <span class="arithmatex">\(\overline{r_{t+1}(4r_t+\dots)}/(5\hat\sigma^2)\)</span>; the paper's variance-ratio form
+is twice that. <em>On minus off</em>: the market's mean return on days the rule holds it minus on days it does not.
+<em>Alpha</em>: the intercept of the rule's daily excess return (over the bill rate) regressed on the market's; it
+asks whether the rule beats the same average market exposure. <em>L0/L1/L15</em>: signal from the close and traded at
+it (upper bound) / traded a day late / signal from the 15:50 price, traded at the close (the scored version).</p>
+<h2>A0: does the paper reproduce? Yes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Series, period</th>
+<th>MAC(5)</th>
+<th>t</th>
+<th>VR(5)−1 (paper's form)</th>
+<th>AR(1)</th>
+<th>research strategy Sharpe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>market 1999-03 to 2016</td>
+<td>−0.069</td>
+<td>−2.98</td>
+<td>−0.137</td>
+<td>−0.053</td>
+<td>0.53</td>
+</tr>
+<tr>
+<td>Nasdaq-100 1999-03 to 2016</td>
+<td>−0.100</td>
+<td>−4.44</td>
+<td>−0.200</td>
+<td>−0.074</td>
+<td>0.86</td>
+</tr>
+<tr>
+<td>market 1962 to 1999-03</td>
+<td><strong>+0.140</strong></td>
+<td>+6.97</td>
+<td>+0.279</td>
+<td>+0.171</td>
+<td>−0.78</td>
+</tr>
+<tr>
+<td>paper (S&amp;P 500, after 1999)</td>
+<td></td>
+<td></td>
+<td>−0.087 (ETF, since 1993)</td>
+<td></td>
+<td>0.67</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sign flip around 1999 is there, as published. Gate passed on both series.</p>
+<h2>A1: the long-only rule, 1999-03 to 2018, market, L0, 2 bp a side</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Threshold</th>
+<th>round trips</th>
+<th>gross per round trip</th>
+<th>on − off (t)</th>
+<th>alpha a year (t)</th>
+<th>beta</th>
+<th>gate failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.5%</td>
+<td>361</td>
+<td>21.6 bp</td>
+<td>9.0 bp (1.51)</td>
+<td>−0.5% (−0.24)</td>
+<td>0.36</td>
+<td>b, c, e, f</td>
+</tr>
+<tr>
+<td><strong>1.0%</strong></td>
+<td>153</td>
+<td>48.3 bp</td>
+<td><strong>30.4 bp (2.78)</strong></td>
+<td>+0.7% (<strong>0.52</strong>)</td>
+<td>0.20</td>
+<td><strong>c only</strong></td>
+</tr>
+<tr>
+<td>1.5%</td>
+<td>55</td>
+<td>97.2 bp</td>
+<td>66.1 bp (2.68)</td>
+<td>+0.2% (0.17)</td>
+<td>0.14</td>
+<td>c, d</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 1%: alpha positive in 3 of 4 five-year blocks, on − off t 2.79 without September 2008 to March 2009, and
+on − off positive on the Nasdaq-100 (22.9 bp, t 2.16). Everything but alpha passes.</p>
+<p><strong>Why the two measures disagree.</strong> The rule holds the market about 5% of the time, mostly on violent days, so
+its beta (0.20) is four times its share of days invested. The regression charges it for that variance-weighted
+exposure, and idle cash earns nothing in the scored version, which costs about 1.4% a year of alpha against
+a bill rate of about 1.7%. For information only (not a gate): with idle cash in bills, the 1% rule's alpha is
++2.3% a year, <strong>t 1.75</strong>. Still short of 2.0, so the stop does not hinge on the cash rule.</p>
+<p>Configurations examined: 3 thresholds x (L0, L1) on the market, 3 on the Nasdaq-100, plus the replication
+table: 12.</p>
+<p><img alt="profile, development" src="r5a_index_reversal/figs/A_profile_dev.png" /></p>
+<p><img alt="episodes, development" src="r5a_index_reversal/figs/A_episodes_dev.png" /></p>
+<p><strong>The 1987 replay.</strong> On Friday 16 October 1987 the signal was +2.96%, so the 1% rule would have been fully
+invested for Monday 19 October (market −17.4%): <strong>−$435 on a $2,500 sleeve</strong> in one day.</p>
+<h2>Information only: the test years 2019 to 2026 (not a test)</h2>
+<p>Same code as the planned A2, run after the R5-B and R5-C pre-registrations were committed, threshold 1%
+(the one the freeze rule would have picked). Nothing below changes the decision.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>SPY</th>
+<th>QQQ</th>
+<th>book (half each)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAC(5) (t)</td>
+<td>−0.095 (−1.80)</td>
+<td>−0.101 (−2.29)</td>
+<td></td>
+</tr>
+<tr>
+<td>research strategy, L15: mean, t, Sharpe</td>
+<td>0.057 bp, 1.89, 0.48</td>
+<td>0.096 bp, 2.57, 0.80</td>
+<td>t 2.32, Sharpe 0.65</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Long-only rule, book</th>
+<th>L0</th>
+<th><strong>L15</strong></th>
+<th>L1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>total net return</td>
+<td>+40.8%</td>
+<td><strong>+48.7%</strong></td>
+<td>+27.3%</td>
+</tr>
+<tr>
+<td>on − off, bp (t)</td>
+<td>29.1 (1.76)</td>
+<td><strong>36.8 (2.24)</strong></td>
+<td>20.0 (1.28)</td>
+</tr>
+<tr>
+<td>alpha a year (t)</td>
+<td>−1.9% (−0.86)</td>
+<td><strong>−1.2% (−0.58)</strong></td>
+<td>−3.1% (−1.20)</td>
+</tr>
+<tr>
+<td>gross per round trip</td>
+<td>54.7 bp</td>
+<td>62.9 bp</td>
+<td>40.4 bp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Against the planned pass rule it would have passed items 1, 3, 5, 6, 7 and failed 2 and 4 (alpha &lt; 0).
+It beat every one of 200 time-shifted placebos (+48.7% against a 95th percentile of +25.0%), the <span class="arithmatex">\(2,500 retail
+SPY sleeve made **+\)</span>709** over the eight years (about $89 a year; $1,443 with idle cash in BIL), with a
+maximum drawdown of 20% and 6.3 round trips a year. 125 QQQ days near quarterly ex-dates were dropped
+(no distribution table). The give-back arrives about evenly overnight (+18.9 bp) and during the next day
+(+21.1 bp), against +3.5 and +1.8 bp on other days.</p>
+<p><img alt="profile" src="r5a_index_reversal/figs/A_profile.png" /></p>
+<p><img alt="timing" src="r5a_index_reversal/figs/A_timing.png" /></p>
+<p><img alt="equity" src="r5a_index_reversal/figs/A_equity.png" /></p>
+<p><img alt="overnight" src="r5a_index_reversal/figs/A_overnight.png" /></p>
+<p><img alt="episodes" src="r5a_index_reversal/figs/A_episodes.png" /></p>
+<p><img alt="components" src="r5a_index_reversal/figs/A_components.png" /></p>
+<p><img alt="placebo" src="r5a_index_reversal/figs/A_placebo.png" /></p>
+<h2>How it would run through IBKR</h2>
+<p>One 15:50 snapshot of SPY, one market-on-close order a day at most, cash account, no day trades (8 of the
+entries in the information run fell on the day right after an exit). <strong>Timing problem:</strong> IBKR's MOC page says
+orders for NYSE markets (SPY is listed on NYSE Arca) must reach the exchange by 15:50 ET, and elsewhere asks for
+MOC orders 15 minutes before the close (<a href="https://www1.interactivebrokers.com/en/trading/orders/moc.php">IBKR MOC page</a>;
+<a href="https://www.nyse.com/publicdocs/nyse/NYSE_Auctions_Closing_Process_Fact_Sheet.pdf">NYSE closing fact sheet</a>).
+A filing by Cboe says Arca's own cutoff is 15:59; the sources conflict. Nasdaq (QQQ) takes MOC to 15:55 and
+LOC to 15:58 (<a href="https://www.nasdaqtrader.com/content/productsservices/Trading/ClosingCrossfaq.pdf">Nasdaq closing cross FAQ</a>).
+If the 15:45 broker rule applies, the signal must be read at 15:40.</p>
+<h2>Six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>passes by construction (15:50 signal, 16:00 fill); L1 keeps about half</td>
+</tr>
+<tr>
+<td>Cost ≥ 3x round trip</td>
+<td>gross 48 bp per round trip at 1% (development) vs 5 bp: passes</td>
+</tr>
+<tr>
+<td>Explicit exit</td>
+<td>MOC in and out at official closes</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>3 of 4 blocks; survives removing 2008-09; <strong>alpha fails</strong></td>
+</tr>
+<tr>
+<td>Executable via IBKR</td>
+<td>yes, with the MOC cutoff caveat above</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>cash, $2,500, no leverage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which gate decided it:</strong> A1(c), alpha t 0.52 at 1% (need 2.0). <strong>Most surprising:</strong> the timing effect is
+large and still alive after 2018 (on − off 37 bp, beating every placebo), yet the alpha is negative: a rule
+invested 5 to 8% of the time pays for its cash and its crisis-day beta. <strong>What I would test next with my own
+money:</strong> the same rule judged on on − off and placebo rank, with idle cash in a bill ETF, as a fresh
+pre-registration on QQQ; that is a design question for round 6, not a rescue of this one.</p>
+<p>Spend: $0 beyond Task 0. No PREREG (stopped in development).</p></article><article><h1 id="r3">R5-B: the month-end bid (hold IEF only over the last 5 trading days of each month)</h1>
+<p><strong>Bottom line: PASS on all eight pre-registered items, the first pass of the program.</strong> Over 94 month-ends from
+January 2019 to October 2026, holding the 7-10 year Treasury ETF IEF from the close five trading days before
+month-end to the last close earned <strong>+23.0 bp a month over bills before costs, +19.0 bp after 2 bp a side
+(t 2.39)</strong>. Days inside the window beat the same month's other days by 7.0 bp a day (t 3.67), so this is a
+calendar effect, not a good bond market. On a <span class="arithmatex">\(2,500 sleeve with real IBKR commissions it made **\)</span>553 over
+7.8 years, about $71 a year**, using the money 5 days a month. A pass means "a candidate for paper trading in
+round 6", not proven. Two warnings below: the effect sat in non-quarter months, and one earlier window (19
+days before month-end) did slightly better than the real one.</p>
+<p><strong>Terms.</strong> <em>Treasury note</em>: a US government bond; its price rises when yields fall. <em>IEF / TLT</em>: iShares ETFs
+holding 7-10 year and 20+ year Treasuries; they pay a distribution every month. <em>Zero-coupon yield</em>: the
+Federal Reserve's daily estimate of the yield on a bond with one payment; from it a clean daily return of a
+10-year zero is computed (development data). <em>Excess return</em>: return minus what a Treasury bill paid over the
+same days. <em>Window</em>: the last <span class="arithmatex">\(k\)</span> trading days of a month. <em>Index extension</em>: at each month-end the big bond
+indexes add newly issued bonds and lengthen; funds tracking them must buy longer bonds at that close.</p>
+<h2>B0: the paper reproduces (10-year zero, 1990 to 2018, 348 months)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>last <span class="arithmatex">\(k\)</span> days</th>
+<th>ours: mean (t)</th>
+<th>paper</th>
+<th>rest of month, ours</th>
+<th>paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.145% (4.69)</td>
+<td>0.14%</td>
+<td>0.31%</td>
+<td>0.19%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.211% (4.90)</td>
+<td>0.20%</td>
+<td>0.24%</td>
+<td>0.13%</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>0.260% (4.90)</strong></td>
+<td><strong>0.25%</strong></td>
+<td>0.19%</td>
+<td>0.07%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.254% (4.35)</td>
+<td>0.24%</td>
+<td>0.20%</td>
+<td>0.10%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0.300% (4.85)</td>
+<td>0.28%</td>
+<td>0.15%</td>
+<td>0.06%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Window means match the paper's Table 1 to within 0.02 points. Our rest-of-month returns are higher than the
+paper's (a different bill series, probably); they enter no gate. Before 1990 there is nothing: 1972 to 1989,
+<span class="arithmatex">\(k\)</span> = 3 gives +0.04% (t 0.48). Five-year blocks (<span class="arithmatex">\(k\)</span> = 3, % a month): 1990-94 0.15, 1995-99 0.26, 2000-04 0.31,
+2005-09 0.22, 2010-14 0.34, 2015-18 0.28 (paper: 0.15, 0.25, 0.30, 0.21, 0.33, 0.27).</p>
+<h2>B1: four configurations, all pass; frozen IEF, k = 5</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Config (ETF-sized: IEF = 0.70 x 10-yr zero, TLT = 0.81 x 20-yr)</th>
+<th>1990-2018 % (t)</th>
+<th>2009-18 % (t)</th>
+<th>in − out, bp/day (t)</th>
+<th>gross per trip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEF k=3</td>
+<td>0.18 (4.90)</td>
+<td>0.20 (3.58)</td>
+<td>6.2 (3.13)</td>
+<td>20 bp</td>
+</tr>
+<tr>
+<td><strong>IEF k=5</strong></td>
+<td>0.21 (4.86)</td>
+<td>0.26 (<strong>3.84</strong>)</td>
+<td>5.2 (3.19)</td>
+<td>26 bp</td>
+</tr>
+<tr>
+<td>TLT k=3</td>
+<td>0.43 (5.60)</td>
+<td>0.44 (3.49)</td>
+<td>15.2 (3.28)</td>
+<td>45 bp</td>
+</tr>
+<tr>
+<td>TLT k=5</td>
+<td>0.49 (5.44)</td>
+<td>0.52 (3.58)</td>
+<td>11.6 (3.09)</td>
+<td>53 bp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frozen by the highest 2009-2018 t. Stooq was unavailable, so (e) is IEF's own 8 windows of May to December
+2018: +1.20, +0.34, −0.06, −0.32, +0.12, −0.32, +0.41, +0.90% (no gate). Configurations examined: 4, plus the
+ten B0 rows. PREREG commit <code>572659e</code>.</p>
+<p><img alt="profile" src="r5b_month_end_treasuries/figs/B_profile.png" /></p>
+<h2>B2: the test, January 2019 to October 2026 (94 month-ends, IEF closes and distributions)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Required</th>
+<th>Result</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mean net window excess &gt; 0, t ≥ 2.0</td>
+<td>+19.0 bp, t 2.39</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>inside − outside &gt; 0, t ≥ 1.65</td>
+<td>+7.0 bp a day, t 3.67</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mean gross window return ≥ 15 bp</td>
+<td>28.6 bp</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>&gt; 0 in ≥ 5 of 8 years; &gt; 0 without March 2020; net &gt; 0 at double cost</td>
+<td>6 of 8 (2021 −1.2, 2023 −4.8 bp); 21.7 bp; 15.0 bp</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>at most 1 of 20 earlier windows beats the real one</td>
+<td>exactly 1 (19 days earlier: 25.5 vs 23.0 bp)</td>
+<td>yes, at the limit</td>
+</tr>
+<tr>
+<td>6</td>
+<td>$2,500 retail, real commissions, profit &gt; 0</td>
+<td>+$553</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>TLT, same window, mean &gt; 0</td>
+<td>+32.2 bp (t 1.82)</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>ex-dates inside windows handled</td>
+<td>none inside; December windows run 22-27 to 29-31 Dec, after the mid-December ex-dates</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="blocks" src="r5b_month_end_treasuries/figs/B_blocks.png" /></p>
+<p><img alt="shift" src="r5b_month_end_treasuries/figs/B_shift.png" /></p>
+<p><img alt="hist" src="r5b_month_end_treasuries/figs/B_hist.png" /></p>
+<p><img alt="equity" src="r5b_month_end_treasuries/figs/B_equity.png" /></p>
+<p><strong>Information.</strong> Quarter-end windows averaged <strong>−6.7 bp</strong>, other month-ends <strong>+37.5 bp</strong>. Worst window December
+2022 (−155 bp), best February 2020 (+258 bp). Growth of $1 over the test: $1.257 for the window rule (net),
+$1.066 for holding IEF all month. The profile shows the gain spread over the last five days, not piled on the
+last one as in development, which may be what front-running looks like.</p>
+<h2>Dollars</h2>
+<p><span class="arithmatex">\(2,500 sleeve: about **\)</span>71 a year** after commissions (24 orders a year), worst window
+−<span class="arithmatex">\(38, money in use about 60 trading days a year. At this size the commission minimum (\)</span>0.35 a side) costs
+about 3 bp a round trip; at $10,000 the same rule earns about $300 a year. TLT earned about 1.4 times as much a
+window (32 bp) with more risk (t 1.82).</p>
+<h2>How it would run through IBKR</h2>
+<p>No market data. Buy dates and sell dates of a year are known on 1 January from the NYSE calendar. Two MOC
+orders a month in a Nasdaq-listed ETF: Nasdaq accepts MOC orders until 15:55 ET and LOC until 15:58
+(<a href="https://www.nasdaqtrader.com/content/productsservices/Trading/ClosingCrossfaq.pdf">Nasdaq closing cross FAQ</a>);
+IBKR asks for MOC orders about 15 minutes before the close
+(<a href="https://www1.interactivebrokers.com/en/trading/orders/moc.php">IBKR MOC page</a>), so enter them in the morning
+(whether IBKR accepts a day-ahead GTD MOC was not checked). Cash account: buy with settled cash, sell 5 days
+later, no day trades. IEF is an ordinary 1940-Act ETF (1099 tax form, no K-1; not checked against IBKR's
+complex-products list).</p>
+<h2>Six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>none needed: dates known a year ahead</td>
+</tr>
+<tr>
+<td>Cost ≥ 3x round trip</td>
+<td>28.6 bp gross vs about 5 bp retail round trip: passes (5.7x)</td>
+</tr>
+<tr>
+<td>Explicit exit</td>
+<td>MOC in, MOC out, official closing prices</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>positive in 9 of 11 five-year blocks since 1972 (all since 1987), 6 of 8 test years, both ETFs</td>
+</tr>
+<tr>
+<td>Executable via IBKR</td>
+<td>two MOC orders a month, no data</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>cash, $2,500 for 5 days a month, no leverage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which gate decided it:</strong> the pre-registered pass rule, all items; the closest call was item 5 (one
+shifted window higher, the limit). <strong>Most surprising:</strong> the bump moved off quarter-ends in the test (quarter
+ends −6.7 bp, other months +37.5 bp), the opposite of a window-dressing story. <strong>What I would test next with
+my own money:</strong> paper-trade IEF over the last 5 days for six months in round 6 and record the actual MOC fills,
+and look again at whether the effect has drifted earlier in the month (the 19-days-earlier window).
+Spend: $0 beyond Task 0.</p></article><article><h1 id="r4">R5-C: ahead of the rebalancers (hold the index when 60/40 funds must buy stocks)</h1>
+<p><strong>Bottom line: STOP at reproduction gate C0.</strong> Half of the paper reproduces from free data and half does not.
+The <strong>calendar</strong> signal (funds rebalance at month-end, so stocks that ran ahead of bonds during the month are
+sold in the last week) reproduces at full size: <span class="arithmatex">\(b_4\)</span> = −0.27 (t −3.94; paper −0.26, t −3.8), and the paper's
+long-short strategy earns a Sharpe ratio of 0.91 (paper 1.11). The <strong>threshold</strong> signal (funds rebalance when
+the stock weight drifts far enough) comes out at half the paper's size: <span class="arithmatex">\(b_1\)</span> = −0.18 (t −2.13) against the
+paper's −0.37 (t −3.4); the gate needs t ≤ −2.5. No pre-registration, no test. An information-only look at the
+test years (2023-03 to 2026-11) finds nothing at all: the paper's strategy averaged zero (t −0.04).</p>
+<p><strong>Terms.</strong> <em>60/40 fund</em>: holds 60% stocks and 40% bonds and trades back to that mix. <em>Drift</em>: the stock weight
+after a day of returns, <span class="arithmatex">\(D(w) = w(1+R^S)/(w(1+R^S)+(1-w)(1+R^B))\)</span>. <em>Thr</em>: the average, over 26 thresholds
+from 0 to 2.5%, of how far a threshold-rebalanced portfolio's stock weight has drifted above 60%. <em>Cal</em>: the
+drift since the start of the month of a portfolio rebalanced on the first trading day. Positive means funds
+hold too many stocks and must sell. <em>w</em>: the paper's strategy weight, <span class="arithmatex">\(\tfrac12(-\text{Thr}/1.5\% + \text{CalMod})\)</span>,
+positive when funds must buy stocks. <em>Alpha</em>, <em>on − off</em>, <em>L0/L15/L1</em>: as in R5-A.</p>
+<h2>C0: reproduction (market and 10-year zero, 1997-09-10 to 2023-03-17)</h2>
+<p>Reading chosen on rebalance counts only: "as written" gives 10.8 rebalances a year at δ = 1.1% (paper about 12)
+and 2.7 at δ = 2.5% (paper about 4); inside the pre-set band, so the as-written reading is used. Alignment:
+"one day earlier" (b4 t −3.94, closer to the paper's −3.8 than the as-written −2.45).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>ours 1997-2023</th>
+<th>paper</th>
+<th>ours 1972-1997</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(b_1\)</span> (Thr), s.e.</td>
+<td><strong>−0.183 (0.086), t −2.13</strong></td>
+<td>−0.37 (0.11)</td>
+<td>−0.087, t −1.30</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b_4\)</span> (Cal x last week), s.e.</td>
+<td>−0.267 (0.068), t −3.94</td>
+<td>−0.26 (0.07)</td>
+<td>−0.057, t −0.81</td>
+</tr>
+<tr>
+<td>paper strategy: return, vol, Sharpe</td>
+<td>9.9%, 10.8%, <strong>0.91</strong></td>
+<td>10.2%, 9.2%, 1.11</td>
+<td>−3.6%, 6.6%, −0.55</td>
+</tr>
+<tr>
+<td>Sharpe without 2008-09 and March 2020</td>
+<td>0.72</td>
+<td>0.90</td>
+<td></td>
+</tr>
+<tr>
+<td>stock leg, bp per s.d.: Thr / Cal in last week</td>
+<td>−6.6 / −19.7</td>
+<td>about −16 / −17</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Gate: <span class="arithmatex">\(b_1\)</span> t ≤ −2.5 fails; <span class="arithmatex">\(b_4\)</span> and the Sharpe ratio pass. Nothing before 1997, as the paper says. The
+difference in <span class="arithmatex">\(b_1\)</span> may come from the inputs (the paper used S&amp;P 500 and Treasury futures; we used the CRSP
+market and a fitted zero-coupon bond) or from its macro controls, which the spec dropped.</p>
+<p><img alt="signals" src="r5c_rebalancing_pressure/figs/C_signals.png" /></p>
+<p><img alt="calendar, development" src="r5c_rebalancing_pressure/figs/C_calendar_dev.png" /></p>
+<h2>C1 (computed, but moot after the C0 stop)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>θ</th>
+<th>round trips</th>
+<th>on − off (t)</th>
+<th>alpha a year (t)</th>
+<th>gate failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.10</td>
+<td>581</td>
+<td>16.7 bp (4.08)</td>
+<td>+4.2% (2.14)</td>
+<td>c (needs 2.5)</td>
+</tr>
+<tr>
+<td>0.25</td>
+<td>476</td>
+<td>20.3 bp (4.00)</td>
+<td>+4.0% (2.09)</td>
+<td>c</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>229</td>
+<td>24.9 bp (3.01)</td>
+<td>+1.8% (1.16)</td>
+<td>c</td>
+</tr>
+</tbody>
+</table></div>
+<p>It would have stopped here too. Gate (f) passed: with R5-A's signal in the same regression, <span class="arithmatex">\(w_t\)</span> keeps
+t 3.28 (correlation of the two signals 0.48), so the rebalancing signal is more than the rubber band.
+Configurations examined: 2 readings + 2 alignments + 3 thresholds = 7.</p>
+<h2>Information only: 2023-03-20 to 2026-11-25 (not a test)</h2>
+<p>Run after every round 5 pre-registration was committed, θ = 0.10 (the freeze rule's choice). SPY and IEF,
+inputs to 15:50.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>paper strategy (L15): mean, t, Sharpe</td>
+<td>−0.04 bp a day, t −0.04, −0.02</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(b_1\)</span>, <span class="arithmatex">\(b_4\)</span> in the test years</td>
+<td>+0.16 (t 0.75), −0.03 (t −0.18): no effect</td>
+</tr>
+<tr>
+<td>long-only rule, L15: total, on − off (t), alpha (t)</td>
+<td>+22.3%, 11.1 bp (0.99), −4.3% a year (−1.20)</td>
+</tr>
+<tr>
+<td>placebo rank</td>
+<td>89th percentile (needs 95th)</td>
+</tr>
+<tr>
+<td>with R5-A's signal: t on w</td>
+<td>−0.13 (overlap, correlation 0.36)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Against the planned pass rule it would have failed items 1, 2, 4 and 5. The test span (3.7 years) gives the
+paper's strategy an expected t of about 2.1 at full size, so a zero is weak evidence that the effect is gone;
+here, though, the estimate is zero rather than small.</p>
+<p><img alt="coefficients" src="r5c_rebalancing_pressure/figs/C_coef.png" /></p>
+<p><img alt="profile" src="r5c_rebalancing_pressure/figs/C_profile.png" /></p>
+<p><img alt="calendar, test" src="r5c_rebalancing_pressure/figs/C_calendar_test.png" /></p>
+<p><img alt="timing" src="r5c_rebalancing_pressure/figs/C_timing.png" /></p>
+<p><img alt="equity" src="r5c_rebalancing_pressure/figs/C_equity.png" /></p>
+<p><img alt="components" src="r5c_rebalancing_pressure/figs/C_components.png" /></p>
+<p><img alt="placebo" src="r5c_rebalancing_pressure/figs/C_placebo.png" /></p>
+<p><img alt="overlap" src="r5c_rebalancing_pressure/figs/C_overlap.png" /></p>
+<h2>How it would run through IBKR</h2>
+<p>Two 15:50 snapshots (SPY, IEF); the 27 portfolio weights are rebuilt each day from a stored CSV of daily SPY and
+IEF total returns (date, two returns, ex-dates), so a missed day costs nothing. One MOC order a day at most in
+SPY, with the same NYSE Arca cutoff question as R5-A (IBKR's page says 15:50 for NYSE markets). Cash account, no
+day trades.</p>
+<h2>Six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>15:50 signal; a day late (L1) keeps almost nothing in the information run (+2.2% total)</td>
+</tr>
+<tr>
+<td>Cost ≥ 3x round trip</td>
+<td>development gross 45 bp per round trip at θ 0.10 vs 5 bp: passes</td>
+</tr>
+<tr>
+<td>Explicit exit</td>
+<td>MOC at official closes</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>development blocks pass; reproduction of <span class="arithmatex">\(b_1\)</span> fails</td>
+</tr>
+<tr>
+<td>Executable via IBKR</td>
+<td>yes (cutoff caveat)</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>cash, $2,500, no leverage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Which gate decided it:</strong> C0, <span class="arithmatex">\(b_1\)</span> t −2.13 (need ≤ −2.5). <strong>Most surprising:</strong> the month-end calendar
+signal reproduces almost to the decimal, while the threshold signal comes out at half size, and in the test
+years both vanish. <strong>What I would test next with my own money:</strong> nothing from this experiment; the month-end
+part is better traded in bonds (R5-B). Spend: $0 beyond Task 0.</p></article>
+</body></html>

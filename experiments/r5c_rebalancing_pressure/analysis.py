@@ -273,6 +273,12 @@ def main():
         summ["C2"] = test(d_all, summ)
         summ["decision"] = summ["C2"]["verdict"]
         summ["stage_done"] = "test"
+    elif stage == "info":
+        th = max(summ["C1"]["thresholds"], key=lambda k: summ["C1"]["thresholds"][k]["L0"]["alpha_t"])
+        summ["info_theta"] = th
+        out = test(d_all, summ)
+        out["note"] = "information only, after the C0 stop; not a test"
+        summ["info_after_stop"] = out
     sp.parent.mkdir(parents=True, exist_ok=True)
     sp.write_text(json.dumps(summ, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
@@ -322,7 +328,7 @@ def calendar_fig(g, name, title, extra=None):
 # ----------------------------------------------------------------------------- C2
 def test(d, summ):
     reading, align = summ["C0"]["reading"], summ["C0"]["alignment"]
-    theta = float(summ["C1"]["frozen"])
+    theta = float(summ["C1"]["frozen"] or summ.get("info_theta"))
     # inputs: market and 10-yr zero to April 2018, SPY and IEF from May 2018
     rs = pd.concat([d.mkt.loc["1990-01-02":"2018-04-30"], d.spy_tr.loc["2018-05-01":TEST1]]).fillna(0)
     rb = pd.concat([d.tsy10.loc["1990-01-02":"2018-04-30"], d.ief_tr.loc["2018-05-01":TEST1]]).fillna(0)

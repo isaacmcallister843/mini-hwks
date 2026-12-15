@@ -241,3 +241,7 @@ those days than on others (t 2.78), yet its alpha was t 0.52.
 * 2026-12-14: round 6 designed. Specs in `experiments/round6/specs/`, branch
   `claude/project-thread-ei4f4e` (fast-forwarded to `ecc204c` first).
 * 2026-12-14: round 6 summary page for Isaac: https://claude.ai/artifact/QrXwgf7teaepX3NNPdroou
+* 2026-12-15: round 6 run on branch `claude/project-thread-rfmek7` (R6-A PREREG `d58485e`): **R6-A A1 failed**
+  (pooled t 1.78, US-adjusted t −0.40: R5-B is a US-only effect; kit delivered); R6-B stopped at B1(b)
+  (2006-18 t −0.04); R6-C stopped at C0 (12 funds of 30). `experiments/ROUND6_REPORT.md`. Spend $0.05; ledger
+  $16.99.

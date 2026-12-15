@@ -1,0 +1,1513 @@
+{
+ "round": 6,
+ "date": "2026-12-15",
+ "branch": "claude/project-thread-rfmek7",
+ "spend_usd": {
+  "task0": 0.0506,
+  "R6-A": 0.0,
+  "R6-B": 0.0,
+  "R6-C": 0.0,
+  "round_total": 0.0506,
+  "caps": {
+   "task0": 0.3,
+   "R6-A": 0.5,
+   "R6-B": 0.1,
+   "R6-C": 2.0,
+   "round": 4.0
+  },
+  "ledger_total_all_rounds": 16.99
+ },
+ "r3c": "not run: SEC_USER_AGENT is not set",
+ "cefconnect": "not used: no approval from Isaac",
+ "experiments": {
+  "task0": {
+   "verdict": "done; UK, DE, JP curves (Canada blocked, skipped); 10 bond ETFs, none dropped; NYSE calendar; R5-A: the fall, not the risk",
+   "report": "experiments/r6_task0/report/REPORT.md",
+   "summary": {
+    "intl_checks": {
+     "compounding_uk": {
+      "days": 2273,
+      "mean_abs_err_continuous_bp": 0.024068092519010275,
+      "mean_abs_err_annual_bp": 0.8199728522652955
+     },
+     "I1_days_per_year": {
+      "DE": {
+       "min": 99,
+       "max": 257,
+       "years_outside_240_262": [
+        1997
+       ]
+      },
+      "JP": {
+       "min": 241,
+       "max": 249,
+       "years_outside_240_262": []
+      },
+      "UK": {
+       "min": 250,
+       "max": 254,
+       "years_outside_240_262": []
+      }
+     },
+     "I2_ann_sd_pct": {
+      "DE": {
+       "1990": 8.06,
+       "2000": 7.33,
+       "2010": 6.72,
+       "2020": 7.86
+      },
+      "JP": {
+       "1980": 2.8,
+       "1990": 5.81,
+       "2000": 4.27,
+       "2010": 2.71,
+       "2020": 3.6
+      },
+      "UK": {
+       "1980": 6.56,
+       "1990": 10.46,
+       "2000": 7.59,
+       "2010": 7.61,
+       "2020": 9.53
+      }
+     },
+     "I2_weekly_corr_with_us_tsy10": {
+      "DE": 0.645,
+      "JP": 0.313,
+      "UK": 0.657
+     },
+     "I3_above_5pct": {
+      "DE": 0,
+      "JP": 0,
+      "UK": 1
+     },
+     "coverage": {
+      "DE": {
+       "first": "1997-08-08",
+       "last": "2026-11-30",
+       "days": 7441
+      },
+      "JP": {
+       "first": "1989-12-04",
+       "last": "2026-11-30",
+       "days": 9077
+      },
+      "UK": {
+       "first": "1989-12-04",
+       "last": "2026-11-30",
+       "days": 9348
+      }
+     }
+    },
+    "etf_checks": {
+     "BND": {
+      "cross_days": 2097,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "BNDX": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "EMB": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0,
+      "dist_rows": 105,
+      "dist_exdates_not_trading_days": []
+     },
+     "IEI": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0,
+      "dist_rows": 104,
+      "dist_exdates_not_trading_days": []
+     },
+     "MBB": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0,
+      "dist_rows": 104,
+      "dist_exdates_not_trading_days": []
+     },
+     "SHY": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0,
+      "dist_rows": 104,
+      "dist_exdates_not_trading_days": []
+     },
+     "VCIT": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "VCLT": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "VGIT": {
+      "cross_days": 2156,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "VGLT": {
+      "cross_days": 2157,
+      "overlap_days": 605,
+      "share_equal_to_cent": 1.0,
+      "max_abs_diff": 0.0
+     }
+    },
+    "r5a_closing": {
+     "bill_rate_unit_check": {
+      "rf_last_day": "2026-10-30",
+      "rf_on_last_day": 0.0002,
+      "dtb3_on_last_day_pct": 3.99,
+      "dtb3_over_100_over_252": 0.00015833333333333335,
+      "mean_ratio_rf_to_dtb3_conv_last_40d": 1.0726036420057377
+     },
+     "L0_dev_alpha": {
+      "alpha_ann_pct": 2.3000154206601713,
+      "alpha_t": 1.7450575326777078,
+      "beta": 0.20220203858799052,
+      "share_invested": 0.04908835904628331
+     },
+     "L15_test_alpha": {
+      "alpha_ann_pct": 1.5222967144322437,
+      "alpha_t": 0.7175403657516539,
+      "beta": 0.24476527107309315,
+      "share_invested": 0.08203321590337191
+     },
+     "dev_market_L0": {
+      "indicator_alone_bp": 30.265551278466965,
+      "indicator_alone_t": 2.7697531550744623,
+      "indicator_with_var_bp": 31.800842977096742,
+      "indicator_with_var_t": 2.8059135704836113,
+      "var_coef": -0.5571480933533355,
+      "var_t": -0.3541061801070344,
+      "days": 4990,
+      "top_decile_variance_table": {
+       "S >= 1%": {
+        "mean_next_excess_bp": 63.928571428571416,
+        "t": 1.9787487311009442,
+        "days": 98
+       },
+       "0 < S < 1%": {
+        "mean_next_excess_bp": -8.623999999999995,
+        "t": -0.39117312906292984,
+        "days": 125
+       },
+       "S <= 0": {
+        "mean_next_excess_bp": -3.6340579710144953,
+        "t": -0.2889425296421325,
+        "days": 276
+       }
+      }
+     },
+     "test_spy_L15": {
+      "indicator_alone_bp": 35.50016662966411,
+      "indicator_alone_t": 1.395590572056278,
+      "indicator_with_var_bp": 32.27745307897736,
+      "indicator_with_var_t": 1.361173870387183,
+      "var_coef": 0.8279758844697481,
+      "var_t": 0.43974449412295064,
+      "days": 1986,
+      "top_decile_variance_table": {
+       "S >= 1%": {
+        "mean_next_excess_bp": 54.10336285735286,
+        "t": 0.718152444995216,
+        "days": 35
+       },
+       "0 < S < 1%": {
+        "mean_next_excess_bp": -15.56149188641712,
+        "t": -0.4055596555489532,
+        "days": 45
+       },
+       "S <= 0": {
+        "mean_next_excess_bp": 1.1618690938806162,
+        "t": 0.07046258287731383,
+        "days": 119
+       }
+      }
+     },
+     "test_qqq_L15": {
+      "indicator_alone_bp": 38.62317599121467,
+      "indicator_alone_t": 2.3051394350194236,
+      "indicator_with_var_bp": 37.22511824617002,
+      "indicator_with_var_t": 2.1305580183729074,
+      "var_coef": 0.7887228879021534,
+      "var_t": 0.40918763211171183,
+      "days": 1861,
+      "top_decile_variance_table": {
+       "S >= 1%": {
+        "mean_next_excess_bp": 88.69244062495677,
+        "t": 1.4764354840865423,
+        "days": 41
+       },
+       "0 < S < 1%": {
+        "mean_next_excess_bp": -25.789620036090195,
+        "t": -0.5282348158849168,
+        "days": 38
+       },
+       "S <= 0": {
+        "mean_next_excess_bp": -7.486638058522845,
+        "t": -0.3783922748593915,
+        "days": 108
+       }
+      }
+     }
+    }
+   }
+  },
+  "R6-A": {
+   "verdict": "A1 FAIL (pooled t 1.78; US-adjusted t -0.40): the month-end bid is seen in US data only; kit delivered",
+   "prereg_commit": "d58485e",
+   "report": "experiments/r6a_month_end/report/REPORT.md",
+   "summary": {
+    "prereg_commit": "d58485e",
+    "A1": {
+     "pass_items": {
+      "1": false,
+      "2": true,
+      "3": true,
+      "4": false
+     },
+     "pass": false,
+     "pooled": {
+      "mean_bp_per_day": 1.3592034332024878,
+      "nw3_t": 1.7766887652467411,
+      "months": 443,
+      "mean_2019_2026_bp": 1.5069725803798582,
+      "t_2019_2026": 0.9220275856353535
+     },
+     "pooled_us_adjusted": {
+      "mean_bp_per_day": -0.21885047968405832,
+      "nw3_t": -0.3966584375047137
+     },
+     "per_market": {
+      "DE": {
+       "mean_bp": 0.7517386008678637,
+       "t": 0.6755896406246737,
+       "months": 351
+      },
+      "JP": {
+       "mean_bp": 0.3736163775371809,
+       "t": 0.5947949880392037,
+       "months": 443
+      },
+      "UK": {
+       "mean_bp": 3.2131105080329463,
+       "t": 2.6304811951608844,
+       "months": 443
+      }
+     },
+     "per_market_us_adjusted": {
+      "DE": {
+       "mean_bp": -1.2033803130970044,
+       "t": -1.5201058342235576,
+       "months": 351
+      },
+      "JP": {
+       "mean_bp": -0.05222647060097411,
+       "t": -0.0875174783667073,
+       "months": 443
+      },
+      "UK": {
+       "mean_bp": 0.7183911642652023,
+       "t": 0.7391639121730941,
+       "months": 443
+      }
+     },
+     "us_regression_coefs_[const,same,prev]": {
+      "DE": [
+       5.70156765792455e-05,
+       0.17749658158682324,
+       0.39370490279110704
+      ],
+      "JP": [
+       5.305927874444447e-05,
+       0.050513003924662334,
+       0.10717006644699362
+      ],
+      "UK": [
+       9.168999464025397e-05,
+       0.4770831610430499,
+       0.14497892749910704
+      ]
+     },
+     "us_same_statistic": {
+      "mean_bp": 5.6308342961271,
+      "t": 4.445614662983531,
+      "months": 443
+     },
+     "ungated_k3_pooled": {
+      "mean_bp": 1.5411018318079683,
+      "nw3_t": 1.737491350222425
+     },
+     "ungated_k3_per_market": {
+      "DE": {
+       "mean_bp": 1.7857404886445971,
+       "t": 1.3049638019295704,
+       "months": 352
+      },
+      "JP": {
+       "mean_bp": -0.8547708279876237,
+       "t": -1.1656786241302457,
+       "months": 443
+      },
+      "UK": {
+       "mean_bp": 4.35426886310473,
+       "t": 2.854707046475394,
+       "months": 443
+      }
+     },
+     "ungated_decades": {
+      "DE": {
+       "1990s": {
+        "mean_bp": -3.2562069082457934,
+        "t": -0.9858384877020899,
+        "months": 28
+       },
+       "2000s": {
+        "mean_bp": -0.7593351871284583,
+        "t": -0.4230129749662116,
+        "months": 120
+       },
+       "2010s": {
+        "mean_bp": 2.774913862307705,
+        "t": 1.4312619144792444,
+        "months": 120
+       },
+       "2020s": {
+        "mean_bp": 1.3634289314938883,
+        "t": 0.542934903778932,
+        "months": 83
+       }
+      },
+      "JP": {
+       "1990s": {
+        "mean_bp": 0.6396174736839652,
+        "t": 0.3821806958909569,
+        "months": 120
+       },
+       "2000s": {
+        "mean_bp": 0.2186135514502815,
+        "t": 0.18365235026941212,
+        "months": 120
+       },
+       "2010s": {
+        "mean_bp": -0.08874964574733918,
+        "t": -0.1224999481656792,
+        "months": 120
+       },
+       "2020s": {
+        "mean_bp": 0.8816179484643653,
+        "t": 0.7472993298618762,
+        "months": 83
+       }
+      },
+      "UK": {
+       "1990s": {
+        "mean_bp": 0.042346115461168905,
+        "t": 0.014921375220004243,
+        "months": 120
+       },
+       "2000s": {
+        "mean_bp": 3.9345206104936685,
+        "t": 1.8722907475040964,
+        "months": 120
+       },
+       "2010s": {
+        "mean_bp": 6.656147679520529,
+        "t": 3.1527811649212594,
+        "months": 120
+       },
+       "2020s": {
+        "mean_bp": 1.7764605590548386,
+        "t": 0.67196453478398,
+        "months": 83
+       }
+      },
+      "pooled": {
+       "1990s": {
+        "mean_bp": -0.1548251644987411,
+        "t": -0.0858805943285312,
+        "months": 120
+       },
+       "2000s": {
+        "mean_bp": 1.131266324938497,
+        "t": 0.8321272271710094,
+        "months": 120
+       },
+       "2010s": {
+        "mean_bp": 3.1141039653602984,
+        "t": 2.204286067028335,
+        "months": 120
+       },
+       "2020s": {
+        "mean_bp": 1.340502479671031,
+        "t": 0.725798917544595,
+        "months": 83
+       }
+      },
+      "pooled_us_adjusted": {
+       "1990s": {
+        "mean_bp": -1.520499169563738,
+        "t": -0.8882396200082445,
+        "months": 120
+       },
+       "2000s": {
+        "mean_bp": 0.87030242056501,
+        "t": 0.8997554324854388,
+        "months": 120
+       },
+       "2010s": {
+        "mean_bp": 0.7318775108405788,
+        "t": 0.9416368681676385,
+        "months": 120
+       },
+       "2020s": {
+        "mean_bp": -1.286174143627229,
+        "t": -1.0954769556983293,
+        "months": 83
+       }
+      }
+     }
+    },
+    "A2": {
+     "b_kind_of_month": {
+      "1990-2004": {
+       "refunding (Feb, May, Aug, Nov)": {
+        "window_bp": 38.11161095965238,
+        "t": 2.4582869911336,
+        "months": 60,
+        "last_day_bp": 10.13087190511785,
+        "last_day_t": 1.5289593250409896
+       },
+       "quarter-end (Mar, Jun, Sep, Dec)": {
+        "window_bp": 13.617432715486299,
+        "t": 0.8106879445687274,
+        "months": 60,
+        "last_day_bp": 17.066997017573314,
+        "last_day_t": 2.2268896350912475
+       },
+       "other (Jan, Apr, Jul, Oct)": {
+        "window_bp": 37.11561848159554,
+        "t": 2.4147818728582333,
+        "months": 60,
+        "last_day_bp": 19.794639916700103,
+        "last_day_t": 2.4245450741904953
+       }
+      },
+      "2005-2018": {
+       "refunding (Feb, May, Aug, Nov)": {
+        "window_bp": 42.75094371703011,
+        "t": 2.999760850793239,
+        "months": 56,
+        "last_day_bp": 10.673888181615139,
+        "last_day_t": 1.4580382479403944
+       },
+       "quarter-end (Mar, Jun, Sep, Dec)": {
+        "window_bp": 32.67296205397141,
+        "t": 2.381265234090747,
+        "months": 56,
+        "last_day_bp": -3.2879054243776418,
+        "last_day_t": -0.4436735912997092
+       },
+       "other (Jan, Apr, Jul, Oct)": {
+        "window_bp": 16.084162613147807,
+        "t": 1.069753867098532,
+        "months": 56,
+        "last_day_bp": 32.17962516046856,
+        "last_day_t": 4.269949667644162
+       }
+      },
+      "2019-2026 (test years, read in R5-B)": {
+       "refunding (Feb, May, Aug, Nov)": {
+        "window_bp": 52.26813400058508,
+        "t": 2.759486363217887,
+        "months": 31,
+        "last_day_bp": 20.90843561986223,
+        "last_day_t": 1.948961327495284
+       },
+       "quarter-end (Mar, Jun, Sep, Dec)": {
+        "window_bp": -12.007939012066105,
+        "t": -0.6714177387947026,
+        "months": 31,
+        "last_day_bp": -2.747821125001384,
+        "last_day_t": -0.3434814645778342
+       },
+       "other (Jan, Apr, Jul, Oct)": {
+        "window_bp": 32.620458169706666,
+        "t": 1.911812822601547,
+        "months": 32,
+        "last_day_bp": 5.734730048159836,
+        "last_day_t": 0.7167035302891385
+       }
+      }
+     },
+     "b_kind_of_month_IEF_test": {
+      "refunding (Feb, May, Aug, Nov)": {
+       "window_bp": 46.276733001998096,
+       "t": 3.3144679089310713,
+       "months": 31
+      },
+      "quarter-end (Mar, Jun, Sep, Dec)": {
+       "window_bp": -6.671992259663638,
+       "t": -0.5358920399902712,
+       "months": 31
+      },
+      "other (Jan, Apr, Jul, Oct)": {
+       "window_bp": 29.056455633312552,
+       "t": 2.172994405104088,
+       "months": 32
+      }
+     },
+     "c_maturity": {
+      "1990-2004": {
+       "tsy5": {
+        "window_excess_bp": 18.178516520735656,
+        "t": 3.576187175644,
+        "yield_change_bp": -2.5515439170449974,
+        "yield_change_t": -2.5127986062952394,
+        "months": 180
+       },
+       "tsy10": {
+        "window_excess_bp": 29.614887385578065,
+        "t": 3.2297295700326916,
+        "yield_change_bp": -2.2313715422066656,
+        "yield_change_t": -2.435495235894027,
+        "months": 180
+       },
+       "tsy20": {
+        "window_excess_bp": 63.416344265268705,
+        "t": 3.876277263656884,
+        "yield_change_bp": -2.738284016449996,
+        "yield_change_t": -3.36204606743828,
+        "months": 180
+       }
+      },
+      "2005-2018": {
+       "tsy5": {
+        "window_excess_bp": 18.792375185478857,
+        "t": 4.720401665555626,
+        "yield_change_bp": -2.8121426223005597,
+        "yield_change_t": -3.5449669842243767,
+        "months": 168
+       },
+       "tsy10": {
+        "window_excess_bp": 30.502689461383106,
+        "t": 3.6853262037509915,
+        "yield_change_bp": -2.3333930860247087,
+        "yield_change_t": -2.8217944868348694,
+        "months": 168
+       },
+       "tsy20": {
+        "window_excess_bp": 58.2141864635374,
+        "t": 3.802717600936681,
+        "yield_change_bp": -2.5035135686965533,
+        "yield_change_t": -3.2807553036904586,
+        "months": 168
+       }
+      },
+      "2019-2026 (test years, read in R5-B)": {
+       "tsy5": {
+        "window_excess_bp": 17.40941299862259,
+        "t": 3.294381198523154,
+        "yield_change_bp": -3.407552671153474,
+        "yield_change_t": -3.2300992106135262,
+        "months": 94
+       },
+       "tsy10": {
+        "window_excess_bp": 24.382135171007466,
+        "t": 2.2943667224331783,
+        "yield_change_bp": -2.2371280455081926,
+        "yield_change_t": -2.110454067731741,
+        "months": 94
+       },
+       "tsy20": {
+        "window_excess_bp": 42.83710942435272,
+        "t": 2.062272022839666,
+        "yield_change_bp": -1.927659321440012,
+        "yield_change_t": -1.8577183782243218,
+        "months": 94
+       }
+      }
+     },
+     "d_rebalancing_regression": {
+      "1990-2004": {
+       "months": 180,
+       "const_bp": -12.665230217671855,
+       "stocks_minus_bonds_mtd": [
+        235.44159996380844,
+        1.0098248530520708
+       ],
+       "bonds_mtd": [
+        372.26099544878923,
+        0.7477101436129543
+       ],
+       "vix": [
+        2.05304436382346,
+        1.3795997847419113
+       ],
+       "units": "window excess in bp on month-to-date returns as decimals (coef/100 = bp per 1%) and VIX points"
+      },
+      "2005-2018": {
+       "months": 168,
+       "const_bp": 55.226729008446945,
+       "stocks_minus_bonds_mtd": [
+        461.5989214477427,
+        1.8442681319641048
+       ],
+       "bonds_mtd": [
+        1100.428495496261,
+        2.0573827587520834
+       ],
+       "vix": [
+        -1.48555238073601,
+        -1.156297005184223
+       ],
+       "units": "window excess in bp on month-to-date returns as decimals (coef/100 = bp per 1%) and VIX points"
+      },
+      "2019-2026 (test years, read in R5-B)": {
+       "months": 94,
+       "const_bp": -0.6837899659675819,
+       "stocks_minus_bonds_mtd": [
+        51.8469737374259,
+        0.19012579936608576
+       ],
+       "bonds_mtd": [
+        321.9649608091411,
+        0.6984747675985654
+       ],
+       "vix": [
+        1.26272904073128,
+        0.8905177904941518
+       ],
+       "units": "window excess in bp on month-to-date returns as decimals (coef/100 = bp per 1%) and VIX points"
+      }
+     },
+     "e_shift": {
+      "1990-2004": {
+       "window_means_bp_by_shift": {
+        "0": 29.614887385578065,
+        "5": -3.91555750479092,
+        "6": -1.340183107037726,
+        "7": 10.621709229897046,
+        "8": 17.784489552148948,
+        "9": 22.065546719458393,
+        "10": 24.037026629959104,
+        "11": 14.312487942396587,
+        "12": 2.220126167861046,
+        "13": 1.0184059120210152,
+        "14": 0.5342446602642124
+       },
+       "rank_of_real_among_11": 1,
+       "next_month_days": {
+        "day+1": {
+         "mean_bp": -2.533563444376186,
+         "t": -0.4691680966651229,
+         "n": 179
+        },
+        "day+2": {
+         "mean_bp": 9.779000375485397,
+         "t": 2.203968179379626,
+         "n": 179
+        },
+        "day+3": {
+         "mean_bp": 1.594033671422875,
+         "t": 0.3703667225330515,
+         "n": 179
+        }
+       }
+      },
+      "2005-2018": {
+       "window_means_bp_by_shift": {
+        "0": 30.502689461383106,
+        "5": 11.921922384675195,
+        "6": 19.221814504622806,
+        "7": 25.910788989059306,
+        "8": 30.86542323373274,
+        "9": 29.102060150981266,
+        "10": 7.751862426059465,
+        "11": 2.3911335564757876,
+        "12": -0.7157435162644388,
+        "13": -5.676896411399575,
+        "14": -13.292073581455822
+       },
+       "rank_of_real_among_11": 2,
+       "next_month_days": {
+        "day+1": {
+         "mean_bp": -3.8364113494239196,
+         "t": -0.7485550688472141,
+         "n": 167
+        },
+        "day+2": {
+         "mean_bp": 0.8607215444193497,
+         "t": 0.2067352083744477,
+         "n": 167
+        },
+        "day+3": {
+         "mean_bp": -11.129672702991224,
+         "t": -2.802489088814119,
+         "n": 167
+        }
+       }
+      },
+      "2019-2026 (test years, read in R5-B)": {
+       "window_means_bp_by_shift": {
+        "0": 24.382135171007466,
+        "5": -13.180578141353834,
+        "6": -15.916873846898405,
+        "7": -22.710510193311897,
+        "8": -17.72280358626547,
+        "9": -1.3209055109196017,
+        "10": -13.935622330571357,
+        "11": -16.41535045197814,
+        "12": -18.54867870681242,
+        "13": -30.340712234078726,
+        "14": -41.257698431754115
+       },
+       "rank_of_real_among_11": 1,
+       "next_month_days": {
+        "day+1": {
+         "mean_bp": 5.785839344306727,
+         "t": 0.7555177801610001,
+         "n": 93
+        },
+        "day+2": {
+         "mean_bp": 2.52831099844154,
+         "t": 0.40088591073532376,
+         "n": 93
+        },
+        "day+3": {
+         "mean_bp": -6.4074422436167815,
+         "t": -0.9607684723677868,
+         "n": 93
+        }
+       }
+      }
+     }
+    },
+    "A3": {
+     "BND": {
+      "window_excess_bp": 27.319179254159963,
+      "window_t": 4.377871873985814,
+      "months": 71,
+      "in_minus_out_bp_day": 8.564572882904907,
+      "in_minus_out_t": 4.865950142083894,
+      "slope_on_tsy10": 0.5458822377851781,
+      "has_dist_table": false,
+      "months_dropped": [
+       "2019-10",
+       "2019-12",
+       "2020-07",
+       "2020-08",
+       "2020-11",
+       "2020-12",
+       "2021-02",
+       "2021-08",
+       "2021-09",
+       "2021-11",
+       "2021-12",
+       "2022-03",
+       "2022-07",
+       "2022-09",
+       "2022-12",
+       "2023-03",
+       "2023-09",
+       "2023-10",
+       "2023-11",
+       "2023-12",
+       "2024-12",
+       "2025-12",
+       "2026-09"
+      ]
+     },
+     "BNDX": {
+      "window_excess_bp": 20.295251824830157,
+      "window_t": 3.6015558066539812,
+      "months": 73,
+      "in_minus_out_bp_day": 5.937114074637246,
+      "in_minus_out_t": 4.034672005991083,
+      "slope_on_tsy10": 0.3588365818707676,
+      "has_dist_table": false,
+      "months_dropped": [
+       "2019-10",
+       "2019-12",
+       "2020-08",
+       "2020-12",
+       "2021-08",
+       "2021-09",
+       "2021-11",
+       "2021-12",
+       "2022-01",
+       "2022-02",
+       "2022-03",
+       "2022-09",
+       "2022-12",
+       "2023-03",
+       "2023-09",
+       "2023-10",
+       "2023-11",
+       "2023-12",
+       "2024-04",
+       "2024-12",
+       "2025-12"
+      ]
+     },
+     "EMB": {
+      "window_excess_bp": 13.328141748047468,
+      "window_t": 1.1707668911050706,
+      "months": 94,
+      "in_minus_out_bp_day": 2.992800726225188,
+      "in_minus_out_t": 1.0279838723315502,
+      "slope_on_tsy10": 0.4871137771490446,
+      "has_dist_table": true,
+      "months_dropped": [],
+      "residual_on_IEF": {
+       "slope": 0.6686655326624433,
+       "window_bp": -6.089733919370969,
+       "t": -0.578593993436106,
+       "months": 94
+      }
+     },
+     "IEI": {
+      "window_excess_bp": 15.93648092999297,
+      "window_t": 3.4178356711468876,
+      "months": 94,
+      "in_minus_out_bp_day": 4.836892563053809,
+      "in_minus_out_t": 4.400318365194657,
+      "slope_on_tsy10": 0.41330865736943917,
+      "has_dist_table": true,
+      "months_dropped": []
+     },
+     "MBB": {
+      "window_excess_bp": 18.39907739688508,
+      "window_t": 2.908187565753146,
+      "months": 94,
+      "in_minus_out_bp_day": 5.527505938106542,
+      "in_minus_out_t": 3.3624242088973864,
+      "slope_on_tsy10": 0.5117437484117746,
+      "has_dist_table": true,
+      "months_dropped": [],
+      "residual_on_IEF": {
+       "slope": 0.6889615193354124,
+       "window_bp": 2.897183054963484,
+       "t": 0.8431422327549611,
+       "months": 94
+      }
+     },
+     "SHY": {
+      "window_excess_bp": 4.926543954225624,
+      "window_t": 2.67336950057301,
+      "months": 94,
+      "in_minus_out_bp_day": 1.7443481792558777,
+      "in_minus_out_t": 3.7978929315149603,
+      "slope_on_tsy10": 0.1390929221286877,
+      "has_dist_table": true,
+      "months_dropped": []
+     },
+     "VCIT": {
+      "window_excess_bp": 34.368234600338035,
+      "window_t": 3.682117721664025,
+      "months": 69,
+      "in_minus_out_bp_day": 9.51464953946157,
+      "in_minus_out_t": 3.310541927810094,
+      "slope_on_tsy10": 0.543307971596849,
+      "has_dist_table": false,
+      "months_dropped": [
+       "2019-10",
+       "2019-12",
+       "2020-05",
+       "2020-06",
+       "2020-07",
+       "2020-08",
+       "2020-09",
+       "2020-12",
+       "2021-02",
+       "2021-08",
+       "2021-11",
+       "2021-12",
+       "2022-01",
+       "2022-03",
+       "2022-07",
+       "2022-09",
+       "2022-12",
+       "2023-03",
+       "2023-05",
+       "2023-09",
+       "2023-10",
+       "2023-12",
+       "2024-12",
+       "2025-12",
+       "2026-09"
+      ],
+      "residual_on_IEF": {
+       "slope": 0.7314755574557511,
+       "window_bp": 12.532812449097024,
+       "t": 1.9641097477373348,
+       "months": 69
+      }
+     },
+     "VCLT": {
+      "window_excess_bp": 67.25405223998128,
+      "window_t": 3.6510458259707237,
+      "months": 61,
+      "in_minus_out_bp_day": 17.924228217130143,
+      "in_minus_out_t": 3.362297264271727,
+      "slope_on_tsy10": 1.0546587328063046,
+      "has_dist_table": false,
+      "months_dropped": [
+       "2019-07",
+       "2019-08",
+       "2019-12",
+       "2020-04",
+       "2020-06",
+       "2020-07",
+       "2020-08",
+       "2020-09",
+       "2020-12",
+       "2021-02",
+       "2021-03",
+       "2021-07",
+       "2021-08",
+       "2021-09",
+       "2021-11",
+       "2021-12",
+       "2022-01",
+       "2022-03",
+       "2022-07",
+       "2022-09",
+       "2022-12",
+       "2023-03",
+       "2023-05",
+       "2023-09",
+       "2023-10",
+       "2023-11",
+       "2023-12",
+       "2024-04",
+       "2024-10",
+       "2024-12",
+       "2025-09",
+       "2025-12",
+       "2026-09"
+      ],
+      "residual_on_IEF": {
+       "slope": 1.3759529719442338,
+       "window_bp": 8.861778045645618,
+       "t": 0.6241388318142683,
+       "months": 61
+      }
+     },
+     "VGIT": {
+      "window_excess_bp": 23.03181894571632,
+      "window_t": 3.875450039501491,
+      "months": 76,
+      "in_minus_out_bp_day": 7.296659749342822,
+      "in_minus_out_t": 5.291158489547509,
+      "slope_on_tsy10": 0.4810441174035257,
+      "has_dist_table": false,
+      "months_dropped": [
+       "2019-10",
+       "2019-12",
+       "2020-07",
+       "2020-08",
+       "2020-12",
+       "2021-08",
+       "2021-09",
+       "2021-11",
+       "2021-12",
+       "2022-03",
+       "2022-09",
+       "2022-12",
+       "2023-03",
+       "2023-09",
+       "2023-10",
+       "2023-12",
+       "2024-12",
+       "2025-12"
+      ]
+     },
+     "VGLT": {
+      "window_excess_bp": 73.5850452731063,
+      "window_t": 3.8320658590834054,
+      "months": 60,
+      "in_minus_out_bp_day": 19.458058550867893,
+      "in_minus_out_t": 3.7395430225218758,
+      "slope_on_tsy10": 1.4296983118254094,
+      "has_dist_table": false,
+      "months_dropped": [
+       "2019-01",
+       "2019-07",
+       "2019-08",
+       "2019-10",
+       "2019-12",
+       "2020-07",
+       "2020-08",
+       "2020-11",
+       "2020-12",
+       "2021-02",
+       "2021-03",
+       "2021-07",
+       "2021-08",
+       "2021-09",
+       "2021-11",
+       "2021-12",
+       "2022-01",
+       "2022-03",
+       "2022-06",
+       "2022-07",
+       "2022-09",
+       "2022-12",
+       "2023-03",
+       "2023-05",
+       "2023-09",
+       "2023-10",
+       "2023-11",
+       "2023-12",
+       "2024-04",
+       "2024-10",
+       "2024-12",
+       "2025-09",
+       "2025-12",
+       "2026-09"
+      ]
+     },
+     "IEF": {
+      "window_excess_bp": 22.952697268918833,
+      "window_t": 2.8987828619692495,
+      "months": 94,
+      "in_minus_out_bp_day": 6.964850687264667,
+      "in_minus_out_t": 3.665743298636751,
+      "slope_on_tsy10": 0.7316558915424599,
+      "has_dist_table": true,
+      "months_dropped": []
+     },
+     "TLT": {
+      "window_excess_bp": 32.16546243685356,
+      "window_t": 1.8230820039713358,
+      "months": 94,
+      "in_minus_out_bp_day": 10.497762196096925,
+      "in_minus_out_t": 2.3517814762727824,
+      "slope_on_tsy10": 1.5278030814831791,
+      "has_dist_table": true,
+      "months_dropped": []
+     }
+    },
+    "A4": {
+     "1. all in the bill ETF (BIL)": {
+      "end_value": 6143.411542700441,
+      "gain_total": 1143.4115427004408,
+      "gain_per_year": 146.33809485043733,
+      "by_year": {
+       "2019": 101.73,
+       "2020": 19.02,
+       "2021": -4.76,
+       "2022": 70.31,
+       "2023": 256.96,
+       "2024": 282.55,
+       "2025": 237.51,
+       "2026": 180.09
+      },
+      "worst_month_usd": -1.5513394160388998,
+      "worst_month": "2020-04",
+      "orders_per_year": 0.2559674961909599
+     },
+     "2. R5-B sleeve, idle days in cash at 0, + $2,500 BIL": {
+      "end_value": 6181.875883139666,
+      "gain_total": 1181.8758831396663,
+      "gain_per_year": 151.26090530786993,
+      "by_year": {
+       "2019": 149.66,
+       "2020": 141.81,
+       "2021": -23.57,
+       "2022": 84.68,
+       "2023": 127.81,
+       "2024": 241.34,
+       "2025": 326.87,
+       "2026": 133.27
+      },
+      "worst_month_usd": -32.677010842508025,
+      "worst_month": "2022-12",
+      "orders_per_year": 24.06094464195023
+     },
+     "3. R5-B sleeve, idle days in BIL (one cash day before each buy), + $2,500 BIL": {
+      "end_value": 6461.5249516584445,
+      "gain_total": 1461.5249516584445,
+      "gain_per_year": 187.05144124831287,
+      "by_year": {
+       "2019": 167.56,
+       "2020": 133.81,
+       "2021": -42.07,
+       "2022": 93.24,
+       "2023": 199.8,
+       "2024": 322.53,
+       "2025": 404.45,
+       "2026": 182.22
+      },
+      "worst_month_usd": -31.43459162037834,
+      "worst_month": "2021-03",
+      "orders_per_year": 48.12188928390046
+     },
+     "4. $2,500 IEF held always + $2,500 BIL": {
+      "end_value": 5736.539230619177,
+      "gain_total": 736.539230619177,
+      "gain_per_year": 94.26505135400336,
+      "by_year": {
+       "2019": 250.95,
+       "2020": 279.7,
+       "2021": -101.27,
+       "2022": -400.1,
+       "2023": 217.2,
+       "2024": 125.24,
+       "2025": 320.29,
+       "2026": 44.54
+      },
+      "worst_month_usd": -114.77455939192987,
+      "worst_month": "2022-09",
+      "orders_per_year": 0.2559674961909599
+     },
+     "_note": "BIL used throughout as the bill ETF (simpler than switching to SGOV in June 2020). Retail costs: timing.retail_cost on a $2,500 position per side, plus 1 bp auction; the 'cash' sleeve earns 0. IEF test months were read in R5-B; this is the account picture of an already-scored rule.",
+     "_sleeve_vs_bil_per_year": 40.713346397875476
+    },
+    "configurations_examined": {
+     "A1_gated": 1,
+     "A1_ungated_views": 3,
+     "A2_tables": 5,
+     "A3_funds": 12,
+     "A4_accounts": 4
+    }
+   }
+  },
+  "R6-B": {
+   "verdict": "STOP at B1(b): 2006-2018 inside minus outside -0.17 bp (t -0.04), alpha -0.57%/yr; B0 reproduces (t 7.95)",
+   "report": "experiments/r6b_turn_of_month/report/REPORT.md",
+   "summary": {
+    "dev": {
+     "B0": {
+      "1926-07..2005-12": {
+       "tom_mean_pct": 0.16143867924528302,
+       "other_mean_pct": 0.01471625057790107,
+       "in_minus_out_bp": 14.672242866737232,
+       "in_minus_out_t": 7.951177980005932,
+       "window_minus_4other_bp": 59.01364367915354,
+       "windows": 953,
+       "window_mean_bp": 64.90014391031396,
+       "window_sd_pct": 2.050864609831018,
+       "alpha_ann_pct": 5.077374692985503,
+       "alpha_t": 7.284056998137322,
+       "beta": 0.1681017264727329,
+       "share_invested": 0.1806344696969697,
+       "growth_of_1": 2559.1112620160293
+      },
+      "1926-07..1986-12": {
+       "tom_mean_pct": 0.1628133608815427,
+       "other_mean_pct": 0.012507077931753844,
+       "in_minus_out_bp": 15.03062829497835,
+       "in_minus_out_t": 7.253623140532083,
+       "window_minus_4other_bp": 60.40682915445659,
+       "windows": 725,
+       "window_mean_bp": 65.40966032715812,
+       "window_sd_pct": 2.019140984820403,
+       "alpha_ann_pct": 5.154274516009124,
+       "alpha_t": 6.702119618547201,
+       "beta": 0.16352351994163192,
+       "share_invested": 0.1778145289721916,
+       "growth_of_1": 361.36816423612527
+      },
+      "1987-01..2005-12": {
+       "tom_mean_pct": 0.1570614035087719,
+       "other_mean_pct": 0.022354456465739313,
+       "in_minus_out_bp": 13.47069470430343,
+       "in_minus_out_t": 3.3539761301664863,
+       "window_minus_4other_bp": 52.66656344918041,
+       "windows": 227,
+       "window_mean_bp": 61.60834603547613,
+       "window_sd_pct": 2.143024185296166,
+       "alpha_ann_pct": 4.711509614104626,
+       "alpha_t": 2.9394770547149314,
+       "beta": 0.18296715224105617,
+       "share_invested": 0.19002920317062996,
+       "growth_of_1": 6.9558613683238795
+      },
+      "gate": {
+       "tom_ge_0.12": true,
+       "other_within_0.02": true,
+       "t_ge_4": true,
+       "pass": true
+      },
+      "papers": {
+       "McConnell-Xu 1926-2005 CRSP VW": "TOM 0.15% a day, other days about 0",
+       "secondary summary 1987-2005": "TOM 0.14%, other about -0.01%",
+       "Lakonishok-Smidt 1897-1986 Dow": "4 TOM days 0.47% vs 0.06% average 4 days"
+      }
+     },
+     "B1": {
+      "1987-2018": {
+       "tom_mean_pct": 0.10817708333333334,
+       "other_mean_pct": 0.028869658446929083,
+       "in_minus_out_bp": 7.930742488640153,
+       "in_minus_out_t": 2.584751488010683,
+       "window_minus_4other_bp": 30.320228043634454,
+       "windows": 383,
+       "window_mean_bp": 41.86809142240609,
+       "window_sd_pct": 2.130125123426119,
+       "alpha_ann_pct": 2.6170797940754085,
+       "alpha_t": 2.1464679973505723,
+       "beta": 0.18155232136845095,
+       "share_invested": 0.1903285802851829,
+       "growth_of_1": 8.808163570594733
+      },
+      "2006-2018": {
+       "tom_mean_pct": 0.03673076923076922,
+       "other_mean_pct": 0.038424631658481305,
+       "in_minus_out_bp": -0.16938624277120107,
+       "in_minus_out_t": -0.036057705161800464,
+       "window_minus_4other_bp": -3.153449542363544,
+       "windows": 155,
+       "window_mean_bp": 12.216403121028977,
+       "window_sd_pct": 2.0882898429918026,
+       "alpha_ann_pct": -0.5692559413903806,
+       "alpha_t": -0.3055971389278812,
+       "beta": 0.17961519144217175,
+       "share_invested": 0.1904616325282788,
+       "growth_of_1": 1.2473353820060218
+      },
+      "exclusions": {
+       "without Oct 1987": {
+        "in_minus_out_bp": 7.159652895100514,
+        "t": 2.355529617407312
+       },
+       "without Sep 2008 to Mar 2009": {
+        "in_minus_out_bp": 7.943728803320638,
+        "t": 2.653279245318066
+       }
+      },
+      "gate": {
+       "a": true,
+       "b": false,
+       "c": true,
+       "d": true,
+       "e": true,
+       "all": false
+      }
+     },
+     "by_decade": {
+      "1920s": {
+       "tom_mean_pct": 0.23416666666666663,
+       "other_mean_pct": 0.024982738780207136,
+       "in_minus_out_bp": 20.918392788645992,
+       "in_minus_out_t": 2.503557131598089,
+       "window_minus_4other_bp": 76.81367454547554,
+       "alpha_ann_pct": 6.5289578631109695,
+       "alpha_t": 2.025443723731744,
+       "beta": 0.17787153796980826
+      },
+      "1930s": {
+       "tom_mean_pct": 0.17975,
+       "other_mean_pct": -0.01812998405103668,
+       "in_minus_out_bp": 19.7879984051035,
+       "in_minus_out_t": 2.438797441823873,
+       "window_minus_4other_bp": 79.10011273090547,
+       "alpha_ann_pct": 6.448103807777692,
+       "alpha_t": 2.338893829413463,
+       "beta": 0.14427140914829217
+      },
+      "1940s": {
+       "tom_mean_pct": 0.17045833333333332,
+       "other_mean_pct": 0.005926989335520917,
+       "in_minus_out_bp": 16.453134399781174,
+       "in_minus_out_t": 4.465348222561144,
+       "window_minus_4other_bp": 64.9482786977293,
+       "alpha_ann_pct": 5.334651229964326,
+       "alpha_t": 3.9021647673494124,
+       "beta": 0.1470668519493003
+      },
+      "1950s": {
+       "tom_mean_pct": 0.20931249999999998,
+       "other_mean_pct": 0.033890462700661005,
+       "in_minus_out_bp": 17.542203729933842,
+       "in_minus_out_t": 5.745631890405743,
+       "window_minus_4other_bp": 70.20161362112549,
+       "alpha_ann_pct": 6.364068006904991,
+       "alpha_t": 5.123077169654162,
+       "beta": 0.1766681009750371
+      },
+      "1960s": {
+       "tom_mean_pct": 0.12783333333333333,
+       "other_mean_pct": 0.011493280238924847,
+       "in_minus_out_bp": 11.634005309440823,
+       "in_minus_out_t": 3.3695277936536896,
+       "window_minus_4other_bp": 46.43328253489163,
+       "alpha_ann_pct": 4.006371809527954,
+       "alpha_t": 2.9130904046627433,
+       "beta": 0.20711493834326888
+      },
+      "1970s": {
+       "tom_mean_pct": 0.11737500000000001,
+       "other_mean_pct": 0.005527859237536667,
+       "in_minus_out_bp": 11.184714076246255,
+       "in_minus_out_t": 2.135234934565821,
+       "window_minus_4other_bp": 44.9921187551328,
+       "alpha_ann_pct": 3.726162601133145,
+       "alpha_t": 1.834322552070218,
+       "beta": 0.20574021821626587
+      },
+      "1980s": {
+       "tom_mean_pct": 0.18789583333333337,
+       "other_mean_pct": 0.037636718750000006,
+       "in_minus_out_bp": 15.025911458333225,
+       "in_minus_out_t": 2.9161839531534155,
+       "window_minus_4other_bp": 61.79729633262564,
+       "alpha_ann_pct": 5.755563335305487,
+       "alpha_t": 2.8070970214494824,
+       "beta": 0.1643753810513226
+      },
+      "1990s": {
+       "tom_mean_pct": 0.14570833333333336,
+       "other_mean_pct": 0.05062011718750001,
+       "in_minus_out_bp": 9.508821614583265,
+       "in_minus_out_t": 2.0405325316941174,
+       "window_minus_4other_bp": 37.88277052940347,
+       "alpha_ann_pct": 2.9010939700409897,
+       "alpha_t": 1.5249341596972341,
+       "beta": 0.20263377692073195
+      },
+      "2000s": {
+       "tom_mean_pct": 0.05339583333333336,
+       "other_mean_pct": -0.002334152334152328,
+       "in_minus_out_bp": 5.572998566748572,
+       "in_minus_out_t": 0.8476871285963711,
+       "window_minus_4other_bp": 26.763067200390772,
+       "alpha_ann_pct": 1.7480650550399175,
+       "alpha_t": 0.685637420674438,
+       "beta": 0.17986688816965318
+      },
+      "2010s": {
+       "tom_mean_pct": 0.06388888888888887,
+       "other_mean_pct": 0.045573144104803495,
+       "in_minus_out_bp": 1.8315744784085404,
+       "in_minus_out_t": 0.3553842778585692,
+       "window_minus_4other_bp": 4.637608095081412,
+       "alpha_ann_pct": -0.02865749047915011,
+       "alpha_t": -0.014129730418415093,
+       "beta": 0.19660584392623914
+      }
+     },
+     "configurations_examined": 1
+    },
+    "info_only_2019_2026": {
+     "mode": "info",
+     "label": "INFORMATION ONLY, NOT A TEST",
+     "stats": {
+      "tom_mean_pct": 0.09016494208409821,
+      "other_mean_pct": 0.060697696961932134,
+      "in_minus_out_bp": 2.946724512216604,
+      "in_minus_out_t": 0.4438683960384545,
+      "window_minus_4other_bp": 11.727195646033996,
+      "windows": 94,
+      "window_mean_bp": 36.00627443080685,
+      "window_sd_pct": 2.0267595882464127,
+      "alpha_ann_pct": 1.0686053054017608,
+      "alpha_t": 0.41177671766986357,
+      "beta": 0.16024494962039598,
+      "share_invested": 0.18973326623049824,
+      "growth_of_1": 1.5868454357136548
+     },
+     "costs_doubled_alpha_pct": 0.5872234064378881,
+     "alpha_ex_2020_pct": 0.427877273515367,
+     "years_window_minus_4other_bp": {
+      "2019": -29.072846966783818,
+      "2020": 118.55596038876122,
+      "2021": -25.805322761509988,
+      "2022": 25.77626510793978,
+      "2023": 35.783370572264275,
+      "2024": -77.29721337036746,
+      "2025": -27.469860040575416,
+      "2026": 120.65680615272122
+     },
+     "shift_means_bp": {
+      "4": 38.64996823348642,
+      "5": 41.94411075500676,
+      "6": 27.12966948176557,
+      "7": 30.982260360793244,
+      "8": 23.895970422060504,
+      "9": 31.767771424616566,
+      "10": 5.904850645877878,
+      "11": -23.379497127516736,
+      "12": -24.971721146027658,
+      "13": -29.5336708772288,
+      "14": 11.790120379769
+     },
+     "real_window_bp": 36.00627443080685,
+     "shifts_higher": 2,
+     "retail_end_usd": 3268.572648311202,
+     "bills_end_usd": 3136.492865586595,
+     "retail_usd_per_year": 97.47373295139553,
+     "qqq_in_minus_out_bp": 4.06372184740083,
+     "qqq_t": 0.48554458051503846,
+     "items": {
+      "1": false,
+      "2": false,
+      "3": false,
+      "4": false,
+      "5": "False",
+      "6": true,
+      "7": "True"
+     },
+     "pass": false,
+     "worst_window": [
+      "2019-07-31",
+      -139.37369103420804
+     ],
+     "best_window": [
+      "2020-02-28",
+      129.14230019493155
+     ],
+     "windows": 94
+    }
+   }
+  },
+  "R6-C": {
+   "verdict": "STOP at C0: at most 12 funds with official daily NAV history at 10 sponsors (30 needed); CEFConnect not approved",
+   "report": "experiments/r6c_closed_end_discounts/report/REPORT.md",
+   "summary": {
+    "funds_usable": {
+     "Calamos": [
+      "CHI",
+      "CHY",
+      "CSQ",
+      "CGO",
+      "CHW",
+      "CCD"
+     ],
+     "Guggenheim": [
+      "GOF",
+      "GBAB",
+      "AVK"
+     ],
+     "First Trust": [
+      "FFA",
+      "FMY",
+      "FPF"
+     ]
+    },
+    "sponsors_probed": 10,
+    "configurations_examined": 0
+   }
+  }
+ },
+ "artifact": "https://claude.ai/artifact/39KHnQ5TFPtZSfyUrfD3kR"
+}

@@ -33,6 +33,8 @@ all**, and the municipal tax-loss story (Starks, Yong and Zheng) is the best-doc
 The price and NAV checks against official closes were not run, because the first item already fails and they
 would only cost money ($0.30 for `EQUS.SUMMARY`).
 
+![C0 data](figs/C_data.png)
+
 ## What Isaac would have to allow or buy for this experiment to run
 
 1. **Say yes to CEFConnect** (Nuveen's public site with Morningstar data; hundreds of funds in all three classes,

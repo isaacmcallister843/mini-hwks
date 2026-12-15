@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round 6: leaning on the one pass, and the last two ideas</title>
+<meta name="claude:search" content="Research report for round 6, the last round of a small trading-research program: a month-end Treasury calendar effect tested in other countries and prepared for paper trading, the turn of the month in US stocks, and closed-end fund discounts, plus a table of every experiment in six rounds. Long-form report with tables and many charts. Also called a backtest write-up or results summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e8e8ee);--mut:light-dark(#5c6070,#a3a7b8);--acc:light-dark(#1d2bd8,#8f99ff);--rule:light-dark(#e3e5ea,#262838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:28px 16px}
+header h1{font:600 clamp(30px,5vw,46px)/1.08 Spectral,Georgia,serif;margin:0 auto;max-width:980px}
+header p{max-width:980px;margin:10px auto 0;opacity:.9}
+nav{display:flex;gap:18px;flex-wrap:wrap;max-width:980px;margin:0 auto;padding:12px 16px;border-bottom:1px solid var(--rule)}
+nav a{color:var(--acc);font-weight:600;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+article{max-width:980px;margin:0 auto;padding:24px 16px 48px;border-bottom:6px solid var(--acc)}
+article h1{font:600 clamp(28px,4vw,40px)/1.1 Spectral,Georgia,serif;margin:.6em 0 .4em}
+h2{font:600 26px/1.2 Spectral,Georgia,serif;margin:1.8em 0 .5em}
+h3{font-size:18px}
+p,li{max-width:72ch}
+img{max-width:100%;height:auto;display:block;margin:18px 0;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+strong{color:var(--acc)}
+code{font-size:.9em;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+html{scroll-padding-top:60px}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body>
+<header><h1>Round 6: leaning on the one pass, and the last two ideas</h1><p>Round 6, the last implementation round: the month-end Treasury effect tested abroad and prepared for paper trading, the turn of the month in stocks, and closed-end fund discounts.</p></header>
+<nav><a href="#r0">Round 6</a><a href="#r1">Round 6, Task 0</a><a href="#r2">R6-A</a><a href="#r3">R6-B</a><a href="#r4">R6-C</a></nav>
+<article><h1 id="r0">Round 6: leaning on the one pass, and the last two ideas</h1>
+<p><strong>Bottom line. Nothing new passed, and the one pass from round 5 is now a US-only effect.</strong> R6-A asked whether
+the month-end bid in Treasuries (R5-B: hold IEF over the last five trading days of the month) also exists in
+UK, German and Japanese government bonds. It does not: pooled, t <strong>1.78</strong> against a required 2.0, and <strong>−0.22 bp
+(t −0.40)</strong> once each market's echo of the US move is removed. R5-B stays passed, but the final report should
+call it "seen in US data only". The US effect itself looks sturdier for this round's descriptive work: it is
+carried by the Treasury's refunding months in every period since 1990 and it grows with bond maturity, both of
+which fit the index-extension explanation. In a whole <span class="arithmatex">\(5,000 account it adds about **\)</span>41 a year over bills<strong>.
+The run kit is ready: <strong>first order, buy IEF at the close of Wednesday 2026-12-23, sell at the close of Thursday
+2026-12-31</strong>. R6-B (the turn of the month in stocks) reproduced a century of history (t 7.95) and then found
+<strong>nothing in 2006 to 2018</strong> (t −0.04), so it stopped before any test. R6-C (closed-end fund discounts) stopped at
+its data gate: official sponsor sites give at most 12 usable funds where 30 are needed. Spend <strong>$0.05</strong> of a
+<span class="arithmatex">\(4.00 cap. Ledger over all rounds: **\)</span>16.99</strong> of $35.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Task 0</th>
+<th>R6-A: month-end bid abroad</th>
+<th>R6-B: turn of the month</th>
+<th>R6-C: closed-end discounts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>Fair yardstick, foreign curves, bond ETF closes; was R5-A the fall or the risk?</td>
+<td>Is R5-B's effect in other countries' bonds, why does it exist, how to run it?</td>
+<td>Does SPY earn extra over the last day and first three of each month?</td>
+<td>Does buying a fund at an unusually wide discount pay a small account?</td>
+</tr>
+<tr>
+<td>Headline</td>
+<td>UK, DE, JP curves (Canada blocked); 10 ETFs, closes exact; <strong>R5-A was the fall</strong> (coefficient 30 to 32 bp with risk controlled)</td>
+<td>A1 fail: pooled t 1.78, US-adjusted t −0.40; refunding months carry it; scales with duration; +$41/yr over bills</td>
+<td>1926-2005 t 7.95; 2006-2018 −0.17 bp/day (t −0.04)</td>
+<td>at most 12 funds at 3 sponsors; 30 needed</td>
+</tr>
+<tr>
+<td>Decided by</td>
+<td></td>
+<td>pre-registered items 1 and 4</td>
+<td>gate B1(b)</td>
+<td>gate C0</td>
+</tr>
+<tr>
+<td>Spend / cap</td>
+<td>$0.05 / $0.30</td>
+<td>$0 / $0.50</td>
+<td>$0 / $0.10</td>
+<td>$0 / $2.00</td>
+</tr>
+<tr>
+<td>Status</td>
+<td><strong>done</strong></td>
+<td><strong>FAIL (US only); kit delivered</strong></td>
+<td><strong>stopped</strong></td>
+<td><strong>stopped (data)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Reports: <a href="#r1">Task 0</a> · <a href="#r2">R6-A</a> ·
+<a href="#r3">R6-B</a> · <a href="#r4">R6-C</a>.
+Numbers: <a href="#"><code>round6_results.json</code></a>. Kit: <code>r6a_month_end/kit/</code> (calendar, runbook, order script).</p>
+<p><strong>Terms used throughout.</strong> <em>Basis point (bp)</em>: 0.01%. <em>Excess return</em>: return minus the Treasury-bill rate.
+<em>Alpha</em>: what a rule earns beyond holding the same average market exposure all year, with idle cash earning
+the bill rate (this round's fairer yardstick). <em>t</em>: estimate over its standard error; about 2 means "unlikely
+to be luck alone". <em>Pre-registration</em>: the rule and its pass criteria committed to git before the test data
+is read. <em>Market-on-close (MOC)</em>: an order filled at the official closing price. <em>Window</em>: the days a
+calendar rule holds its position.</p>
+<hr />
+<h2>Ranked by what survived</h2>
+<ol>
+<li><strong>R5-B, leaned on from four sides (R6-A).</strong> Abroad: nothing of its own (figure). At home: refunding
+   months carry it in 1990-2004 (+38 bp a window, t 2.46), 2005-18 (+43, t 3.00) and the test years (+52,
+   t 2.76), while quarter-ends swing from +14 to +33 to −12. It scales with maturity (5/10/20-year zeros:
+   about 18/30/60 bp), and across ETFs SHY &lt; IEI &lt; IEF &lt; TLT. The real window ranks first or second among
+   eleven non-overlapping windows in every period. Stocks-beating-bonds adds a little (t 1.0 to 1.8), so
+   pension rebalancing is at most a small part. In dollars: a $5,000 account with the sleeve and idle money
+   in a bill ETF made $187 a year against $146 for bills alone; with idle money in cash, only $151.
+   <img alt="A1" src="r6a_month_end/figs/A1_markets.png" />
+   <img alt="A2 months" src="r6a_month_end/figs/A2_months.png" />
+   <img alt="A4" src="r6a_month_end/figs/A4_account.png" /></li>
+<li><strong>R5-A's closing numbers (Task 0).</strong> With the recent variance in the regression, the "after a 1% weighted
+   fall" coefficient stays at 32 bp (t 2.81) and variance itself predicts nothing. On the riskiest tenth of
+   days, only those after a fall paid (+64 bp). So the reversal is a real fact about the US index market,
+   not pay for risk. It is still not a strategy: alpha with idle cash at the bill rate is t 1.75 (1999-2018)
+   and 0.72 (2019-26).</li>
+<li><strong>R6-B: a famous effect that has died.</strong> Fifteen to twenty bp a day before 1960, about ten in the 1990s,
+   two in the 2010s, zero in 2006-18. Alpha and inside-minus-outside agree decade by decade.
+   <img alt="B decades" src="r6b_turn_of_month/figs/B_decades.png" /></li>
+<li><strong>R6-C: no data.</strong> Calamos and Guggenheim publish full daily NAV and price histories in their pages, and
+   First Trust does so one month at a time; that is 12 funds and no municipal fund. CEFConnect is the only
+   free source of the rest and is not approved.</li>
+</ol>
+<h2>Gates and the numbers that decided them</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Gate</th>
+<th>Required</th>
+<th>Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R6-A A1</td>
+<td>4 pre-registered items</td>
+<td>pooled t ≥ 2.0; US-adjusted t ≥ 1.65; markets; 2019-26 &gt; 0</td>
+<td><strong>t 1.78; −0.22 bp (t −0.40)</strong>; all 3 markets &gt; 0; +1.5 bp: <strong>fail</strong></td>
+</tr>
+<tr>
+<td>R6-B B0</td>
+<td>TOM ≥ 0.12%, other within ±0.02%, t ≥ 4</td>
+<td></td>
+<td>0.161%, 0.015%, t 7.95: pass</td>
+</tr>
+<tr>
+<td>R6-B B1</td>
+<td>five items</td>
+<td>(b) 2006-18 &gt; 0 with t ≥ 1.0, alpha &gt; 0</td>
+<td><strong>−0.17 bp, t −0.04, alpha −0.57%</strong>: stop</td>
+</tr>
+<tr>
+<td>R6-C C0</td>
+<td>≥ 30 funds with 8+ years, two classes, checks</td>
+<td></td>
+<td><strong>12 at most</strong>, no municipal funds: stop</td>
+</tr>
+</tbody>
+</table></div>
+<p>Configurations examined: R6-A 1 gated (plus descriptive tables, no rule built); R6-B 1; R6-C 0.
+Pre-registration: R6-A <code>d58485e</code>. Information-only run (labelled, after the stop): R6-B on SPY 2019-2026,
++2.9 bp a day (t 0.44), alpha t 0.41.</p>
+<h2>The six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>R5-B from the kit</th>
+<th>R6-B turn of the month</th>
+<th>R6-C closed-end discounts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>pass (dates known a year ahead)</td>
+<td>pass</td>
+<td>pass (evening decision, next close)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>pass (about 23 bp gross a window vs about 5 bp)</td>
+<td><strong>fail</strong> in recent data (−3 bp, 2006-18)</td>
+<td>not reached</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>pass (MOC in and out)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>US 1990-2026 every period; <strong>not abroad</strong></td>
+<td><strong>fail</strong> (gone after 2005)</td>
+<td>not testable (no data)</td>
+</tr>
+<tr>
+<td>Executable</td>
+<td>pass (2 MOC orders a month, 4 with the bill sleeve)</td>
+<td>pass</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>pass (cash account, $2,500 sleeve)</td>
+<td>pass</td>
+<td>pass, with leverage inside the funds</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Every experiment of the six rounds (for the final report)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Experiment</th>
+<th>Question</th>
+<th>Verdict</th>
+<th>Number that decided it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>D1 passive quoting + Hawkes filter</td>
+<td>Does a toxicity filter make passive quoting pay?</td>
+<td>fail</td>
+<td>−1.1 ¢/share; filter no predictive power</td>
+</tr>
+<tr>
+<td>1</td>
+<td>E1 quote depth</td>
+<td>Does any depth or gated quoting rule pay in liquid mid-caps?</td>
+<td>closed</td>
+<td>best −0.48 ¢; 0 of 60 rules</td>
+</tr>
+<tr>
+<td>1</td>
+<td>E2 thin-name pond</td>
+<td>Are there names where a passive quote is rarely picked off?</td>
+<td>test passed on mid markout; dead on exit</td>
+<td>+7.2 ¢ mid (t 5.4); −27.7 ¢ crossing exit</td>
+</tr>
+<tr>
+<td>1</td>
+<td>E3 SPY close momentum + Hawkes gate</td>
+<td>Does Hawkes sharpen end-of-day momentum?</td>
+<td>closed</td>
+<td>gate t −1.57</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R2-A pond inventory</td>
+<td>Does the spread pay for holding the shares?</td>
+<td>stopped</td>
+<td>markout +0.6 ¢ (t 0.06) by next close</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R2-B twin share classes</td>
+<td>Quote the thin class, hedge with the liquid one?</td>
+<td>stopped</td>
+<td>0 of 35 pairs qualify</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R2-C closing auction</td>
+<td>Supply at the close, sell at the open?</td>
+<td>fail (pre-registered)</td>
+<td>test net +5.1 bp (t 0.74)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R3-A night shift</td>
+<td>Is the overnight move predictable?</td>
+<td>stopped (near miss)</td>
+<td>t 1.98 and 1.90 vs 2.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R3-B morning gap</td>
+<td>Do gap-downs come back?</td>
+<td>stopped</td>
+<td>best t 1.24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R3-C insider clusters</td>
+<td>Do insider buying clusters still pay?</td>
+<td><strong>never run</strong> (needs SEC_USER_AGENT)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R4-A night shift replicated</td>
+<td>Do round 3's near misses hold on new nights?</td>
+<td>fail (pre-registered)</td>
+<td>−14.7 bp/day (t −0.92)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R4-B volatility carry</td>
+<td>Does SVXY with a curve switch beat its risk?</td>
+<td>stopped</td>
+<td>alpha t 0.25</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R4-C aftershocks</td>
+<td>Do clustered big moves predict returns?</td>
+<td>stopped; Hawkes line closed</td>
+<td>best t 1.27; Hawkes &lt; simple count</td>
+</tr>
+<tr>
+<td>5</td>
+<td>R5-A rubber band</td>
+<td>Does buying the index after a weekly fall beat holding it?</td>
+<td>stopped</td>
+<td>alpha t 0.52 (1.75 with fair cash)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>R5-B month-end Treasuries</strong></td>
+<td>Do Treasuries earn their return in the last days of the month?</td>
+<td><strong>PASS (pre-registered)</strong></td>
+<td><strong>+19.0 bp/month net, t 2.39, 94 months</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>R5-C rebalancing</td>
+<td>Trade ahead of 60/40 funds?</td>
+<td>stopped</td>
+<td>threshold signal t −2.13 vs −2.5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R6-A month-end abroad</td>
+<td>Is R5-B's effect in other countries?</td>
+<td>fail (pre-registered)</td>
+<td>pooled t 1.78; US-adjusted t −0.40</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R6-B turn of the month</td>
+<td>Does SPY earn extra around the turn of the month?</td>
+<td>stopped</td>
+<td>2006-18 t −0.04</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R6-C closed-end discounts</td>
+<td>Do wide fund discounts pay a small account?</td>
+<td>stopped (data)</td>
+<td>12 funds of 30 needed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spend by round</strong> (Databento; free data cost nothing): round 1 $8.22, round 2 $3.68, round 3 $1.29, round 4
+$2.46, round 5 $1.29, round 6 <span class="arithmatex">\(0.05: **\)</span>16.99** of $35 (the ledger, <code>data/spend_ledger.csv</code>). The first study
+(D1) predates the ledger.</p>
+<h2>Most surprising, per experiment</h2>
+<ul>
+<li><strong>Task 0:</strong> R5-A's reversal survives every control for risk; it simply does not pay enough to beat the
+  bill rate as a part-time strategy.</li>
+<li><strong>R6-A:</strong> the UK shows a month-end bump of its own size, but it is the US move arriving a day later.</li>
+<li><strong>R6-B:</strong> one of the oldest, most-replicated calendar effects is not merely weaker after 2005; it is zero.</li>
+<li><strong>R6-C:</strong> two sponsors put twenty years of daily NAVs in their page source; the big ones show nothing.</li>
+</ul>
+<h2>What this round closes and opens</h2>
+<ul>
+<li>Closed: the turn of the month in stocks; R5-A (now with a clear reading); the question of a foreign
+  twin for R5-B. Closed-end discounts are closed <strong>for lack of data</strong>, not on evidence.</li>
+<li>Open, for Isaac: paper-trade R5-B from the kit (first window 2026-12-23 to 12-31; keep the idle sleeve
+  in a bill ETF with one cash day before each IEF purchase). Confirm on the paper account that its id starts
+  with <code>DU</code>, that MOC orders are accepted until 15:40 ET or later, and how cash settlement shows up.</li>
+<li>What would reopen the search: <code>SEC_USER_AGENT</code> (insider clusters, R3-C), a yes to CEFConnect (R6-C),
+  or an account large enough to hold many positions at once.</li>
+<li>Notes for the designer: <code>docs/PROJECT_CONTEXT.md</code> section 3.6 could add the MOC-cutoff conflict found
+  here (IBKR's own pages give 15:45, 15:50 and 15:55 ET); the Bank of Canada site blocks plain scripts.</li>
+</ul>
+<p><strong>Spend.</strong> Task 0 $0.0506 (closing cross for ten bond ETFs $0.0412, official closes $0.0095); R6-A, R6-B,
+R6-C <span class="arithmatex">\(0: **\)</span>0.05** of a $4.00 cap. R3-C did not run: <code>SEC_USER_AGENT</code> is not set. CEFConnect was not used: no
+approval from Isaac.</p></article><article><h1 id="r1">Round 6, Task 0: the yardstick, foreign curves, bond ETF closes, R5-A's closing numbers</h1>
+<p><strong>Bottom line.</strong> All five items are done for <strong>$0.0506</strong> of a $0.30 cap. Three of the four foreign curves were
+fetched (UK, Germany, Japan); <strong>Canada is skipped</strong> because the Bank of Canada's server answered "Access Denied".
+Ten bond ETFs have official closes from May 2018, none dropped. The NYSE calendar for 2026 and 2027 is on disk.
+<strong>R5-A was the fall, not the risk</strong>: adding the recent variance to the regression leaves the "after a fall"
+coefficient unchanged (30.3 bp to 31.8 bp, t 2.77 to 2.81), and on the riskiest tenth of days only those after
+a fall paid. The yardstick test passes.</p>
+<p><strong>Terms.</strong> <em>Zero-coupon (spot) yield</em>: the yield on a bond with a single payment at maturity; a central bank fits
+a whole curve of these each day from its government's bond prices. <em>Par yield</em>: the coupon rate at which a bond
+of that maturity would price at 100. <em>Compounding</em>: how a quoted yield turns into growth (continuous: <span class="arithmatex">\(e^{y m}\)</span>;
+annual: <span class="arithmatex">\((1+y)^m\)</span>; semi-annual: <span class="arithmatex">\((1+y/2)^{2m}\)</span>). <em>Closing cross</em>: Nasdaq's closing auction; its price is the
+official close.</p>
+<h2>1. Sources (all logged in <code>data/r6/free/fetched_utc.txt</code>)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Country / item</th>
+<th>URL (fetched 2026-12-15 UTC)</th>
+<th>Taken</th>
+<th>Compounding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UK</td>
+<td>bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcnominalddata.zip and latest-yield-curve-data.zip</td>
+<td>nominal government spot curve at 1, 9, 9.5, 10 years, 1989-12 to 2026-11</td>
+<td><strong>continuous</strong>, verified: <span class="arithmatex">\(10s_{10}-9.5s_{9.5}\)</span> equals the integral of the BoE's own forward curve to 0.02 bp (annual would be off by 0.82 bp), 2,273 days</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td>api.statistiken.bundesbank.de, series BBSIS.D.I.ZST.ZI.EUR.S1311.B.A604.R{01,09,10}XX.R.A.A._Z._Z.A</td>
+<td>Svensson zero rates at 1, 9, 10 years, 1997-08 to 2026-11</td>
+<td>annual per the spec (Bundesbank note not re-read); converted with <span class="arithmatex">\(\ln(1+y)\)</span></td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv (+ jgbcme.csv)</td>
+<td>par yields at 1, 9, 10 years, 1989-12 to 2026-11</td>
+<td><strong>semi-annual</strong>, verified on the MoF Q&amp;A page</td>
+</tr>
+<tr>
+<td>Canada</td>
+<td>bankofcanada.ca/rates/interest-rates/bond-yield-curves/ and its CSV form</td>
+<td><strong>skipped</strong></td>
+<td>the page and its CSV form returned "Access Denied" (403). A later request from a different client returned the file; retrying a blocked source with another client is a work-around, so that file was deleted unread</td>
+</tr>
+<tr>
+<td>NYSE calendar</td>
+<td>nyse.com/trade/hours-calendars</td>
+<td>2026 and 2027 holidays and 13:00 early closes, <code>data/r6/free/nyse_calendar.csv</code></td>
+<td></td>
+</tr>
+<tr>
+<td>iShares</td>
+<td>product pages for SHY, IEI, MBB, EMB</td>
+<td>distribution tables (round 5 parser)</td>
+<td></td>
+</tr>
+<tr>
+<td>Vanguard</td>
+<td>investor.vanguard.com/.../vgit (tried once)</td>
+<td>no distribution table in the page source: the six Vanguard funds are price only</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Python's certificate store rejected the Bundesbank host, so those three files came through the system <code>curl</code>.</p>
+<h2>2. Checks on <code>data/r6/intl_daily.parquet</code> (no month-end statistic computed)</h2>
+<p>The daily 10-year return uses the round 5 construction: continuous zero yields for UK and Germany, a duration
+approximation for Japan's par yields. Each country's <code>eom_k</code> comes from its own dates.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>UK</th>
+<th>Germany</th>
+<th>Japan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Days</td>
+<td>9,348 (1989-12-04 to 2026-11-30)</td>
+<td>7,441 (1997-08-08 to 2026-11-30)</td>
+<td>9,077 (1989-12-04 to 2026-11-30)</td>
+</tr>
+<tr>
+<td>I1 days a year, 1990 to 2025 (240 to 262)</td>
+<td>250 to 254</td>
+<td>248 to 257 (1997 partial)</td>
+<td>241 to 249</td>
+</tr>
+<tr>
+<td>I2 annual sd by decade, %</td>
+<td>10.5, 7.6, 7.6, 9.5</td>
+<td>8.1, 7.3, 6.7, 7.9</td>
+<td>5.8, 4.3, <strong>2.7</strong>, 3.6</td>
+</tr>
+<tr>
+<td>I2 weekly correlation with US <code>tsy10</code></td>
+<td>0.66</td>
+<td>0.65</td>
+<td>0.31</td>
+</tr>
+<tr>
+<td>I3 days with abs return &gt; 5%</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>I2: Japan's 2010s sd (2.7%) is under the 3% floor. That is real: the Bank of Japan pinned the 10-year yield
+  near zero from 2016 (yield-curve control), so the bond barely moved. Japan's correlation with the US (0.31)
+  is at the low edge of the expected 0.3 to 0.8.</li>
+<li>I3: the one UK day above 5% is 1992-04-10 (+5.1%), the day after the UK general election; the next largest
+  are 2022-09-26 to 10-17 (the gilt crisis and the Bank's intervention). Germany's largest, 1998-10-09 (−4.0%),
+  is the LTCM-crisis week; it may be partly a curve-fit jump, noted. Top ten per country in <code>results/intl_checks.json</code>.</li>
+</ul>
+<p><img alt="intl" src="r6_task0/figs/T_intl.png" /></p>
+<h2>3. Bond ETF closes (Databento)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Quote</th>
+<th>Cap</th>
+<th>Bought</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>XNAS.ITCH</code> statistics, SHY IEI VGIT VGLT BND VCIT VCLT MBB EMB BNDX, 2018-05-01 to 2026-11-28</td>
+<td>$0.0412</td>
+<td>$0.15</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>EQUS.SUMMARY</code> ohlcv-1d, same symbols, 2024-07-02 to 2026-11-28</td>
+<td>$0.0095</td>
+<td>$0.05</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>All ten have closing-cross rows (stat_type 11), so <strong>none is dropped</strong>. On the 605 overlap days the cross equals
+the official close to the cent for all ten (maximum difference $0.00). BND has 2,097 cross days against 2,157
+for the others (no cross from 2018-05-01 to 2018-07-25, before R6-A's 2019 start; probably not Nasdaq-listed then, not checked). <code>data/r6/bond_etfs.parquet</code>: close, total return
+(<code>tr</code>, distributions added on ex-dates for the four iShares funds; price only for the six Vanguard funds) and
+<code>has_dist_table</code>.</p>
+<h2>4. R5-A's closing numbers (information only)</h2>
+<p>Bill rate: French <code>rf</code> to 2026-10-30, then <code>dtb3</code>/100/252. On 2026-10-30 <code>rf</code> = 0.000200 a day and
+<code>dtb3</code> = 3.99% (0.000158 a day): French rounds the daily rate to 0.01%, so the two differ by rounding only.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Development, market, L0 (1999-03 to 2018)</th>
+<th>Test, SPY, L15 (2019 to 2026-11)</th>
+<th>Test, QQQ, L15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Alpha a year (t), idle cash at the bill rate</td>
+<td><strong>+2.30% (1.75)</strong>, beta 0.20</td>
+<td>book SPY/QQQ: <strong>+1.52% (0.72)</strong>, beta 0.24</td>
+<td></td>
+</tr>
+<tr>
+<td>2. Coefficient on <span class="arithmatex">\(1\{S_t\ge1\%\}\)</span> alone, bp (t)</td>
+<td>30.3 (2.77)</td>
+<td>35.5 (1.40)</td>
+<td>38.6 (2.31)</td>
+</tr>
+<tr>
+<td>2. Same with <span class="arithmatex">\(\sigma^2_t\)</span> added, bp (t)</td>
+<td><strong>31.8 (2.81)</strong></td>
+<td>32.3 (1.36)</td>
+<td>37.2 (2.13)</td>
+</tr>
+<tr>
+<td>2. Coefficient on <span class="arithmatex">\(\sigma^2_t\)</span> (t)</td>
+<td>−0.56 (−0.35)</td>
+<td>0.83 (0.44)</td>
+<td>0.79 (0.41)</td>
+</tr>
+<tr>
+<td>3. Top 10% <span class="arithmatex">\(\sigma^2_t\)</span> days: next-day excess after <span class="arithmatex">\(S\ge1\%\)</span></td>
+<td><strong>+63.9 bp</strong> (98 days)</td>
+<td>+54.1 bp (35)</td>
+<td>+88.7 bp (41)</td>
+</tr>
+<tr>
+<td>3. ... after <span class="arithmatex">\(0&lt;S&lt;1\%\)</span></td>
+<td>−8.6 bp (125)</td>
+<td>−15.6 bp (45)</td>
+<td>−25.8 bp (38)</td>
+</tr>
+<tr>
+<td>3. ... after <span class="arithmatex">\(S\le0\)</span> (a rise)</td>
+<td>−3.6 bp (276)</td>
+<td>+1.2 bp (119)</td>
+<td>−7.5 bp (108)</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="arithmatex">\(S_t\)</span> is R5-A's week-weighted fall; <span class="arithmatex">\(\sigma^2_t\)</span> is an exponentially weighted average of squared daily returns,
+half-life 10 days; regressions with Newey-West standard errors, 10 lags.</p>
+<p><strong>Fall or risk? The fall.</strong> Once the recent variance is in the regression the indicator keeps all of its size in
+every series, the variance itself predicts nothing, and among the riskiest days only those after a fall paid;
+risky days after a rise paid about zero. The final report can state the reversal as a fact about the US index
+market. As a strategy it still fails the yardstick: its alpha with idle cash at the bill rate is t 1.75 in
+development and 0.72 in the test years.</p>
+<h2>5. The yardstick</h2>
+<p><code>experiments/common/test_timing.py::test_never_invested_with_idle_at_bill_rate</code>: a never-invested rule with
+idle cash at the bill rate has alpha and beta 0 to 1e-12 and grows exactly as bills do. 6 of 6 tests pass. Every
+scored run in this round uses <code>timing.run(..., rf=rf, idle=rf)</code>.</p>
+<p><strong>Spend:</strong> $0.0506 (cap $0.30). Scripts: <code>fetch_free.py</code>, <code>fetch_db.py</code>, <code>build_intl.py</code>, <code>build_etfs.py</code>,
+<code>r5a_closing.py</code>.</p></article><article><h1 id="r2">R6-A: the month-end bid abroad, why it exists, and how to run it</h1>
+<p><strong>Bottom line. A1 fails: the month-end bid is seen in US data only.</strong> Pooled over the UK, Germany and Japan,
+10-year government bonds earn 1.36 bp a day more in the last five days of the month than on the month's other
+days (Newey-West t <strong>1.78</strong>, needed 2.0). Once each market's echo of the same day's US move is removed, the
+pooled effect is <strong>−0.22 bp (t −0.40)</strong>, so what little there is abroad is the US move travelling. The frozen
+R5-B rule stands as passed; the final report should describe it as a US Treasury effect with no foreign twin.
+What A2 to A4 add: the US bump is <strong>carried by the Treasury's refunding months</strong> in all three periods, it
+<strong>scales with duration</strong> in every view, a stocks-beat-bonds signal adds little, and in a whole <span class="arithmatex">\(5,000 account the
+sleeve adds about **\)</span>41 a year over bills** (2019 to October 2026), not the $71 of the sleeve alone. The run kit
+is built and tested against a mock; the first live window is <strong>buy at the close of Wednesday 2026-12-23, sell
+at the close of Thursday 2026-12-31</strong>. Spend $0 (Task 0 bought the data). PREREG commit <code>d58485e</code>.</p>
+<p><strong>Terms.</strong> <em>Basis point (bp)</em>: 0.01%. <em>Window</em>: the last 5 trading days of a month. <em>Inside minus outside</em>:
+the mean daily return on window days minus the mean on the month's other days; it cancels a bond market that
+just rose all month. <em>Refunding month</em>: February, May, August, November, when the US Treasury sells new 10- and
+30-year bonds mid-month, so bond indexes lengthen most at those month-ends. <em>Index extension</em>: at each
+month-end bond indexes add newly issued bonds, so funds tracking them buy longer bonds at that close.
+<em>Duration</em>: how much a bond's price moves when yields move; longer bonds move more. <em>Excess return</em>: return
+minus the Treasury-bill rate. <em>t</em>: estimate over its standard error; about 2 is "unlikely to be luck".</p>
+<h2>A1. Four other countries (pre-registered, one configuration; Canada could not be fetched)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item (PREREG)</th>
+<th>Required</th>
+<th>Achieved</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pooled <span class="arithmatex">\(P_m\)</span>, NW(3) t</td>
+<td>&gt; 0, t ≥ 2.0</td>
+<td><strong>+1.36 bp a day, t 1.78</strong>, 443 months</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>2. Mean <span class="arithmatex">\(D_c\)</span> &gt; 0 in all markets but one</td>
+<td>≤ 1 negative</td>
+<td>UK +3.21 (t 2.63), Germany +0.75 (0.68), Japan +0.37 (0.59)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>3. Pooled mean, 2019 to 2026-11</td>
+<td>&gt; 0</td>
+<td>+1.51 bp (t 0.92)</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>4. US-adjusted pooled <span class="arithmatex">\(P^{res}_m\)</span></td>
+<td>&gt; 0, t ≥ 1.65</td>
+<td><strong>−0.22 bp, t −0.40</strong></td>
+<td>fail</td>
+</tr>
+</tbody>
+</table></div>
+<p>For scale: the US 10-year zero on the same statistic is +5.63 bp a day (t 4.45). After removing the US move:
+UK +0.72 (t 0.74), Germany −1.20 (−1.52), Japan −0.05 (−0.09). Ungated: a 3-day window pools to +1.54 bp
+(t 1.74); by decade the pooled raw effect is −0.15, +1.13, <strong>+3.11 (t 2.20)</strong>, +1.34 bp in the 1990s, 2000s,
+2010s and 2020s, and the US-adjusted one is never above t 1.</p>
+<p><img alt="A1 markets" src="r6a_month_end/figs/A1_markets.png" />
+<img alt="A1 profile" src="r6a_month_end/figs/A1_profile.png" />
+<img alt="A1 decades" src="r6a_month_end/figs/A1_decades.png" /></p>
+<p><strong>Reading.</strong> The UK shows a raw bump that is mostly the US move on the same and next day (gilts and
+Treasuries correlate 0.66 week to week). An index-extension story predicts each market has its own
+month-end demand, since every country's index rebalances on its own last day; there is no sign of it.</p>
+<h2>A2. Why it exists (US data, descriptive; 2019 to 2026 are the test years already read in R5-B)</h2>
+<p><strong>a. Profile</strong> (<code>A2_profile.png</code>). In 1990-2004 the bump sits on the last day (+15.5 bp) and the second day of
+the next month (+9.8). In 2005-18 it builds over the last three days (+5.3, +9.5, +13.1). In 2019-26 it is
+spread thin over the window (+1.8 to +7.6 a day) and continues into days +1 and +2 (+5.8, +2.5). So it <strong>has
+spread out and spilled a little into the next month</strong>, as round 5 saw, rather than moved earlier.</p>
+<p><strong>b. Kind of month</strong>, 5-day window excess, bp (t):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Refunding</th>
+<th>Quarter-end</th>
+<th>Other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1990-2004</td>
+<td><strong>+38.1 (2.46)</strong></td>
+<td>+13.6 (0.81)</td>
+<td>+37.1 (2.41)</td>
+</tr>
+<tr>
+<td>2005-2018</td>
+<td><strong>+42.8 (3.00)</strong></td>
+<td>+32.7 (2.38)</td>
+<td>+16.1 (1.07)</td>
+</tr>
+<tr>
+<td>2019-2026 (read)</td>
+<td><strong>+52.3 (2.76)</strong></td>
+<td>−12.0 (−0.67)</td>
+<td>+32.6 (1.91)</td>
+</tr>
+<tr>
+<td>IEF, 2019-2026 (read)</td>
+<td>+46.3 (3.31)</td>
+<td>−6.7 (−0.54)</td>
+<td>+29.1 (2.17)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Refunding months carry it in every period, as the index-extension story predicts. Quarter-ends are weak in
+1990-2004, strong in 2005-18, negative in the test years: no stable pattern, so the round 5 worry about
+quarter-ends is noise or a recent change, not a feature of the effect.</p>
+<p><img alt="A2 months" src="r6a_month_end/figs/A2_months.png" /></p>
+<p><strong>c. Maturity</strong>: window excess 5 / 10 / 20-year zero: 18 / 30 / 63 bp (1990-2004), 19 / 31 / 58 (2005-18),
+17 / 24 / 43 (2019-26), every t ≥ 2. Yields fall about 2 to 3 bp over the window at every maturity, so the
+return scales with duration: <strong>a yield effect</strong>, not a price quirk of one maturity.</p>
+<p><strong>d. Rebalancers</strong> (window excess on month-to-date stocks-minus-bonds, month-to-date bonds, VIX; White
+errors). The coefficient on stocks-minus-bonds is positive in all three periods but small and not reliable:
++2.4 bp per 1% (t 1.01), +4.6 (t 1.84), +0.5 (t 0.19). Month-to-date bond return and VIX add nothing stable.
+<strong>Pension-fund rebalancing is at most a minor part of the story.</strong></p>
+<p><strong>e. Shift test, repaired</strong> (<code>A2_shift.png</code>): among the real window and ten 5-day windows ending 5 to 14 days
+earlier, the real one ranks <strong>1st, 2nd and 1st</strong> in the three periods. The first three days of the next month
+average −2.5/+9.8/+1.6, −3.8/+0.9/−11.1 (t −2.8) and +5.8/+2.5/−6.4 bp: no reliable spill-over trade.</p>
+<p><img alt="A2 profile" src="r6a_month_end/figs/A2_profile.png" />
+<img alt="A2 shift" src="r6a_month_end/figs/A2_shift.png" /></p>
+<h2>A3. Breadth across US bond ETFs, 2019 to October 2026 (a picture, not new evidence)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fund</th>
+<th>Window excess, bp (t)</th>
+<th>Inside − outside, bp/day (t)</th>
+<th>Slope on 10-year zero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SHY 1-3y</td>
+<td>4.9 (2.67)</td>
+<td>1.74 (3.80)</td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>IEI 3-7y</td>
+<td>15.9 (3.42)</td>
+<td>4.84 (4.40)</td>
+<td>0.41</td>
+</tr>
+<tr>
+<td>IEF 7-10y</td>
+<td>23.0 (2.90)</td>
+<td>6.96 (3.67)</td>
+<td>0.73</td>
+</tr>
+<tr>
+<td>TLT 20y+</td>
+<td>32.2 (1.82)</td>
+<td>10.50 (2.35)</td>
+<td>1.53</td>
+</tr>
+<tr>
+<td>MBB mortgages</td>
+<td>18.4 (2.91)</td>
+<td>5.53 (3.36)</td>
+<td>0.51</td>
+</tr>
+<tr>
+<td>EMB emerging-market USD</td>
+<td>13.3 (1.17)</td>
+<td>2.99 (1.03)</td>
+<td>0.49</td>
+</tr>
+<tr>
+<td>VGIT<em>, VGLT</em>, BND<em>, VCIT</em>, VCLT<em>, BNDX</em></td>
+<td>23.0, 73.6, 27.3, 34.4, 67.3, 20.3</td>
+<td>7.3, 19.5, 8.6, 9.5, 17.9, 5.9</td>
+<td>0.48, 1.43, 0.55, 0.54, 1.05, 0.36</td>
+</tr>
+</tbody>
+</table></div>
+<p>* Vanguard, price only. The spec's rule for them (drop December and any window whose first day fell by more
+than a typical monthly distribution, proxied as the 10-year yield / 12) drops <strong>18 to 34 of 94 months</strong>,
+mostly ordinary down days, so it removes losing windows and <strong>inflates these six numbers</strong>; treat them as
+upper bounds and do not compare them with the iShares rows. Credit after removing each fund's slope on IEF:
+VCIT +12.5 bp (t 1.96, upper bound), MBB +2.9 (0.84), EMB −6.1 (−0.58), VCLT +8.9 (0.62). <strong>The bump scales
+with duration (SHY &lt; IEI &lt; IEF &lt; TLT) and credit adds nothing clear.</strong> BNDX (hedged foreign bonds) shows a
+bump, but its holdings' dollar value moves with US rates through the hedge, so it is not independent of A1.</p>
+<p><img alt="A3" src="r6a_month_end/figs/A3_duration.png" /></p>
+<h2>A4. The account, in dollars ($5,000, Jan 2019 to Oct 2026, retail costs; BIL used throughout)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Account</th>
+<th>Gain, total</th>
+<th>Gain a year</th>
+<th>Worst month</th>
+<th>Orders a year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. All in BIL (the floor)</td>
+<td>$1,143</td>
+<td>$146</td>
+<td>−$1.60 (2020-04)</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>2. R5-B sleeve, idle in cash at 0, + $2,500 BIL</td>
+<td>$1,182</td>
+<td>$151</td>
+<td>−$32.70 (2022-12)</td>
+<td>24</td>
+</tr>
+<tr>
+<td>3. R5-B sleeve, idle in BIL (a cash day before each buy), + $2,500 BIL</td>
+<td><strong>$1,462</strong></td>
+<td><strong>$187</strong></td>
+<td>−$31.40 (2021-03)</td>
+<td>48</td>
+</tr>
+<tr>
+<td>4. $2,500 IEF always + $2,500 BIL</td>
+<td>$737</td>
+<td>$94</td>
+<td>−$114.80 (2022-09)</td>
+<td>0.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>By year, account 3 minus account 1: +<span class="arithmatex">\(66, +\)</span>115, −<span class="arithmatex">\(37, +\)</span>23, −<span class="arithmatex">\(57, +\)</span>40, +<span class="arithmatex">\(167, +\)</span>2. The sleeve beats bills in
+6 of 8 years. <strong>Account 3 adds about $41 a year over bills</strong> on $5,000; account 2 (idle money in cash) adds
+only <span class="arithmatex">\(5, because the bills it forgoes in 2023-25 cost almost as much as the window earns. Lesson for Isaac:
+if R5-B is run, keep the idle sleeve in a bill ETF. That costs 4 orders a month and the free-riding care
+in the runbook. Holding IEF all year (account 4) earned less than bills, with 2022's −\)</span>400.</p>
+<p><img alt="A4" src="r6a_month_end/figs/A4_account.png" /></p>
+<h2>Stage K: the run kit (<code>kit/</code>)</h2>
+<p><code>calendar.csv</code> (Dec 2026 and all of 2027; first row checked: buy Wed 2026-12-23, sell Thu 2026-12-31, the
+13:00 close of 24 December inside the window; November 2027 has the 26th inside), <code>RUNBOOK.md</code> (one page),
+<code>moc_order.py</code> (print by default; <code>--send-paper</code> only to 127.0.0.1 on 7497 or 4002 and only if every account
+starts <code>DU</code>; no live mode; <strong>never run against any account</strong>), <code>fills_log.csv</code> (template, example row marked).
+<code>ib_async</code> 3.1.0 installs in <code>.venv-arm</code>. <strong>15 mocked tests pass</strong> (refusal on non-<code>DU</code> accounts, on ports
+7496/4001/4000/7498/80 and other hosts, order fields IEF/SMART/USD, BUY 27, MOC, DAY; no live switch in code).</p>
+<p>Facts, verified or not (detail in the runbook): $0.35 tiered minimum, <strong>verified</strong> (PROJECT_CONTEXT);
+TWS paper port 7497, <strong>verified</strong> (IBKR API setup page); Gateway paper port 4002, IBKR Campus snippet only;
+"DU" paper prefix, <strong>not verified</strong> (IBKR pages refused our fetcher); MOC cutoffs, IBKR's own pages
+disagree (15:45/15:50 NYSE, 15:50/15:55 Nasdaq), runbook says enter by <strong>15:40 ET</strong>; cash-account settlement
+(buying power is settled cash, free riding = 90 days cash-up-front), IBKR FAQ snippets only; Canadians can buy
+US-listed ETFs (PRIIPs limits are EU/UK only), likely, not verified per ticker; IEF is a 1940-Act fund with
+1099s, not verified on a prospectus; <strong>IEF's December ex-dates (about the 1st and the 15th-19th) never fall
+in the window</strong>, verified 2018-2026. Isaac files a W-9 as a US citizen, so treaty withholding does not apply.</p>
+<h2>Scorecard for R5-B (quotable)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Development t (1990-2018, US zero, last 3 days)</th>
+<th>4.90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test t (IEF, 94 months, net)</td>
+<td>2.39</td>
+</tr>
+<tr>
+<td>Second ETF (TLT, same window, 2019-26)</td>
+<td>+32.2 bp, t 1.82 (inside − outside t 2.35)</td>
+</tr>
+<tr>
+<td>Foreign replication, raw (UK, DE, JP pooled)</td>
+<td>+1.36 bp/day, t 1.78: <strong>fail</strong></td>
+</tr>
+<tr>
+<td>Foreign replication, US-adjusted</td>
+<td>−0.22 bp/day, t −0.40: <strong>fail</strong></td>
+</tr>
+<tr>
+<td>Quarter-end split</td>
+<td>refunding months carry it in every period; quarter-ends unstable (+14, +33, −12 bp)</td>
+</tr>
+<tr>
+<td>Scales with duration</td>
+<td><strong>yes</strong> (5/10/20-year zeros 18/30/58 bp in 2005-18; SHY&lt;IEI&lt;IEF&lt;TLT)</td>
+</tr>
+<tr>
+<td>Dollars a year per $2,500 sleeve</td>
+<td>$71 (R5-B); in a <span class="arithmatex">\(5,000 account with idle money in bills, +\)</span>41 over bills</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Six context tests</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>R5-B as run from the kit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>pass: dates known a year ahead</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>pass: about 23 bp gross a window against about 5 bp round trip on $2,500</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>pass: MOC in, MOC out, official closes</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>mixed: US 1990-2026 in every period; <strong>not seen abroad</strong></td>
+</tr>
+<tr>
+<td>Executable (IBKR API, US product)</td>
+<td>pass: two MOC orders a month in a Nasdaq ETF (four with the bill sleeve)</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>pass: cash account, $2,500 sleeve, no leverage; one cash day before each buy avoids free riding</td>
+</tr>
+</tbody>
+</table></div>
+<p>Configurations examined: A1 one gated (plus three ungated views); A2 five tables; A3 twelve funds; A4 four
+accounts. No rule was built from A2 to A4. Spend: $0.</p></article><article><h1 id="r3">R6-B: the turn of the month in US stocks</h1>
+<p><strong>Bottom line. STOP at gate B1(b): the effect is gone after its second paper.</strong> Over 1926 to 2005 the US market
+earned 0.16% a day on the four turn-of-month days against 0.015% on other days (t 7.95), reproducing McConnell
+and Xu almost exactly. From 2006 to 2018, the 13 years after their sample, the four days earned <strong>nothing
+extra: −0.17 bp a day (t −0.04), alpha −0.57% a year</strong>. The decade path shows a steady fade, from 15 to 21 bp a
+day before 1960 to 2 bp in the 2010s. No PREREG was written and no test was run. An information-only run on
+SPY 2019 to 2026 (labelled, not a test) agrees: +2.9 bp a day (t 0.44), alpha t 0.41, 4 of 7 pass items
+failing. Spend $0. Configurations examined: one rule.</p>
+<p><strong>Terms.</strong> <em>Turn-of-the-month (TOM) days</em>: the last trading day of a month and the first three of the next.
+<em>Window return</em>: the compounded return over those four days. <em>Inside minus outside</em>: mean daily return on TOM
+days minus the mean on all other days (Newey-West t, 10 lags). <em>Alpha</em>: what the rule earns beyond holding the
+same average market exposure all year, with idle cash earning the bill rate (the round 6 yardstick). <em>Beta</em>:
+the rule's average market exposure (about 0.19 for a rule in the market 19% of days).</p>
+<h2>B0. Reproduce the papers (gate passed)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Period, US value-weighted market</th>
+<th>TOM mean</th>
+<th>Other days</th>
+<th>Inside − outside (t)</th>
+<th>Window − 4 × other</th>
+<th>Alpha (t)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1926-07 to 2005-12</td>
+<td><strong>0.161%</strong></td>
+<td>0.015%</td>
+<td>14.7 bp (<strong>7.95</strong>)</td>
+<td>59 bp</td>
+<td>5.1% (7.3)</td>
+</tr>
+<tr>
+<td>1926-07 to 1986-12</td>
+<td>0.163%</td>
+<td>0.013%</td>
+<td>15.0 bp (7.25)</td>
+<td>60 bp</td>
+<td>5.2% (6.7)</td>
+</tr>
+<tr>
+<td>1987-01 to 2005-12</td>
+<td>0.157%</td>
+<td>0.022%</td>
+<td>13.5 bp (3.35)</td>
+<td>53 bp</td>
+<td>4.7% (2.9)</td>
+</tr>
+<tr>
+<td>Papers</td>
+<td>McConnell-Xu 1926-2005: 0.15% vs about 0; secondary summary 1987-2005: 0.14% vs −0.01%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Gate: TOM mean ≥ 0.12% (0.161), other days within ±0.02% (0.015), t ≥ 4 (7.95): <strong>pass</strong>. The calendar code
+reproduces the literature.</p>
+<h2>B1. After the papers (STOP on item b)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Required</th>
+<th>Achieved</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a. 1987-2018 inside − outside</td>
+<td>≥ 5 bp, t ≥ 2.0</td>
+<td>7.9 bp, t 2.58</td>
+<td>pass</td>
+</tr>
+<tr>
+<td><strong>b. 2006-2018 inside − outside, alpha</strong></td>
+<td>&gt; 0 with t ≥ 1.0; alpha &gt; 0</td>
+<td><strong>−0.17 bp, t −0.04; alpha −0.57%</strong></td>
+<td><strong>fail</strong></td>
+</tr>
+<tr>
+<td>c. 1987-2018 alpha t</td>
+<td>≥ 2.0</td>
+<td>2.62% a year, t 2.15, beta 0.18</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>d. 1987-2018 window − 4 × other</td>
+<td>≥ 15 bp</td>
+<td>30.3 bp</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>e. (a) without Oct 1987 / without Sep 2008-Mar 2009</td>
+<td>still holds</td>
+<td>7.2 bp (t 2.36) / 7.9 bp (t 2.65)</td>
+<td>pass</td>
+</tr>
+</tbody>
+</table></div>
+<p>Items a, c and d pass only because 1987-2005 is in the sample; the 13 years that followed carry no effect.</p>
+<h2>The path, by decade</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Decade</th>
+<th>TOM mean</th>
+<th>Other</th>
+<th>Inside − outside, bp (t)</th>
+<th>Window − 4 × other</th>
+<th>Alpha % (t)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1920s (from 1926-07)</td>
+<td>0.234%</td>
+<td>0.025%</td>
+<td>20.9 (2.50)</td>
+<td>77 bp</td>
+<td>6.5 (2.03)</td>
+</tr>
+<tr>
+<td>1930s</td>
+<td>0.180%</td>
+<td>−0.018%</td>
+<td>19.8 (2.44)</td>
+<td>79</td>
+<td>6.4 (2.34)</td>
+</tr>
+<tr>
+<td>1940s</td>
+<td>0.170%</td>
+<td>0.006%</td>
+<td>16.5 (4.47)</td>
+<td>65</td>
+<td>5.3 (3.90)</td>
+</tr>
+<tr>
+<td>1950s</td>
+<td>0.209%</td>
+<td>0.034%</td>
+<td>17.5 (5.75)</td>
+<td>70</td>
+<td>6.4 (5.12)</td>
+</tr>
+<tr>
+<td>1960s</td>
+<td>0.128%</td>
+<td>0.011%</td>
+<td>11.6 (3.37)</td>
+<td>46</td>
+<td>4.0 (2.91)</td>
+</tr>
+<tr>
+<td>1970s</td>
+<td>0.117%</td>
+<td>0.006%</td>
+<td>11.2 (2.14)</td>
+<td>45</td>
+<td>3.7 (1.83)</td>
+</tr>
+<tr>
+<td>1980s</td>
+<td>0.188%</td>
+<td>0.038%</td>
+<td>15.0 (2.92)</td>
+<td>62</td>
+<td>5.8 (2.81)</td>
+</tr>
+<tr>
+<td>1990s</td>
+<td>0.146%</td>
+<td>0.051%</td>
+<td>9.5 (2.04)</td>
+<td>38</td>
+<td>2.9 (1.52)</td>
+</tr>
+<tr>
+<td>2000s</td>
+<td>0.053%</td>
+<td>−0.002%</td>
+<td>5.6 (0.85)</td>
+<td>27</td>
+<td>1.7 (0.69)</td>
+</tr>
+<tr>
+<td>2010s (to 2018)</td>
+<td>0.064%</td>
+<td>0.046%</td>
+<td>1.8 (0.36)</td>
+<td>5</td>
+<td>−0.03 (−0.01)</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="decades" src="r6b_turn_of_month/figs/B_decades.png" /></p>
+<p><strong>Answers to the designer's questions.</strong> (1) The effect did not fade after 1988 (the 1980s and 1990s are still
+strong); it faded <strong>after the 1990s</strong>, and was gone by the 2010s. (2) Alpha and inside-minus-outside agree in
+every decade, as expected for four ordinary days: R5-A's lesson (a timing effect that is only pay for risk) does
+not repeat here; the beta stays near 0.18, the share of days invested. (3) In 2006-2018 the profile is flat
+around month-end; in 2019-26 SPY's last day is mildly positive and the next days are not (figure). (4) Dollars:
+see the information run.</p>
+<p><img alt="profile" src="r6b_turn_of_month/figs/B_profile.png" /></p>
+<h2>Information only, not a test: SPY 2019-01 to 2026-11 (run after the stop, as round 5 did)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item of the would-be pass rule</th>
+<th>Value</th>
+<th>Would pass?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Alpha vs SPY, NW(10)</td>
+<td>+1.07% a year, <strong>t 0.41</strong>, beta 0.16</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2. Inside − outside</td>
+<td>+2.9 bp a day, t 0.44</td>
+<td>no</td>
+</tr>
+<tr>
+<td>3. Window − 4 × other</td>
+<td>11.7 bp (needs 15)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>4. Years &gt; 0; alpha ex-2020; doubled costs</td>
+<td>4 of 8 years (needs 5); +0.43%; +0.59%</td>
+<td>no</td>
+</tr>
+<tr>
+<td>5. Shifted windows higher than the real one (36.0 bp)</td>
+<td>2 of 11 (days +4: 38.6, +5: 41.9)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>6. $2,500 retail sleeve vs bills</td>
+<td>$3,269 vs $3,136</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>7. QQQ inside − outside</td>
+<td>+4.1 bp (t 0.49)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Worst window on <span class="arithmatex">\(2,500: **−\)</span>139** (turn of July/August 2019); best +$129 (February/March 2020).
+The sleeve beats bills on dollars only because stocks rose a lot in these years: the four days carried
+their share of that rise and no more.</p>
+<p><img alt="equity" src="r6b_turn_of_month/figs/B_equity_info.png" />
+<img alt="shift" src="r6b_turn_of_month/figs/B_shift_info.png" />
+<img alt="hist" src="r6b_turn_of_month/figs/B_hist_info.png" /></p>
+<h2>Six context tests (as designed; the rule stopped before any could matter)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Turn of the month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latency</td>
+<td>pass: dates known a year ahead</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><strong>fail in recent data</strong>: the four days earn −3 bp against four ordinary days in 2006-2018 and +12 bp in 2019-26 (information), against a gate of 15 bp</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>pass: MOC in and out</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td><strong>fail</strong>: strong 1926-1999, absent 2006-2018</td>
+</tr>
+<tr>
+<td>Executable</td>
+<td>pass: two MOC orders a month in SPY (NYSE Arca)</td>
+</tr>
+<tr>
+<td>Account</td>
+<td>pass: cash account, a $2,500 sleeve separate from R5-B</td>
+</tr>
+</tbody>
+</table></div>
+<p>Section 5 of the spec (the two sleeves together) is skipped, as it applies only after a pass.</p></article><article><h1 id="r4">R6-C: closed-end fund discounts</h1>
+<p><strong>Bottom line. STOP at gate C0 (data).</strong> The gate needs at least 30 closed-end funds with 8 or more years of
+daily share price and NAV from official sources. Probing all ten sponsors the rules allow (about 5 minutes of
+requests, 2026-12-15 03:35 to 03:40 UTC, plain HTTP, generic client) found <strong>at most 12 such funds at three
+sponsors</strong>. CEFConnect, the one site with every fund, is not approved by Isaac, so the ladder ends there. No
+development or test row was read, no rule was examined, nothing was bought. Spend <strong>$0</strong> of a $2.00 cap. This
+stop is a finding for the final report: the trade in which being small is the advantage cannot be tested on
+free official data within this project's rules.</p>
+<p><strong>Terms.</strong> <em>Closed-end fund</em>: a fund whose shares trade on an exchange but cannot be handed back to the fund,
+so the share price can sit below the value of the holdings. <em>NAV</em> (net asset value): the value of the holdings
+per share, published each evening. <em>Discount</em>: share price / NAV − 1. <em>Sponsor</em>: the firm that runs the fund.</p>
+<h2>What was tried (rung 1: the sponsors' own sites; every request logged in <code>data/r6/free/fetched_utc.txt</code>)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sponsor</th>
+<th>Page(s) fetched</th>
+<th>Result</th>
+<th>Funds usable (≥ 8 years)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calamos</strong></td>
+<td>calamos.com/funds/closed-end/ and the CHI fund page</td>
+<td>200. Each fund page carries its <strong>full daily NAV and price table in the page source</strong> (CHI: 2002-10-18 to 2026-12-14). Accepted</td>
+<td>CHI, CHY, CSQ, CGO, CHW, CCD: <strong>6</strong> (CPZ starts 2019)</td>
+</tr>
+<tr>
+<td><strong>Guggenheim</strong></td>
+<td>guggenheiminvestments.com/cef, /cef/fund/gof and its "prices" page</td>
+<td>200. Daily price and NAV from inception in the page source (GOF: 2007-07-27 to 2026-12-14) and an export link. Accepted</td>
+<td>GOF, GBAB, AVK: <strong>3</strong> (GUG starts 2021)</td>
+</tr>
+<tr>
+<td><strong>First Trust</strong></td>
+<td>ftportfolios.com CEF list and FFA's "Closing Market Price and NAV History"</td>
+<td>200 (through curl; Python's certificate store rejects the host). History is shown <strong>one month at a time</strong> through the page's month/year form, back to 2004. Usable but slow</td>
+<td>FFA, FMY, FPF: <strong>3</strong> (FTHY starts 2021); only 4 funds listed</td>
+</tr>
+<tr>
+<td>Eaton Vance</td>
+<td>funds.eatonvance.com fund page; eatonvance.com CEF list</td>
+<td><strong>403 Forbidden</strong> (blocked)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Gabelli</td>
+<td>gabelli.com fund and list pages</td>
+<td><strong>503</strong> twice</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PIMCO</td>
+<td>two fund/list URLs</td>
+<td>404; no fund page found without a search engine</td>
+<td>0</td>
+</tr>
+<tr>
+<td>abrdn (Aberdeen)</td>
+<td>CEF investor centre and the ACP fund page</td>
+<td>200, but no price or NAV history in the page source (built by scripts)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cohen &amp; Steers</td>
+<td>funds list (closed-end filter) and a fund URL</td>
+<td>list built by scripts, no fund links in the source; the fund URL 404</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Franklin Templeton</td>
+<td>GIM fund page</td>
+<td>200, a script-built page; its data comes from undocumented APIs, which the rules exclude</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Invesco</td>
+<td>VKQ fund page</td>
+<td>200, a script-built page with no history in the source (Invesco also refused plain scripts in round 5)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gate C0, item by item.</strong> At least 30 funds with 8+ years: <strong>12 at most</strong> (fail). Two asset classes: yes,
+taxable bond (GOF, GBAB, FPF) and equity or convertible (Calamos, AVK, FFA), but <strong>no municipal fund at
+all</strong>, and the municipal tax-loss story (Starks, Yong and Zheng) is the best-documented part of the idea.
+The price and NAV checks against official closes were not run, because the first item already fails and they
+would only cost money ($0.30 for <code>EQUS.SUMMARY</code>).</p>
+<p><img alt="C0 data" src="r6c_closed_end_discounts/figs/C_data.png" /></p>
+<h2>What Isaac would have to allow or buy for this experiment to run</h2>
+<ol>
+<li><strong>Say yes to CEFConnect</strong> (Nuveen's public site with Morningstar data; hundreds of funds in all three classes,
+   daily price and NAV history per fund). The spec's rung 2 already describes the polite way to use it: one
+   request per fund, at least 2 seconds apart, at most 150 funds, cached, a generic client name. Its terms
+   speak of personal, non-commercial use, which is why it needs his yes. It still has survivorship bias:
+   it lists today's funds, not the ones that were merged or wound up.</li>
+<li><strong>Or buy a NAV history.</strong> Databento sells exchange prices but not fund NAVs. The usual sources are CRSP
+   (through a university), Morningstar Direct or Bloomberg; none is cheap for one person (prices not checked this round). A cheaper partial route is the funds' own SEC filings
+   (N-CSR annual reports and N-PORT), which give NAV only at report dates, too sparse for a rule that reacts
+   to daily discounts.</li>
+<li><strong>Or accept a smaller universe</strong>: the 12 funds above from Calamos, Guggenheim and First Trust. That fails the
+   spec's 30-fund gate on purpose: three slots chosen from 12 funds in two sponsors' styles would be one bet,
+   and the peer-relative score needs a class median across many funds.</li>
+</ol>
+<h2>IBKR items (for a future round; looked up from the project context only)</h2>
+<p>US-listed closed-end funds are ordinary NYSE/NYSE American stocks, so the same MOC orders as R5-B apply; a
+person checking by hand would take the evening NAV from each fund's own page (Calamos and Guggenheim publish it
+daily). Not verified this round: whether IBKR flags any of these funds as complex products, and the
+withholding on their distributions (as a US citizen filing a W-9, Isaac is taxed directly, not withheld at the
+treaty rate). <strong>These funds borrow</strong>, typically a third of their assets: the account has no leverage, the funds do.</p>
+<h2>Six context tests (as designed; not reached)</h2>
+<p>Latency pass (decided in the evening, filled at the next close); cost not measured (thin funds, about 20 bp a
+round trip by the spec's estimate); exit pass (MOC); robustness <strong>not testable</strong> (no data); executable pass
+(NYSE-listed); account pass with the leverage-inside-the-fund flag and holding periods up to 12 weeks.</p>
+<p>Script: <code>probe_sponsors.py</code>. Spend $0. Configurations examined: 0.</p></article>
+</body></html>

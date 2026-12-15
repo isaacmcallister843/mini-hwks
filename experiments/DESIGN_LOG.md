@@ -240,3 +240,4 @@ those days than on others (t 2.78), yet its alpha was t 0.52.
   ledger $16.94.
 * 2026-12-14: round 6 designed. Specs in `experiments/round6/specs/`, branch
   `claude/project-thread-ei4f4e` (fast-forwarded to `ecc204c` first).
+* 2026-12-14: round 6 summary page for Isaac: https://claude.ai/artifact/QrXwgf7teaepX3NNPdroou

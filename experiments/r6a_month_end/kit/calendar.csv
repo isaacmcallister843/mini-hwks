@@ -1,0 +1,14 @@
+month,buy_date,buy_weekday,sell_date,sell_weekday,trading_days_held,early_close_in_window,enter_moc_before_et
+2026-12,2026-12-23,Wednesday,2026-12-31,Thursday,5,2026-12-24,15:40
+2027-01,2027-01-22,Friday,2027-01-29,Friday,5,,15:40
+2027-02,2027-02-19,Friday,2027-02-26,Friday,5,,15:40
+2027-03,2027-03-23,Tuesday,2027-03-31,Wednesday,5,,15:40
+2027-04,2027-04-23,Friday,2027-04-30,Friday,5,,15:40
+2027-05,2027-05-21,Friday,2027-05-28,Friday,5,,15:40
+2027-06,2027-06-23,Wednesday,2027-06-30,Wednesday,5,,15:40
+2027-07,2027-07-23,Friday,2027-07-30,Friday,5,,15:40
+2027-08,2027-08-24,Tuesday,2027-08-31,Tuesday,5,,15:40
+2027-09,2027-09-23,Thursday,2027-09-30,Thursday,5,,15:40
+2027-10,2027-10-22,Friday,2027-10-29,Friday,5,,15:40
+2027-11,2027-11-22,Monday,2027-11-30,Tuesday,5,2027-11-26,15:40
+2027-12,2027-12-23,Thursday,2027-12-31,Friday,5,,15:40

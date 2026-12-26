@@ -1,3 +1,15 @@
-dataset_output/
-dataset_bb0_1/
-dataset_ml/training_data_raw/
+# Market data is never committed (size and licence)
+data/
+*.csv
+*.zst
+*.dbn
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv*/
+.pytest_cache/
+.ipynb_checkpoints/

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minihawks"
+version = "0.5.0"
+description = "Multivariate Hawkes processes with sum-of-exponentials kernels"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Isaac McAllister" }]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "zstandard>=0.21",   # pandas uses it to read .csv.zst files
+    "tzdata",            # time zone database on systems without one
+]
+
+[project.optional-dependencies]
+speed = ["numba>=0.60"]  # compiles the per-event loops; numpy and plain Python otherwise
+examples = ["matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
